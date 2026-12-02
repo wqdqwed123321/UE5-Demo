@@ -4,8 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "CommonActivatableWidget/BaseCommonActivatableWidget.h"
+#include "Interface/MatchPhaseWidget.h"
 #include "ActivatableWidget_PlayerState.generated.h"
 
+class APlayerCharacter;
 class UBackpackManagerComponent;
 class UBackpackItemInstance;
 class UCharacterAbilitySystemComponent;
@@ -17,18 +19,20 @@ struct FOnAttributeChangeData;
 enum class ECharacterHeldSlot : uint8;
 
 UCLASS()
-class PUBG_API UActivatableWidget_PlayerState : public UBaseCommonActivatableWidget
+class PUBG_API UActivatableWidget_PlayerState : public UBaseCommonActivatableWidget, public IMatchPhaseWidget
 {
 	GENERATED_BODY()
 
 public:
 	virtual TOptional<FUIInputConfig> GetDesiredInputConfig() const override;
 
+	virtual void SetMatchHUDVisible(bool bVisible) override;
+
 protected:
 	virtual void NativeOnActivated() override;
 	virtual void NativeOnDeactivated() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
-	
+
 protected:
 	void InitUIWithBackpack();
 	void RefreshWeaponSlotUI();
@@ -39,9 +43,14 @@ protected:
 	void RefreshCurrentHealthBar();
 	void UpdateDamageDelayBar();
 	void StopHealProgressBar();
+	void StopHealCountdown();
 	void SyncHealProgressBarToCurrentHealth();
 	UCharacterAbilitySystemComponent* GetASC() const;
 	void UpdateWeaponSlotUI(UImage* TargetImage, ECharacterHeldSlot SlotEnum, ECharacterHeldSlot CurrentHeldSlot, UBackpackItemInstance* Item);
+
+	APlayerCharacter* GetObservedCharacter() const;
+	void UnbindObservedCharacter();
+	void PollObservedCharacterSwitch();
 
 protected:
 	UFUNCTION()
@@ -55,18 +64,39 @@ protected:
 
 	UFUNCTION()
 	void HandleHealCancelled();
-	
+
 protected:
 	void OnHealthChanged(const FOnAttributeChangeData& Data);
 	void OnDownedHealthChanged(const FOnAttributeChangeData& Data);
 
 private:
 	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<USizeBox> SizeBox_Health;
+
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UImage> Image_Health;
+
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<USizeBox> SizeBox_Lung;
+
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UImage> Image_Lung;
+
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<USizeBox> SizeBox_Helmet;
+
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<USizeBox> SizeBox_Armor;
+
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UImage> Image_Back;
+
+	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> TextBlock_CurrentNumber;
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> TextBlock_BackNumber;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_FireMode;
 
@@ -75,7 +105,7 @@ private:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Armor;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UProgressBar> ProgressBar_HP;
 
@@ -84,7 +114,7 @@ private:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UProgressBar> ProgressBar_Heal;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<USizeBox> SizeBox_GunInfo;
 
@@ -111,7 +141,7 @@ private:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<USizeBox> SizeBox_Energy;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Primary1;
 
@@ -136,13 +166,13 @@ private:
 
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<UTexture2D> Icon_Burst;
-	
+
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<UTexture2D> Default_Helmet;
 
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<UTexture2D> Default_Armor;
-	
+
 	UPROPERTY(EditDefaultsOnly)
 	float DamageDelayDuration = 0.f;
 
@@ -150,18 +180,28 @@ private:
 	float DamageDelayInterpSpeed = 8.f;
 
 private:
+	void ApplyMatchPhaseVisibility();
+	bool bMatchHUDVisibleState = true;
+
+	TMap<TWeakObjectPtr<UWidget>, ESlateVisibility> SavedMatchPhaseVisibility;
+
 	UPROPERTY()
 	TObjectPtr<UBackpackManagerComponent> CachedBackpackComp;
 
 	UPROPERTY()
 	TObjectPtr<UCharacterAbilitySystemComponent> CachedASC;
-	
+
+	TWeakObjectPtr<APlayerCharacter> CachedObservedChar;
+
 private:
 	FDelegateHandle HealthChangedHandle;
 	float DamageDelayPercent = 1.f;
 	float DamageDelayTargetPercent = 1.f;
 	float DamageDelayTimer = 0.f;
 	bool bDamageDelaying = false;
+
+	bool bHealInProgress = false;
+	float HealTargetPercent = 0.f;
 	bool bWasTogglingFireMode = false;
 	FDelegateHandle DownedHealthChangedHandle;
 	FDelegateHandle DownedMaxHealthChangedHandle;

@@ -18,8 +18,10 @@ UCLASS()
 class PUBG_API UActivatableWidget_EquipmentSlot : public UBaseCommonActivatableWidget
 {
 	GENERATED_BODY()
-	
-protected:
+
+public:
+	UActivatableWidget_EquipmentSlot();
+
 	virtual void NativeDestruct() override;
 	virtual void NativeConstruct() override;
 	virtual void NativeOnDragDetected(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent, UDragDropOperation*& OutOperation) override;
@@ -28,34 +30,34 @@ protected:
 public:
 	void SetupEquipmentSlot(UBackpackItemInstance* EquipmentItem);
 	void InitEquipmentSlot();
-	
+
 protected:
 	UFUNCTION()
 	void OnInventoryChangedHandler();
-	
+
 protected:
 	UBackpackManagerComponent* GetBackpackComp() const;
-	
+
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Picture;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UBorder> Border_Frame;
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UBorder> Border_Border;
-	
+
 private:
 	UPROPERTY(EditAnywhere)
 	EEquipmentSlot EquipmentSlot;
-	
+
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UUserWidget_DragVisual> DragVisualClass;
-	
+
 	UPROPERTY()
 	TObjectPtr<UBackpackManagerComponent> CachedComp;
-	
+
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UActivatableWidget_WeaponTooltip> TooltipClass;
 

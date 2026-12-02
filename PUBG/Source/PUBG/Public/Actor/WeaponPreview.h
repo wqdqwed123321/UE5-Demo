@@ -15,32 +15,33 @@ UCLASS()
 class PUBG_API AWeaponPreview : public AActor
 {
 	GENERATED_BODY()
-	
-public:	
+
+public:
 	AWeaponPreview();
 
 protected:
 	virtual void BeginPlay() override;
 
-public:	
+public:
 	virtual void Tick(float DeltaTime) override;
-	
+
 	void SetPreviewMesh(USkeletalMesh* NewMesh, const FTransform& InTransform);
 	void SetRenderTarget(UTextureRenderTarget2D* NewTarget);
 	void SetPreviewMaterial(UMaterialInterface* NewMaterial);
-	void RefreshPreview(); 
+	void RefreshPreview();
 	void UpdateWeaponAttachments(const TArray<FItemAttachment>& Attachments);
-	
+
+protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
+	TObjectPtr<USkeletalMeshComponent> WeaponMeshComp;
+
 private:
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USceneComponent> RootSceneComp;
-	
-	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<USkeletalMeshComponent> WeaponMeshComp;
 
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USceneCaptureComponent2D> SceneCaptureComp;
-	
+
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USpotLightComponent> KeyLight;
 

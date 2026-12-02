@@ -13,27 +13,27 @@ UCLASS()
 class PUBG_API UActivatableWidget_Crosshair : public UBaseCommonActivatableWidget
 {
 	GENERATED_BODY()
-	
+
 protected:
 	virtual void NativeConstruct() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
-	
+
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_CrosshairTop;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_CrosshairBottom;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_CrosshairLeft;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_CrosshairRight;
-	
+
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UImage> Image_CrosshairCenter;
-	
+
 private:
 	UPROPERTY(EditDefaultsOnly, meta = (DisplayName = "基础间距(像素)"))
 	float BaseOffset = 45.f;
@@ -43,7 +43,7 @@ private:
 
 	UPROPERTY(EditDefaultsOnly, meta = (DisplayName = "收拢速度"))
 	float ShrinkSpeed = 18.f;
-	
+
 	UPROPERTY(EditDefaultsOnly, meta = (DisplayName = "每度对应像素"))
 	float PixelsPerDegree = 15.f;
 

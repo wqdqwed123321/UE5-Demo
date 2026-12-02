@@ -187,10 +187,10 @@ UActivatableWidget_Crosshair::~UActivatableWidget_Crosshair() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Crosshair_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UActivatableWidget_Crosshair, UActivatableWidget_Crosshair::StaticClass, TEXT("UActivatableWidget_Crosshair"), &Z_Registration_Info_UClass_UActivatableWidget_Crosshair, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_Crosshair), 3171824814U) },
+		{ Z_Construct_UClass_UActivatableWidget_Crosshair, UActivatableWidget_Crosshair::StaticClass, TEXT("UActivatableWidget_Crosshair"), &Z_Registration_Info_UClass_UActivatableWidget_Crosshair, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_Crosshair), 4280673416U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Crosshair_h__Script_PUBG_1189733776(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Crosshair_h__Script_PUBG_2706826246(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Crosshair_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Crosshair_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

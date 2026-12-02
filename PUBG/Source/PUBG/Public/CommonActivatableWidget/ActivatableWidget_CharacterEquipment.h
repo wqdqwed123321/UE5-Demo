@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -8,25 +8,50 @@
 
 class UBackpackManagerComponent;
 class UBorder;
+class UImage;
 class UTextBlock;
 class UActivatableWidget_EquipmentSlot;
+class ACharacterPreview;
+class APlayerCharacter;
+class UTextureRenderTarget2D;
 
 UCLASS()
 class PUBG_API UActivatableWidget_CharacterEquipment : public UBaseCommonActivatableWidget
 {
 	GENERATED_BODY()
-	
+
 public:
 	void InitEquipment();
-	
+
+	UFUNCTION(BlueprintCallable, Category = "Preview")
+	void AddPreviewYaw(float DeltaYaw);
+
+	UFUNCTION(BlueprintCallable, Category = "Preview")
+	void SetPreviewYaw(float NewYaw);
+
 protected:
 	virtual void NativeDestruct() override;
+	virtual void NativeOnDeactivated() override;
+	virtual void NativeOnActivated() override;
+
+	virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
+	virtual FReply NativeOnMouseButtonUp(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
+	virtual FReply NativeOnMouseMove(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
+
+	UFUNCTION()
+	void OnWeaponAttachmentsChangedHandler();
 
 	UFUNCTION()
 	void OnInventoryChangedHandler();
 
 private:
 	void UpdateShieldUI();
+
+	void SetupCharacterPreview();
+	void RefreshCharacterPreview();
+	void RefreshCharacterPreviewDeferred();
+
+	APlayerCharacter* GetViewedCharacter() const;
 
 	UPROPERTY()
 	TObjectPtr<UBackpackManagerComponent> CachedComp;
@@ -39,7 +64,7 @@ private:
 
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Armor;
-	
+
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Head;
 
@@ -63,7 +88,7 @@ private:
 
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Shoes;
-	
+
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UBorder> Border_HelmetShield;
 
@@ -75,4 +100,36 @@ private:
 
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> TextBlock_ArmorShield;
+
+
+	UPROPERTY(EditDefaultsOnly, Category = "Preview")
+	TSubclassOf<ACharacterPreview> PreviewActorClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Preview")
+	TObjectPtr<UTextureRenderTarget2D> RenderTargetAsset;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Preview")
+	FName PreviewPrimary1Socket = TEXT("Primary1_Socket");
+
+	UPROPERTY(EditDefaultsOnly, Category = "Preview")
+	FName PreviewPrimary2Socket = TEXT("Primary2_Socket");
+
+	UPROPERTY()
+	TObjectPtr<ACharacterPreview> PreviewActor;
+
+	FTimerHandle PreviewRefreshTimer;
+
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UImage> Image_VisCharacter;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Preview")
+	float PreviewDragDegreesPerPixel = -0.6f;
+
+	bool bPreviewDragging = false;
+
+	void DestroyCharacterPreview();
+
+	FString CachedPreviewSignature;
+
+	bool IsPointerOnPreviewImage(const FVector2D& ScreenPos) const;
 };

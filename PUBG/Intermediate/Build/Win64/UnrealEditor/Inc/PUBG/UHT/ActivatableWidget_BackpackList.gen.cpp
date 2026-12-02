@@ -23,6 +23,35 @@ UMG_API UClass* Z_Construct_UClass_UBorder_NoRegister();
 UPackage* Z_Construct_UPackage__Script_PUBG();
 // ********** End Cross Module References **********************************************************
 
+// ********** Begin Class UActivatableWidget_BackpackList Function OnContainerRangeChanged *********
+struct Z_Construct_UFunction_UActivatableWidget_BackpackList_OnContainerRangeChanged_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_BackpackList.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_UActivatableWidget_BackpackList_OnContainerRangeChanged_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_UActivatableWidget_BackpackList, nullptr, "OnContainerRangeChanged", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00080401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_UActivatableWidget_BackpackList_OnContainerRangeChanged_Statics::Function_MetaDataParams), Z_Construct_UFunction_UActivatableWidget_BackpackList_OnContainerRangeChanged_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_UActivatableWidget_BackpackList_OnContainerRangeChanged()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_UActivatableWidget_BackpackList_OnContainerRangeChanged_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(UActivatableWidget_BackpackList::execOnContainerRangeChanged)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnContainerRangeChanged();
+	P_NATIVE_END;
+}
+// ********** End Class UActivatableWidget_BackpackList Function OnContainerRangeChanged ***********
+
 // ********** Begin Class UActivatableWidget_BackpackList Function OnInventoryChangedCallback ******
 struct Z_Construct_UFunction_UActivatableWidget_BackpackList_OnInventoryChangedCallback_Statics
 {
@@ -99,6 +128,7 @@ void UActivatableWidget_BackpackList::StaticRegisterNativesUActivatableWidget_Ba
 {
 	UClass* Class = UActivatableWidget_BackpackList::StaticClass();
 	static const FNameNativePtrPair Funcs[] = {
+		{ "OnContainerRangeChanged", &UActivatableWidget_BackpackList::execOnContainerRangeChanged },
 		{ "OnInventoryChangedCallback", &UActivatableWidget_BackpackList::execOnInventoryChangedCallback },
 		{ "OnPickupRangeChanged", &UActivatableWidget_BackpackList::execOnPickupRangeChanged },
 	};
@@ -167,6 +197,7 @@ struct Z_Construct_UClass_UActivatableWidget_BackpackList_Statics
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
+		{ &Z_Construct_UFunction_UActivatableWidget_BackpackList_OnContainerRangeChanged, "OnContainerRangeChanged" }, // 790418147
 		{ &Z_Construct_UFunction_UActivatableWidget_BackpackList_OnInventoryChangedCallback, "OnInventoryChangedCallback" }, // 1647718809
 		{ &Z_Construct_UFunction_UActivatableWidget_BackpackList_OnPickupRangeChanged, "OnPickupRangeChanged" }, // 2403897858
 	};
@@ -226,10 +257,10 @@ UActivatableWidget_BackpackList::~UActivatableWidget_BackpackList() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_BackpackList_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UActivatableWidget_BackpackList, UActivatableWidget_BackpackList::StaticClass, TEXT("UActivatableWidget_BackpackList"), &Z_Registration_Info_UClass_UActivatableWidget_BackpackList, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_BackpackList), 2578058527U) },
+		{ Z_Construct_UClass_UActivatableWidget_BackpackList, UActivatableWidget_BackpackList::StaticClass, TEXT("UActivatableWidget_BackpackList"), &Z_Registration_Info_UClass_UActivatableWidget_BackpackList, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_BackpackList), 1834781566U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_BackpackList_h__Script_PUBG_2792272566(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_BackpackList_h__Script_PUBG_1743874564(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_BackpackList_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_BackpackList_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

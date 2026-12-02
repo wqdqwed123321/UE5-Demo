@@ -20,13 +20,13 @@ class UCommonActivatableWidgetContainerBase;
 struct FGameplayTag;
 
 // ********** Begin Class UGameCommonUserWidget ****************************************************
-#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_17_RPC_WRAPPERS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_15_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execRegisterWidgetStack);
 
 
 PUBG_API UClass* Z_Construct_UClass_UGameCommonUserWidget_NoRegister();
 
-#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_17_INCLASS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_15_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUGameCommonUserWidget(); \
 	friend struct Z_Construct_UClass_UGameCommonUserWidget_Statics; \
@@ -37,7 +37,7 @@ public: \
 	DECLARE_SERIALIZER(UGameCommonUserWidget)
 
 
-#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_17_ENHANCED_CONSTRUCTORS \
+#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_15_ENHANCED_CONSTRUCTORS \
 	/** Standard constructor, called after all reflected properties have been initialized */ \
 	NO_API UGameCommonUserWidget(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
@@ -49,13 +49,13 @@ public: \
 	NO_API virtual ~UGameCommonUserWidget();
 
 
-#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_14_PROLOG
-#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_17_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_12_PROLOG
+#define FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_15_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_17_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_17_INCLASS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_17_ENHANCED_CONSTRUCTORS \
+	FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_15_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_15_INCLASS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h_15_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

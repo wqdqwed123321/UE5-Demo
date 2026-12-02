@@ -7,18 +7,15 @@
 #include "Blueprint/DragDropOperation.h"
 #include "BackpackDragDropOperation.generated.h"
 
-/**
- * 
- */
 UCLASS()
 class PUBG_API UBackpackDragDropOperation : public UDragDropOperation
 {
 	GENERATED_BODY()
-	
+
 public:
 	UPROPERTY()
 	TObjectPtr<UBackpackItemInstance> SourceWeapon;
-	
+
 public:
 	int32 SourceWeaponSlotIndex = -1;
 	EBackpackDragSource DragSource;

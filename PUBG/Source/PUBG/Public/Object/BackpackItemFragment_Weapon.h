@@ -10,20 +10,18 @@
 class UBackpackItemDefinition;
 class UNiagaraSystem;
 class ABulletProjectile;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UBackpackItemFragment_Weapon : public UBackpackItemFragment
 {
 	GENERATED_BODY()
-	
+
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "基础伤害"))
-	float BaseDamage; 
+	float BaseDamage;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "爆头倍率"))
-	float HeadshotMultiplier; 
+	float HeadshotMultiplier;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "胸部倍率"))
 	float ChestMultiplier;
@@ -72,7 +70,7 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "支持的配件插槽"))
 	TArray<EAttachmentSlot> SupportedAttachmentSlots;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "子弹蓝图类"))
 	TSubclassOf<ABulletProjectile> BulletClass;
 
@@ -81,34 +79,34 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "弹道重力倍率"))
 	float BallisticGravityScale;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "开火音效"))
 	TObjectPtr<USoundBase> FireSound;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "空枪音效"))
 	TObjectPtr<USoundBase> EmptySound;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "切换射击模式动画"))
 	TObjectPtr<UAnimMontage> SwitchFireModeMontage;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "武器开火动画"))
 	TObjectPtr<UAnimMontage> WeaponFireMontage;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "角色开火动画"))
 	TObjectPtr<UAnimMontage> CharacterFireMontage;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "枪口粒子特效"))
 	TObjectPtr<UNiagaraSystem> MuzzleFlashFX;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "默认配件"))
 	TMap<EAttachmentSlot, TSoftClassPtr<UBackpackItemDefinition>> DefaultAttachments;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "武器动画蓝图类"))
 	TSubclassOf<UAnimInstance> WeaponAnimInstanceClass;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "弹壳抛出特效"))
 	TObjectPtr<UNiagaraSystem> ShellEjectFX;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "抛壳插槽名"))
 	FName ShellEjectSocketName = TEXT("OutBullet_Socket");
 

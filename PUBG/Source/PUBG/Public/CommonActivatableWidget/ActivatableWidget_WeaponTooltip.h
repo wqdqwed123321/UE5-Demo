@@ -11,17 +11,15 @@ class UProgressBar;
 class UImage;
 class UBorder;
 class UTextBlock;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UActivatableWidget_WeaponTooltip : public UBaseCommonActivatableWidget
 {
 	GENERATED_BODY()
-	
+
 public:
 	void SetupTooltip(UBackpackItemInstance* ItemInstance);
-	
+
 private:
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UBorder> Border_Item;

@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "CommonActivatableWidget/ActivatableWidget_Compass.h"
 
 #include "CommonTextBlock.h"
@@ -9,7 +8,7 @@
 void UActivatableWidget_Compass::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
-	
+
 	float Yaw = 0.f;
 
 	if (APlayerController* PC = GetOwningPlayer())
@@ -30,7 +29,7 @@ void UActivatableWidget_Compass::NativeTick(const FGeometry& MyGeometry, float I
 	{
 		int32 HeadingValue = (int32)(Yaw / HeadingRounding) * HeadingRounding;
 		if (HeadingValue >= 360) HeadingValue = 0;
-		
+
 		FString Display;
 		switch (HeadingValue)
 		{

@@ -1,9 +1,7 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
-
 #include "ActorComponent/BackpackManagerComponent.h"
 
 #include "Actor/PickupItem.h"
+#include "Actor/DeathBox.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/ActorChannel.h"
 #include "GameFramework/Character.h"
@@ -30,19 +28,19 @@ UBackpackManagerComponent::UBackpackManagerComponent()
 	BackpackItems.OwnerComponent = this;
 	WeaponSlots.OwnerComponent = this;
 	EquipmentSlots.OwnerComponent = this;
-	
+
 	SetIsReplicatedByDefault(true);
 }
 
 void UBackpackManagerComponent::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
 	if (!GetOwner() || !GetOwner()->HasAuthority()) return;
-	
+
 	WeaponSlots.Entries.SetNum(5);
 	WeaponSlots.MarkArrayDirty();
-	
+
 	EquipmentSlots.Entries.SetNum(static_cast<int32>(EEquipmentSlot::Mask) + 1);
 	EquipmentSlots.MarkArrayDirty();
 
@@ -58,7 +56,7 @@ void UBackpackManagerComponent::BeginPlay()
 void UBackpackManagerComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-	
+
 	DOREPLIFETIME(UBackpackManagerComponent, BackpackItems);
 	DOREPLIFETIME(UBackpackManagerComponent, WeaponSlots);
 	DOREPLIFETIME(UBackpackManagerComponent, EquipmentSlots);
@@ -67,7 +65,7 @@ void UBackpackManagerComponent::GetLifetimeReplicatedProps(TArray<FLifetimePrope
 bool UBackpackManagerComponent::ReplicateSubobjects(UActorChannel* Channel, FOutBunch* Bunch, FReplicationFlags* RepFlags)
 {
 	bool bWroteSomething = Super::ReplicateSubobjects(Channel, Bunch, RepFlags);
-	
+
 	auto ReplicateArray = [&](const FBackpackArrayData& ArrayData)
 	{
 		for (const FBackpackSlotData& Slot : ArrayData.Entries)
@@ -76,7 +74,7 @@ bool UBackpackManagerComponent::ReplicateSubobjects(UActorChannel* Channel, FOut
 			if (ItemInst && ItemInst->IsSupportedForNetworking())
 			{
 				bWroteSomething |= Channel->ReplicateSubobject(ItemInst, *Bunch, *RepFlags);
-				
+
 				for (const FItemAttachment& Attach : ItemInst->ItemAttachments)
 				{
 					UBackpackItemInstance* AttachInst = Attach.ItemInstance.Get();
@@ -139,6 +137,30 @@ UBackpackItemInstance* UBackpackManagerComponent::CreateWeaponInstance(UBackpack
 	return NewItem;
 }
 
+void UBackpackManagerComponent::GiveInitialWeapon(TSubclassOf<UBackpackItemDefinition> WeaponClass)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !WeaponClass) return;
+	if (WeaponSlots.Entries.Num() != 5) WeaponSlots.Entries.SetNum(5);
+	if (GetWeaponSlotItem(0)) return;
+
+	UBackpackItemDefinition* ItemDef = Cast<UBackpackItemDefinition>(WeaponClass->GetDefaultObject());
+	if (!ItemDef) return;
+
+	UBackpackItemInstance* NewItem = CreateWeaponInstance(ItemDef, 1);
+	UBackpackItemFragment_Weapon* WeaponFrag = Cast<UBackpackItemFragment_Weapon>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(ItemDef->GetClass(), UBackpackItemFragment_Weapon::StaticClass()));
+	if (WeaponFrag)
+	{
+		FItemAttribute AmmoAttr;
+		AmmoAttr.Tag = PUBGGameplayTag::PUBG_BackpackItemInstance_CurrentAmmo;
+		AmmoAttr.Value = WeaponFrag->MagazineSize;
+		NewItem->ItemAttributes.Add(AmmoAttr);
+	}
+
+	WeaponSlots.Entries[0].ItemInstance = NewItem;
+	WeaponSlots.MarkItemDirty(WeaponSlots.Entries[0]);
+	OnInventoryChanged.Broadcast();
+}
+
 void UBackpackManagerComponent::OnFastArrayItemAdded(UBackpackItemInstance* Item)
 {
 	OnInventoryChanged.Broadcast();
@@ -166,7 +188,7 @@ UAbilitySystemComponent* UBackpackManagerComponent::GetASC() const
 float UBackpackManagerComponent::GetItemUnitWeight(UBackpackItemDefinition* ItemDef) const
 {
 	if (!ItemDef) return 0.f;
-	
+
 	UBackpackItemFragment_Weight* WeightFrag = Cast<UBackpackItemFragment_Weight>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(ItemDef->GetClass(), UBackpackItemFragment_Weight::StaticClass()));
 	return WeightFrag ? WeightFrag->Weight : 0.f;
 }
@@ -174,7 +196,7 @@ float UBackpackManagerComponent::GetItemUnitWeight(UBackpackItemDefinition* Item
 float UBackpackManagerComponent::GetBackpackExtraCapacity(UBackpackItemDefinition* ItemDef) const
 {
 	if (!ItemDef) return 0.f;
-	
+
 	UBackpackItemFragment_Backpack* BackpackFrag = Cast<UBackpackItemFragment_Backpack>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(ItemDef->GetClass(), UBackpackItemFragment_Backpack::StaticClass()));
 	return BackpackFrag ? BackpackFrag->Capacity : 0.f;
 }
@@ -191,19 +213,19 @@ EEquipmentSlot UBackpackManagerComponent::GetEquipmentSlotForItem(UBackpackItemD
 int32 UBackpackManagerComponent::FindEmptyWeaponSlotForItem(UBackpackItemDefinition* ItemDef) const
 {
 	if (!ItemDef) return INDEX_NONE;
-	
-	if (ItemDef->ItemType == EItemType::MeleeWeapon) return 3;   // 3/4 被占时走原函数的"旧的进背包"逻辑
+
+	if (ItemDef->ItemType == EItemType::MeleeWeapon) return 3;
 	if (ItemDef->ItemType == EItemType::Throwable)  return 4;
 
 	if (ItemDef->ItemType == EItemType::Weapon)
 	{
 		UBackpackItemFragment_Weapon* WeaponFrag = Cast<UBackpackItemFragment_Weapon>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(ItemDef->GetClass(), UBackpackItemFragment_Weapon::StaticClass()));
-		
+
 		if (WeaponFrag && WeaponFrag->WeaponType == EWeaponType::Pistol)
 		{
 			return 2;
 		}
-		
+
 		if (GetWeaponSlotItem(0) == nullptr) return 0;
 		if (GetWeaponSlotItem(1) == nullptr) return 1;
 		return 0;
@@ -221,7 +243,7 @@ bool UBackpackManagerComponent::TryAutoEquipGroundAttachment(APickupItem* Ground
 
 	UBackpackItemFragment_Attachment* AttachFrag = Cast<UBackpackItemFragment_Attachment>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(AttachDef->GetClass(), UBackpackItemFragment_Attachment::StaticClass()));
 	if (!AttachFrag) return false;
-	
+
 	for (int32 SlotIndex = 0; SlotIndex <= 2; ++SlotIndex)
 	{
 		UBackpackItemInstance* WeaponInst = GetWeaponSlotItem(SlotIndex);
@@ -293,7 +315,7 @@ void UBackpackManagerComponent::ApplyBackpackCapacityGE(float InDeltaCapacity)
 
 	float CurrentCap = ASC->GetNumericAttribute(UCharacterAttributeSet::GetBackpackCapacityAttribute());
 	float MaxCap = ASC->GetNumericAttribute(UCharacterAttributeSet::GetMaxBackpackCapacityAttribute());
-	
+
 	float TargetCap = CurrentCap + InDeltaCapacity;
 	float SafeTargetCap = FMath::Clamp(TargetCap, 0.f, MaxCap);
 	float SafeDelta = SafeTargetCap - CurrentCap;
@@ -345,7 +367,7 @@ int32 UBackpackManagerComponent::AddItemToBackpack(UBackpackItemDefinition* Item
 	int32 MaxStack = 1;
 	UBackpackItemFragment_Stackable* StackFrag = Cast<UBackpackItemFragment_Stackable>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(ItemDef->GetClass(), UBackpackItemFragment_Stackable::StaticClass()));
 	if (StackFrag) { MaxStack = StackFrag->MaxStackSize; }
-	
+
 	for (int32 i = 0; i < BackpackItems.Entries.Num(); ++i)
 	{
 		FBackpackSlotData& Entry = BackpackItems.Entries[i];
@@ -362,7 +384,7 @@ int32 UBackpackManagerComponent::AddItemToBackpack(UBackpackItemDefinition* Item
 			}
 		}
 	}
-	
+
 	while (AmountToAdd > 0)
 	{
 		int32 NewStack = FMath::Min(AmountToAdd, MaxStack);
@@ -374,7 +396,7 @@ int32 UBackpackManagerComponent::AddItemToBackpack(UBackpackItemDefinition* Item
 		NewEntry.ItemInstance = NewItem;
 		BackpackItems.Entries.Add(NewEntry);
 		BackpackItems.MarkItemDirty(BackpackItems.Entries.Last());
-		
+
 		AmountToAdd -= NewStack;
 	}
 
@@ -391,31 +413,20 @@ void UBackpackManagerComponent::Server_EquipGroundWeaponToSlot_Implementation(AP
 	UBackpackItemDefinition* ItemDef = GroundItem->ItemDefinition.GetDefaultObject();
 	if (!ItemDef) return;
 	int32 Amount = GroundItem->Quantity;
-	
+
 	if (UBackpackItemInstance* OldItem = WeaponSlots.Entries[TargetSlotIndex].ItemInstance)
 	{
-		if (OldItem->Definition == ItemDef)
-		{
-			int32 Added = AddItemToBackpack(ItemDef, Amount);
-			int32 Remain = Amount - Added;
-			if (Remain > 0) GroundItem->Quantity = Remain;
-			else GroundItem->Destroy();
-			
-			OnInventoryChanged.Broadcast();
-			return;
-		}
-		
 		if (TargetSlotIndex == 3 || TargetSlotIndex == 4)
 		{
 			int32 AddedToBag = AddItemToBackpack(OldItem->Definition, OldItem->Quantity);
 			int32 RemainInSlot = OldItem->Quantity - AddedToBag;
-			
+
 			if (RemainInSlot > 0 && DropItemClass && GetWorld())
 			{
 				FVector SpawnLoc = GetOwner()->GetActorLocation();
 				if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
 				{
-					if (APawn* P = PS->GetPawn()) 
+					if (APawn* P = PS->GetPawn())
 					{
 						SpawnLoc = P->GetActorLocation() + P->GetActorForwardVector() * 100.f;
 						SpawnLoc.Z -= P->GetSimpleCollisionHalfHeight();
@@ -439,7 +450,7 @@ void UBackpackManagerComponent::Server_EquipGroundWeaponToSlot_Implementation(AP
 				FVector SpawnLoc = GetOwner()->GetActorLocation();
 				if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
 				{
-					if (APawn* P = PS->GetPawn()) 
+					if (APawn* P = PS->GetPawn())
 					{
 						SpawnLoc = P->GetActorLocation() + P->GetActorForwardVector() * 100.f;
 						SpawnLoc.Z -= P->GetSimpleCollisionHalfHeight();
@@ -457,10 +468,10 @@ void UBackpackManagerComponent::Server_EquipGroundWeaponToSlot_Implementation(AP
 			}
 		}
 	}
-	
+
 	WeaponSlots.Entries[TargetSlotIndex].ItemInstance = nullptr;
 	WeaponSlots.MarkItemDirty(WeaponSlots.Entries[TargetSlotIndex]);
-	
+
 	if (TargetSlotIndex == 3 || TargetSlotIndex == 4)
 	{
 		UBackpackItemInstance* NewItem = CreateWeaponInstance(ItemDef, 1);
@@ -468,10 +479,10 @@ void UBackpackManagerComponent::Server_EquipGroundWeaponToSlot_Implementation(AP
 		{
 			NewItem->ItemAttachments = GroundItem->SavedAttachments;
 		}
-		
+
 		WeaponSlots.Entries[TargetSlotIndex].ItemInstance = NewItem;
 		WeaponSlots.MarkItemDirty(WeaponSlots.Entries[TargetSlotIndex]);
-		
+
 		if (Amount > 1)
 		{
 			int32 AddedToBag = AddItemToBackpack(ItemDef, Amount - 1);
@@ -507,7 +518,7 @@ void UBackpackManagerComponent::Server_EquipGroundWeaponToSlot_Implementation(AP
 		WeaponSlots.MarkItemDirty(WeaponSlots.Entries[TargetSlotIndex]);
 		GroundItem->Destroy();
 	}
-	
+
 	OnInventoryChanged.Broadcast();
 }
 
@@ -515,13 +526,13 @@ void UBackpackManagerComponent::Server_EquipGroundEquipmentToSlot_Implementation
 {
 	if (!GetOwner() || !GetOwner()->HasAuthority() || !GroundItem) return;
 	if (TargetSlot == EEquipmentSlot::None) return;
-	
+
 	int32 TargetIndex = static_cast<int32>(TargetSlot);
 	if (!EquipmentSlots.Entries.IsValidIndex(TargetIndex) || !GroundItem->ItemDefinition) return;
 
 	UBackpackItemDefinition* ItemDef = GroundItem->ItemDefinition.GetDefaultObject();
 	int32 Amount = GroundItem->Quantity;
-	
+
 	if (TargetSlot == EEquipmentSlot::Backpack || TargetSlot == EEquipmentSlot::Vest)
 	{
 		float OldExtraCap = 0.f;
@@ -530,7 +541,7 @@ void UBackpackManagerComponent::Server_EquipGroundEquipmentToSlot_Implementation
 			OldExtraCap = GetBackpackExtraCapacity(OldEquip->Definition);
 		}
 		float NewExtraCap = GetBackpackExtraCapacity(ItemDef);
-		
+
 		if (NewExtraCap < OldExtraCap && GetCurrentWeight() > (GetMaxWeight() - OldExtraCap + NewExtraCap))
 		{
 			return;
@@ -538,7 +549,7 @@ void UBackpackManagerComponent::Server_EquipGroundEquipmentToSlot_Implementation
 
 		ApplyMaxBackpackCapacityGE(NewExtraCap - OldExtraCap);
 	}
-	
+
 	if (UBackpackItemInstance* OldEquip = EquipmentSlots.Entries[TargetIndex].ItemInstance)
 	{
 		if (DropItemClass && GetWorld())
@@ -546,7 +557,7 @@ void UBackpackManagerComponent::Server_EquipGroundEquipmentToSlot_Implementation
 			FVector SpawnLoc = GetOwner()->GetActorLocation();
 			if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
 			{
-				if (APawn* P = PS->GetPawn()) 
+				if (APawn* P = PS->GetPawn())
 				{
 					SpawnLoc = P->GetActorLocation() + P->GetActorForwardVector() * 100.f;
 					SpawnLoc.Z -= P->GetSimpleCollisionHalfHeight();
@@ -554,7 +565,7 @@ void UBackpackManagerComponent::Server_EquipGroundEquipmentToSlot_Implementation
 					SpawnLoc.Y += FMath::RandRange(-30.f, 30.f);
 				}
 			}
-			
+
 			FRotator RandomRot(FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f));
 			APickupItem* DroppedActor = GetWorld()->SpawnActor<APickupItem>(DropItemClass, SpawnLoc, RandomRot);
 			if (DroppedActor)
@@ -563,19 +574,19 @@ void UBackpackManagerComponent::Server_EquipGroundEquipmentToSlot_Implementation
 			}
 		}
 	}
-	
+
 	EquipmentSlots.Entries[TargetIndex].ItemInstance = nullptr;
 	EquipmentSlots.MarkItemDirty(EquipmentSlots.Entries[TargetIndex]);
-	
+
 	GroundItem->Destroy();
-	
+
 	UBackpackItemInstance* NewItem = NewObject<UBackpackItemInstance>(this);
 	NewItem->Definition = ItemDef;
 	NewItem->Quantity = Amount;
 	NewItem->ItemAttributes = GroundItem->SavedAttributes;
 
 	UBackpackItemFragment_Durability* DurabilityFrag = Cast<UBackpackItemFragment_Durability>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(ItemDef->GetClass(), UBackpackItemFragment_Durability::StaticClass()));
-	
+
 	bool bHasDurability = NewItem->ItemAttributes.ContainsByPredicate([](const FItemAttribute& Attr) {
 		return Attr.Tag == PUBGGameplayTag::PUBG_BackpackItemInstance_HelmetDurability || Attr.Tag == PUBGGameplayTag::PUBG_BackpackItemInstance_VestDurability;
 	});
@@ -613,60 +624,7 @@ void UBackpackManagerComponent::Server_DropWeaponSlot_Implementation(int32 SlotI
 
 	WeaponSlots.Entries[SlotIndex].ItemInstance = nullptr;
 	WeaponSlots.MarkItemDirty(WeaponSlots.Entries[SlotIndex]);
-	
-	if (DropItemClass && GetWorld())
-	{
-		FVector SpawnLoc = GetOwner()->GetActorLocation();
-		if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
-		{
-			if (APawn* P = PS->GetPawn()) 
-			{
-				SpawnLoc = P->GetActorLocation() + P->GetActorForwardVector() * 100.f;
-				SpawnLoc.Z -= P->GetSimpleCollisionHalfHeight();
-				SpawnLoc.X += FMath::RandRange(-30.f, 30.f);
-				SpawnLoc.Y += FMath::RandRange(-30.f, 30.f);
-			}
-		}
-		
-		FRotator RandomRot(FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f));
-		APickupItem* DroppedActor = GetWorld()->SpawnActor<APickupItem>(DropItemClass, SpawnLoc, RandomRot);
-		if (DroppedActor)
-		{
-			DroppedActor->InitItemData(ItemToDrop->Definition->GetClass(), ItemToDrop->Quantity);
-			DroppedActor->SavedAttachments = ItemToDrop->ItemAttachments; 
-			DroppedActor->SavedAttributes = ItemToDrop->ItemAttributes;   
-		}
-	}
 
-	OnInventoryChanged.Broadcast();
-}
-
-void UBackpackManagerComponent::Server_DropEquipmentSlot_Implementation(EEquipmentSlot TargetSlot)
-{
-	if (TargetSlot == EEquipmentSlot::None) return;
-	
-	int32 TargetIndex = static_cast<int32>(TargetSlot);
-	if (!GetOwner() || !GetOwner()->HasAuthority() || !EquipmentSlots.Entries.IsValidIndex(TargetIndex)) return;
-
-	UBackpackItemInstance* ItemToDrop = EquipmentSlots.Entries[TargetIndex].ItemInstance;
-	if (!ItemToDrop || !ItemToDrop->Definition) return;
-	
-	if (TargetSlot == EEquipmentSlot::Backpack || TargetSlot == EEquipmentSlot::Vest)
-	{
-		float ExtraCap = GetBackpackExtraCapacity(ItemToDrop->Definition);
-		float PredictedMax = GetMaxWeight() - ExtraCap;
-		
-		if (GetCurrentWeight() > PredictedMax)
-		{
-			return;
-		}
-
-		ApplyMaxBackpackCapacityGE(-ExtraCap);
-	}
-	
-	EquipmentSlots.Entries[TargetIndex].ItemInstance = nullptr;
-	EquipmentSlots.MarkItemDirty(EquipmentSlots.Entries[TargetIndex]);
-	
 	if (DropItemClass && GetWorld())
 	{
 		FVector SpawnLoc = GetOwner()->GetActorLocation();
@@ -680,7 +638,60 @@ void UBackpackManagerComponent::Server_DropEquipmentSlot_Implementation(EEquipme
 				SpawnLoc.Y += FMath::RandRange(-30.f, 30.f);
 			}
 		}
-		
+
+		FRotator RandomRot(FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f));
+		APickupItem* DroppedActor = GetWorld()->SpawnActor<APickupItem>(DropItemClass, SpawnLoc, RandomRot);
+		if (DroppedActor)
+		{
+			DroppedActor->InitItemData(ItemToDrop->Definition->GetClass(), ItemToDrop->Quantity);
+			DroppedActor->SavedAttachments = ItemToDrop->ItemAttachments;
+			DroppedActor->SavedAttributes = ItemToDrop->ItemAttributes;
+		}
+	}
+
+	OnInventoryChanged.Broadcast();
+}
+
+void UBackpackManagerComponent::Server_DropEquipmentSlot_Implementation(EEquipmentSlot TargetSlot)
+{
+	if (TargetSlot == EEquipmentSlot::None) return;
+
+	int32 TargetIndex = static_cast<int32>(TargetSlot);
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !EquipmentSlots.Entries.IsValidIndex(TargetIndex)) return;
+
+	UBackpackItemInstance* ItemToDrop = EquipmentSlots.Entries[TargetIndex].ItemInstance;
+	if (!ItemToDrop || !ItemToDrop->Definition) return;
+
+	if (TargetSlot == EEquipmentSlot::Backpack || TargetSlot == EEquipmentSlot::Vest)
+	{
+		float ExtraCap = GetBackpackExtraCapacity(ItemToDrop->Definition);
+		float PredictedMax = GetMaxWeight() - ExtraCap;
+
+		if (GetCurrentWeight() > PredictedMax)
+		{
+			return;
+		}
+
+		ApplyMaxBackpackCapacityGE(-ExtraCap);
+	}
+
+	EquipmentSlots.Entries[TargetIndex].ItemInstance = nullptr;
+	EquipmentSlots.MarkItemDirty(EquipmentSlots.Entries[TargetIndex]);
+
+	if (DropItemClass && GetWorld())
+	{
+		FVector SpawnLoc = GetOwner()->GetActorLocation();
+		if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
+		{
+			if (APawn* P = PS->GetPawn())
+			{
+				SpawnLoc = P->GetActorLocation() + P->GetActorForwardVector() * 100.f;
+				SpawnLoc.Z -= P->GetSimpleCollisionHalfHeight();
+				SpawnLoc.X += FMath::RandRange(-30.f, 30.f);
+				SpawnLoc.Y += FMath::RandRange(-30.f, 30.f);
+			}
+		}
+
 		FRotator RandomRot(FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f));
 		APickupItem* DroppedActor = GetWorld()->SpawnActor<APickupItem>(DropItemClass, SpawnLoc, RandomRot);
 		if (DroppedActor)
@@ -720,7 +731,7 @@ void UBackpackManagerComponent::Server_DropItem_Implementation(UBackpackItemInst
 	if (!ItemDef) return;
 
 	int32 AmountToDrop = ItemInstance->Quantity;
-	
+
 	int32 FoundIndex = INDEX_NONE;
 	for (int32 i = 0; i < BackpackItems.Entries.Num(); ++i)
 	{
@@ -730,17 +741,17 @@ void UBackpackManagerComponent::Server_DropItem_Implementation(UBackpackItemInst
 			break;
 		}
 	}
-	
+
 	if (FoundIndex == INDEX_NONE) return;
-	
+
 	BackpackItems.Entries.RemoveAt(FoundIndex);
 	BackpackItems.MarkArrayDirty();
-	
+
 	float UnitWeight = GetItemUnitWeight(ItemDef);
 	ApplyBackpackCapacityGE(-(AmountToDrop * UnitWeight));
-	
+
 	if (!DropItemClass || !GetWorld()) return;
-	
+
 	APawn* OwnerPawn = nullptr;
 	if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
 	{
@@ -751,18 +762,18 @@ void UBackpackManagerComponent::Server_DropItem_Implementation(UBackpackItemInst
 		OwnerPawn = P;
 	}
 	if (!OwnerPawn) return;
-	
+
 	FVector SpawnLoc = OwnerPawn->GetActorLocation();
-	
+
 	if (ACharacter* OwnerChar = Cast<ACharacter>(OwnerPawn))
 	{
 		SpawnLoc.Z -= OwnerChar->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	}
-	
-	SpawnLoc.Z += 10.f; 
+
+	SpawnLoc.Z += 10.f;
 	SpawnLoc.X += FMath::RandRange(-30.f, 30.f);
 	SpawnLoc.Y += FMath::RandRange(-30.f, 30.f);
-	
+
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	SpawnParams.Owner = OwnerPawn;
@@ -772,8 +783,189 @@ void UBackpackManagerComponent::Server_DropItem_Implementation(UBackpackItemInst
 	{
 		DroppedActor->InitItemData(ItemDef->GetClass(), AmountToDrop);
 	}
-	
+
 	OnInventoryChanged.Broadcast();
+}
+
+void UBackpackManagerComponent::Server_DropItemQuantity_Implementation(UBackpackItemInstance* ItemInstance, int32 Quantity)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !ItemInstance) return;
+
+	UBackpackItemDefinition* ItemDef = ItemInstance->Definition;
+	if (!ItemDef || Quantity <= 0) return;
+
+	int32 FoundIndex = INDEX_NONE;
+	for (int32 i = 0; i < BackpackItems.Entries.Num(); ++i)
+	{
+		if (BackpackItems.Entries[i].ItemInstance == ItemInstance)
+		{
+			FoundIndex = i;
+			break;
+		}
+	}
+	if (FoundIndex == INDEX_NONE) return;
+
+	const int32 CurrentQty = ItemInstance->Quantity;
+	const int32 AmountToDrop = FMath::Min(Quantity, CurrentQty);
+	const float UnitWeight = GetItemUnitWeight(ItemDef);
+
+	if (AmountToDrop >= CurrentQty)
+	{
+		BackpackItems.Entries.RemoveAt(FoundIndex);
+		BackpackItems.MarkArrayDirty();
+	}
+	else
+	{
+		ItemInstance->Quantity = CurrentQty - AmountToDrop;
+		BackpackItems.MarkItemDirty(BackpackItems.Entries[FoundIndex]);
+	}
+
+	ApplyBackpackCapacityGE(-(AmountToDrop * UnitWeight));
+	SpawnDropItem(ItemDef, AmountToDrop);
+
+	OnInventoryChanged.Broadcast();
+}
+
+void UBackpackManagerComponent::MoveAllItemsToDeathBox(ADeathBox* Box)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !Box) return;
+
+	const TFunction<UBackpackItemInstance*(const UBackpackItemInstance*)> CopyInstance = [&](const UBackpackItemInstance* Src) -> UBackpackItemInstance*
+	{
+		if (!Src || !Src->Definition) return nullptr;
+
+		UBackpackItemInstance* NewItem = NewObject<UBackpackItemInstance>(Box);
+		NewItem->Definition = Src->Definition;
+		NewItem->Quantity = Src->Quantity;
+		NewItem->ItemAttributes = Src->ItemAttributes;
+		for (const FItemAttachment& Attach : Src->ItemAttachments)
+		{
+			if (UBackpackItemInstance* AttachCopy = CopyInstance(Attach.ItemInstance))
+			{
+				FItemAttachment NewAttach;
+				NewAttach.Slot = Attach.Slot;
+				NewAttach.ItemInstance = AttachCopy;
+				NewItem->ItemAttachments.Add(NewAttach);
+			}
+		}
+		return NewItem;
+	};
+
+	const auto MoveEntry = [&](UBackpackItemInstance* Item)
+	{
+		if (UBackpackItemInstance* Copy = CopyInstance(Item))
+		{
+			Box->AddItem(Copy);
+		}
+	};
+
+	for (FBackpackSlotData& Entry : WeaponSlots.Entries)
+	{
+		MoveEntry(Entry.ItemInstance);
+		Entry.ItemInstance = nullptr;
+		WeaponSlots.MarkItemDirty(Entry);
+	}
+
+	for (FBackpackSlotData& Entry : EquipmentSlots.Entries)
+	{
+		MoveEntry(Entry.ItemInstance);
+		Entry.ItemInstance = nullptr;
+		EquipmentSlots.MarkItemDirty(Entry);
+	}
+
+	for (FBackpackSlotData& Entry : BackpackItems.Entries)
+	{
+		MoveEntry(Entry.ItemInstance);
+	}
+	BackpackItems.Entries.Empty();
+	BackpackItems.MarkArrayDirty();
+
+	OnInventoryChanged.Broadcast();
+}
+
+void UBackpackManagerComponent::AddNearbyDeathBox(ADeathBox* Box)
+{
+	if (!Box) return;
+	if (!NearbyDeathBoxes.Contains(Box))
+	{
+		NearbyDeathBoxes.Add(Box);
+		OnNearbyContainerChanged.Broadcast();
+	}
+}
+
+void UBackpackManagerComponent::RemoveNearbyDeathBox(ADeathBox* Box)
+{
+	if (!Box) return;
+	if (NearbyDeathBoxes.Remove(Box) > 0)
+	{
+		OnNearbyContainerChanged.Broadcast();
+	}
+}
+
+void UBackpackManagerComponent::Server_PickupFromBox_Implementation(ADeathBox* Box, UBackpackItemInstance* ItemInstance)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority()) return;
+	if (!Box || !IsValid(Box) || !ItemInstance || !ItemInstance->Definition) return;
+	if (!NearbyDeathBoxes.Contains(Box)) return;
+	if (!Box->GetContainedItems().Contains(ItemInstance)) return;
+
+	UBackpackItemDefinition* ItemDef = ItemInstance->Definition;
+
+	switch (ItemDef->ItemType)
+	{
+	case EItemType::Weapon:
+	case EItemType::MeleeWeapon:
+	case EItemType::Throwable:
+		{
+			const int32 SlotIndex = FindEmptyWeaponSlotForItem(ItemDef);
+			if (SlotIndex != INDEX_NONE && WeaponSlots.Entries.IsValidIndex(SlotIndex))
+			{
+				Box->RemoveItem(ItemInstance);
+				ItemInstance->Rename(nullptr, this);
+				WeaponSlots.Entries[SlotIndex].ItemInstance = ItemInstance;
+				WeaponSlots.MarkItemDirty(WeaponSlots.Entries[SlotIndex]);
+				AddReplicatedSubObject(ItemInstance);
+				for (const FItemAttachment& Attach : ItemInstance->ItemAttachments)
+				{
+					if (Attach.ItemInstance) AddReplicatedSubObject(Attach.ItemInstance);
+				}
+				OnWeaponAttachmentsChanged.Broadcast();
+				OnInventoryChanged.Broadcast();
+			}
+			return;
+		}
+	case EItemType::Equipment:
+		{
+			const EEquipmentSlot Slot = GetEquipmentSlotForItem(ItemDef);
+			const int32 SlotIndex = static_cast<int32>(Slot);
+			if (Slot != EEquipmentSlot::None && EquipmentSlots.Entries.IsValidIndex(SlotIndex)
+				&& EquipmentSlots.Entries[SlotIndex].ItemInstance == nullptr)
+			{
+				Box->RemoveItem(ItemInstance);
+				ItemInstance->Rename(nullptr, this);
+				EquipmentSlots.Entries[SlotIndex].ItemInstance = ItemInstance;
+				EquipmentSlots.MarkItemDirty(EquipmentSlots.Entries[SlotIndex]);
+				AddReplicatedSubObject(ItemInstance);
+				ApplyMaxBackpackCapacityGE(GetBackpackExtraCapacity(ItemDef));
+				OnInventoryChanged.Broadcast();
+			}
+			return;
+		}
+	default:
+		{
+			const int32 Added = AddItemToBackpack(ItemDef, ItemInstance->Quantity);
+			if (Added > 0)
+			{
+				ItemInstance->Quantity -= Added;
+				if (ItemInstance->Quantity <= 0)
+				{
+					Box->RemoveItem(ItemInstance);
+				}
+				OnInventoryChanged.Broadcast();
+			}
+			return;
+		}
+	}
 }
 
 void UBackpackManagerComponent::Server_PickupItem_Implementation(APickupItem* ItemToPickup)
@@ -783,7 +975,7 @@ void UBackpackManagerComponent::Server_PickupItem_Implementation(APickupItem* It
 
 	UBackpackItemDefinition* ItemDef = ItemToPickup->ItemDefinition.GetDefaultObject();
 	if (!ItemDef) return;
-	
+
 	if (ItemDef->ItemType == EItemType::Weapon || ItemDef->ItemType == EItemType::Equipment)
 	{
 		return;
@@ -791,7 +983,7 @@ void UBackpackManagerComponent::Server_PickupItem_Implementation(APickupItem* It
 
 	int32 Amount = ItemToPickup->Quantity;
 	int32 ActualAdded = AddItemToBackpack(ItemDef, Amount);
-	
+
 	int32 Remaining = Amount - ActualAdded;
 	if (Remaining > 0)
 	{
@@ -809,7 +1001,7 @@ void UBackpackManagerComponent::Server_SwapWeaponSlots_Implementation(int32 Inde
 {
 	if (!GetOwner() || !GetOwner()->HasAuthority()) return;
 	if (IndexA == IndexB) return;
-	
+
 	if ((IndexA != 0 && IndexA != 1) || (IndexB != 0 && IndexB != 1)) return;
 
 	if (!WeaponSlots.Entries.IsValidIndex(IndexA) || !WeaponSlots.Entries.IsValidIndex(IndexB)) return;
@@ -825,9 +1017,9 @@ void UBackpackManagerComponent::Server_EquipBackpackItemToWeaponSlot_Implementat
 	if (!GetOwner() || !GetOwner()->HasAuthority() || !ItemInstance) return;
 	if (!ItemInstance->Definition) return;
 	if (!WeaponSlots.Entries.IsValidIndex(TargetSlotIndex)) return;
-	
+
 	if (TargetSlotIndex != 3 && TargetSlotIndex != 4) return;
-	
+
 	const EItemType Type = ItemInstance->Definition->ItemType;
 	if (TargetSlotIndex == 3 && Type != EItemType::MeleeWeapon) return;
 	if (TargetSlotIndex == 4 && Type != EItemType::Throwable) return;
@@ -846,15 +1038,13 @@ void UBackpackManagerComponent::Server_EquipBackpackItemToWeaponSlot_Implementat
 	UBackpackItemDefinition* NewItemDef = ItemInstance->Definition;
 	int32 NewTotalQty = ItemInstance->Quantity;
 	UBackpackItemInstance* OldItem = WeaponSlots.Entries[TargetSlotIndex].ItemInstance;
-	
-	if (OldItem && OldItem->Definition == NewItemDef) return;
-	
+
 	float ItemUnitWeight = GetItemUnitWeight(NewItemDef);
 	if (OldItem && OldItem->Definition)
 	{
 		float OldItemWeight = GetItemUnitWeight(OldItem->Definition) * OldItem->Quantity;
 		float PredictedWeight = GetCurrentWeight() - ItemUnitWeight + OldItemWeight;
-		
+
 		if (PredictedWeight > GetMaxWeight())
 		{
 			return;
@@ -864,7 +1054,7 @@ void UBackpackManagerComponent::Server_EquipBackpackItemToWeaponSlot_Implementat
 	BackpackItems.Entries.RemoveAt(FoundIndex);
 	BackpackItems.MarkArrayDirty();
 	ApplyBackpackCapacityGE(-(ItemUnitWeight * NewTotalQty));
-	
+
 	if (OldItem && OldItem->Definition)
 	{
 		int32 Added = AddItemToBackpack(OldItem->Definition, OldItem->Quantity);
@@ -874,7 +1064,7 @@ void UBackpackManagerComponent::Server_EquipBackpackItemToWeaponSlot_Implementat
 			FVector SpawnLoc = GetOwner()->GetActorLocation();
 			if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
 			{
-				if (APawn* P = PS->GetPawn()) 
+				if (APawn* P = PS->GetPawn())
 				{
 					SpawnLoc = P->GetActorLocation() + P->GetActorForwardVector() * 100.f;
 					SpawnLoc.Z -= P->GetSimpleCollisionHalfHeight();
@@ -884,7 +1074,7 @@ void UBackpackManagerComponent::Server_EquipBackpackItemToWeaponSlot_Implementat
 			if (DroppedActor) DroppedActor->InitItemData(OldItem->Definition->GetClass(), Remain);
 		}
 	}
-	
+
 	if (NewTotalQty > 1)
 	{
 		int32 RemainQty = NewTotalQty - 1;
@@ -895,7 +1085,7 @@ void UBackpackManagerComponent::Server_EquipBackpackItemToWeaponSlot_Implementat
 			FVector SpawnLoc = GetOwner()->GetActorLocation();
 			if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
 			{
-				if (APawn* P = PS->GetPawn()) 
+				if (APawn* P = PS->GetPawn())
 				{
 					SpawnLoc = P->GetActorLocation() + P->GetActorForwardVector() * 100.f;
 					SpawnLoc.Z -= P->GetSimpleCollisionHalfHeight();
@@ -905,11 +1095,11 @@ void UBackpackManagerComponent::Server_EquipBackpackItemToWeaponSlot_Implementat
 			if (DroppedActor) DroppedActor->InitItemData(NewItemDef->GetClass(), Remain);
 		}
 	}
-	
+
 	UBackpackItemInstance* SlotItem = NewObject<UBackpackItemInstance>(this);
 	SlotItem->Definition = NewItemDef;
 	SlotItem->Quantity = 1;
-	
+
 	WeaponSlots.Entries[TargetSlotIndex].ItemInstance = SlotItem;
 	WeaponSlots.MarkItemDirty(WeaponSlots.Entries[TargetSlotIndex]);
 
@@ -920,7 +1110,7 @@ void UBackpackManagerComponent::Server_UnequipWeaponSlotToBackpack_Implementatio
 {
 	if (!GetOwner() || !GetOwner()->HasAuthority()) return;
 	if (!WeaponSlots.Entries.IsValidIndex(SlotIndex)) return;
-	
+
 	if (SlotIndex != 3 && SlotIndex != 4) return;
 
 	UBackpackItemInstance* ItemToUnequip = WeaponSlots.Entries[SlotIndex].ItemInstance;
@@ -928,12 +1118,12 @@ void UBackpackManagerComponent::Server_UnequipWeaponSlotToBackpack_Implementatio
 
 	int32 OriginalAmount = ItemToUnequip->Quantity;
 	int32 AddedAmount = AddItemToBackpack(ItemToUnequip->Definition, OriginalAmount);
-	
+
 	if (AddedAmount <= 0)
 	{
 		return;
 	}
-	
+
 	if (AddedAmount == OriginalAmount)
 	{
 		WeaponSlots.Entries[SlotIndex].ItemInstance = nullptr;
@@ -951,7 +1141,7 @@ void UBackpackManagerComponent::Server_UnequipWeaponSlotToBackpack_Implementatio
 void UBackpackManagerComponent::Server_EquipAttachmentToWeapon_Implementation(UBackpackItemInstance* BagAttachment, UBackpackItemInstance* WeaponInstance, EAttachmentSlot TargetSlot)
 {
 	if (!GetOwner() || !GetOwner()->HasAuthority() || !BagAttachment || !WeaponInstance) return;
-	
+
 	int32 FoundIndex = INDEX_NONE;
 	for (int32 i = 0; i < BackpackItems.Entries.Num(); ++i)
 	{
@@ -965,10 +1155,10 @@ void UBackpackManagerComponent::Server_EquipAttachmentToWeapon_Implementation(UB
 
 	BackpackItems.Entries.RemoveAt(FoundIndex);
 	BackpackItems.MarkArrayDirty();
-	
+
 	float UnitWeight = GetItemUnitWeight(BagAttachment->Definition);
 	ApplyBackpackCapacityGE(-(BagAttachment->Quantity * UnitWeight));
-	
+
 	for (int32 i = WeaponInstance->ItemAttachments.Num() - 1; i >= 0; --i)
 	{
 		if (WeaponInstance->ItemAttachments[i].Slot == TargetSlot)
@@ -985,7 +1175,7 @@ void UBackpackManagerComponent::Server_EquipAttachmentToWeapon_Implementation(UB
 	NewAttachment.Slot = TargetSlot;
 	NewAttachment.ItemInstance = BagAttachment;
 	WeaponInstance->ItemAttachments.Add(NewAttachment);
-	
+
 	for (int32 i = 0; i < WeaponSlots.Entries.Num(); ++i)
 	{
 		if (WeaponSlots.Entries[i].ItemInstance == WeaponInstance)
@@ -996,7 +1186,7 @@ void UBackpackManagerComponent::Server_EquipAttachmentToWeapon_Implementation(UB
 	}
 
 	OnWeaponAttachmentsChanged.Broadcast();
-	OnInventoryChanged.Broadcast(); 
+	OnInventoryChanged.Broadcast();
 }
 
 void UBackpackManagerComponent::Server_EquipGroundAttachmentToWeapon_Implementation(APickupItem* GroundAttachment, UBackpackItemInstance* WeaponInstance, EAttachmentSlot TargetSlot)
@@ -1005,13 +1195,13 @@ void UBackpackManagerComponent::Server_EquipGroundAttachmentToWeapon_Implementat
 
 	UBackpackItemDefinition* ItemDef = GroundAttachment->ItemDefinition.GetDefaultObject();
 	if (!ItemDef) return;
-	
+
 	UBackpackItemInstance* NewAttachment = NewObject<UBackpackItemInstance>(this);
 	NewAttachment->Definition = ItemDef;
 	NewAttachment->Quantity = 1;
-	
+
 	AddReplicatedSubObject(NewAttachment);
-	
+
 	for (int32 i = WeaponInstance->ItemAttachments.Num() - 1; i >= 0; --i)
 	{
 		if (WeaponInstance->ItemAttachments[i].Slot == TargetSlot)
@@ -1028,9 +1218,9 @@ void UBackpackManagerComponent::Server_EquipGroundAttachmentToWeapon_Implementat
 	NewAttachmentData.Slot = TargetSlot;
 	NewAttachmentData.ItemInstance = NewAttachment;
 	WeaponInstance->ItemAttachments.Add(NewAttachmentData);
-	
+
 	GroundAttachment->Destroy();
-	
+
 	for (int32 i = 0; i < WeaponSlots.Entries.Num(); ++i)
 	{
 		if (WeaponSlots.Entries[i].ItemInstance == WeaponInstance)
@@ -1061,7 +1251,7 @@ void UBackpackManagerComponent::Server_UnequipAttachmentToBackpack_Implementatio
 
 	UBackpackItemInstance* Attachment = WeaponInstance->ItemAttachments[FoundIndex].ItemInstance;
 	if (!Attachment) return;
-	
+
 	int32 OriginalAmount = Attachment->Quantity;
 	int32 AddedAmount = AddItemToBackpack(Attachment->Definition, OriginalAmount);
 
@@ -1075,7 +1265,7 @@ void UBackpackManagerComponent::Server_UnequipAttachmentToBackpack_Implementatio
 	{
 		Attachment->Quantity = OriginalAmount - AddedAmount;
 	}
-	
+
 	for (int32 i = 0; i < WeaponSlots.Entries.Num(); ++i)
 	{
 		if (WeaponSlots.Entries[i].ItemInstance == WeaponInstance)
@@ -1106,9 +1296,9 @@ void UBackpackManagerComponent::Server_DropAttachment_Implementation(UBackpackIt
 
 	UBackpackItemInstance* Attachment = WeaponInstance->ItemAttachments[FoundIndex].ItemInstance;
 	if (!Attachment) return;
-	
+
 	WeaponInstance->ItemAttachments.RemoveAt(FoundIndex);
-	
+
 	if (DropItemClass && GetWorld())
 	{
 		FVector SpawnLoc = GetOwner()->GetActorLocation();
@@ -1129,7 +1319,7 @@ void UBackpackManagerComponent::Server_DropAttachment_Implementation(UBackpackIt
 			DroppedActor->InitItemData(Attachment->Definition->GetClass(), Attachment->Quantity);
 		}
 	}
-	
+
 	for (int32 i = 0; i < WeaponSlots.Entries.Num(); ++i)
 	{
 		if (WeaponSlots.Entries[i].ItemInstance == WeaponInstance)
@@ -1147,7 +1337,7 @@ void UBackpackManagerComponent::Server_QuickPickupItem_Implementation(APickupIte
 {
 	if (!GetOwner() || !GetOwner()->HasAuthority()) return;
 	if (!ItemToPickup || !IsValid(ItemToPickup) || !ItemToPickup->ItemDefinition) return;
-	
+
 	if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
 	{
 		if (APawn* P = PS->GetPawn())
@@ -1162,13 +1352,28 @@ void UBackpackManagerComponent::Server_QuickPickupItem_Implementation(APickupIte
 	switch (ItemDef->ItemType)
 	{
 	case EItemType::Weapon:
-	case EItemType::MeleeWeapon:
-	case EItemType::Throwable:
 		{
+
 			const int32 SlotIndex = FindEmptyWeaponSlotForItem(ItemDef);
 			if (SlotIndex != INDEX_NONE)
 			{
 				Server_EquipGroundWeaponToSlot_Implementation(ItemToPickup, SlotIndex);
+			}
+			break;
+		}
+	case EItemType::MeleeWeapon:
+	case EItemType::Throwable:
+		{
+
+			const int32 SlotIndex = FindEmptyWeaponSlotForItem(ItemDef);
+			if (SlotIndex != INDEX_NONE && WeaponSlots.Entries.IsValidIndex(SlotIndex)
+				&& WeaponSlots.Entries[SlotIndex].ItemInstance == nullptr)
+			{
+				Server_EquipGroundWeaponToSlot_Implementation(ItemToPickup, SlotIndex);
+			}
+			else
+			{
+				AddGroundItemToBackpack(ItemToPickup);
 			}
 			break;
 		}
@@ -1183,7 +1388,7 @@ void UBackpackManagerComponent::Server_QuickPickupItem_Implementation(APickupIte
 	case EItemType::Equipment:
 		{
 			const EEquipmentSlot Slot = GetEquipmentSlotForItem(ItemDef);
-			
+
 			if (Slot != EEquipmentSlot::None)
 			{
 				Server_EquipGroundEquipmentToSlot_Implementation(ItemToPickup, Slot);
@@ -1196,15 +1401,178 @@ void UBackpackManagerComponent::Server_QuickPickupItem_Implementation(APickupIte
 	}
 }
 
+void UBackpackManagerComponent::SpawnDropItem(UBackpackItemDefinition* ItemDef, int32 Quantity)
+{
+	if (!ItemDef || Quantity <= 0 || !DropItemClass || !GetWorld()) return;
+
+	FVector SpawnLoc = GetOwner()->GetActorLocation();
+	if (APlayerState* PS = Cast<APlayerState>(GetOwner()))
+	{
+		if (APawn* P = PS->GetPawn())
+		{
+			SpawnLoc = P->GetActorLocation() + P->GetActorForwardVector() * 100.f;
+			SpawnLoc.Z -= P->GetSimpleCollisionHalfHeight();
+			SpawnLoc.X += FMath::RandRange(-30.f, 30.f);
+			SpawnLoc.Y += FMath::RandRange(-30.f, 30.f);
+		}
+	}
+
+	FRotator RandomRot(FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f), FMath::RandRange(0.f, 360.f));
+	APickupItem* DroppedActor = GetWorld()->SpawnActor<APickupItem>(DropItemClass, SpawnLoc, RandomRot);
+	if (DroppedActor)
+	{
+		DroppedActor->InitItemData(ItemDef->GetClass(), Quantity);
+	}
+}
+
+void UBackpackManagerComponent::Server_UnequipAttachmentPreferBackpack_Implementation(UBackpackItemInstance* WeaponInstance, EAttachmentSlot TargetSlot)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !WeaponInstance) return;
+
+	int32 FoundIndex = INDEX_NONE;
+	for (int32 i = 0; i < WeaponInstance->ItemAttachments.Num(); ++i)
+	{
+		if (WeaponInstance->ItemAttachments[i].Slot == TargetSlot)
+		{
+			FoundIndex = i;
+			break;
+		}
+	}
+	if (FoundIndex == INDEX_NONE) return;
+
+	UBackpackItemInstance* Attachment = WeaponInstance->ItemAttachments[FoundIndex].ItemInstance;
+	if (!Attachment || !Attachment->Definition) return;
+
+	const int32 OriginalAmount = Attachment->Quantity;
+	const int32 AddedAmount = AddItemToBackpack(Attachment->Definition, OriginalAmount);
+	const int32 Remain = OriginalAmount - AddedAmount;
+
+	WeaponInstance->ItemAttachments.RemoveAt(FoundIndex);
+
+	if (Remain > 0)
+	{
+		SpawnDropItem(Attachment->Definition, Remain);
+	}
+
+	for (int32 i = 0; i < WeaponSlots.Entries.Num(); ++i)
+	{
+		if (WeaponSlots.Entries[i].ItemInstance == WeaponInstance)
+		{
+			WeaponSlots.MarkItemDirty(WeaponSlots.Entries[i]);
+			break;
+		}
+	}
+
+	OnWeaponAttachmentsChanged.Broadcast();
+	OnInventoryChanged.Broadcast();
+}
+
+void UBackpackManagerComponent::Server_EquipBackpackItemToEquipmentSlot_Implementation(UBackpackItemInstance* ItemInstance)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !ItemInstance || !ItemInstance->Definition) return;
+
+	UBackpackItemDefinition* ItemDef = ItemInstance->Definition;
+	const EEquipmentSlot Slot = GetEquipmentSlotForItem(ItemDef);
+	if (Slot == EEquipmentSlot::None) return;
+
+	const int32 TargetIndex = static_cast<int32>(Slot);
+	if (!EquipmentSlots.Entries.IsValidIndex(TargetIndex)) return;
+
+	int32 FoundIndex = INDEX_NONE;
+	for (int32 i = 0; i < BackpackItems.Entries.Num(); ++i)
+	{
+		if (BackpackItems.Entries[i].ItemInstance == ItemInstance)
+		{
+			FoundIndex = i;
+			break;
+		}
+	}
+	if (FoundIndex == INDEX_NONE) return;
+
+	UBackpackItemInstance* OldEquip = EquipmentSlots.Entries[TargetIndex].ItemInstance;
+	const float UnitWeight = GetItemUnitWeight(ItemDef);
+	const int32 NewTotalQty = ItemInstance->Quantity;
+
+	if (Slot == EEquipmentSlot::Backpack || Slot == EEquipmentSlot::Vest)
+	{
+		const float OldExtraCap = (OldEquip && OldEquip->Definition) ? GetBackpackExtraCapacity(OldEquip->Definition) : 0.f;
+		const float NewExtraCap = GetBackpackExtraCapacity(ItemDef);
+
+		float WeightAfter = GetCurrentWeight() - UnitWeight * NewTotalQty;
+		if (OldEquip && OldEquip->Definition)
+		{
+			WeightAfter += GetItemUnitWeight(OldEquip->Definition) * OldEquip->Quantity;
+		}
+
+		if (NewExtraCap < OldExtraCap && WeightAfter > (GetMaxWeight() - OldExtraCap + NewExtraCap))
+		{
+			return;
+		}
+
+		ApplyMaxBackpackCapacityGE(NewExtraCap - OldExtraCap);
+	}
+	else if (OldEquip && OldEquip->Definition)
+	{
+		const float PredictedWeight = GetCurrentWeight() - UnitWeight * NewTotalQty + GetItemUnitWeight(OldEquip->Definition) * OldEquip->Quantity;
+		if (PredictedWeight > GetMaxWeight()) return;
+	}
+
+	BackpackItems.Entries.RemoveAt(FoundIndex);
+	BackpackItems.MarkArrayDirty();
+	ApplyBackpackCapacityGE(-(UnitWeight * NewTotalQty));
+
+	if (OldEquip && OldEquip->Definition)
+	{
+		const int32 Added = AddItemToBackpack(OldEquip->Definition, OldEquip->Quantity);
+		const int32 Remain = OldEquip->Quantity - Added;
+		if (Remain > 0)
+		{
+			SpawnDropItem(OldEquip->Definition, Remain);
+		}
+	}
+
+	EquipmentSlots.Entries[TargetIndex].ItemInstance = ItemInstance;
+	EquipmentSlots.MarkItemDirty(EquipmentSlots.Entries[TargetIndex]);
+
+	OnInventoryChanged.Broadcast();
+}
+
+UBackpackItemInstance* UBackpackManagerComponent::FindWeaponForAttachment(UBackpackItemDefinition* AttachDef) const
+{
+	if (!AttachDef) return nullptr;
+
+	UBackpackItemFragment_Attachment* AttachFrag = Cast<UBackpackItemFragment_Attachment>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(AttachDef->GetClass(), UBackpackItemFragment_Attachment::StaticClass()));
+	if (!AttachFrag) return nullptr;
+
+	for (int32 SlotIndex = 0; SlotIndex <= 2; ++SlotIndex)
+	{
+		UBackpackItemInstance* WeaponInst = GetWeaponSlotItem(SlotIndex);
+		if (!WeaponInst || !WeaponInst->Definition) continue;
+
+		UBackpackItemFragment_Weapon* WeaponFrag = Cast<UBackpackItemFragment_Weapon>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(WeaponInst->Definition->GetClass(), UBackpackItemFragment_Weapon::StaticClass()));
+		if (!WeaponFrag) continue;
+		if (!WeaponFrag->SupportedAttachmentSlots.Contains(AttachFrag->TargetSlot)) continue;
+
+		const bool bAlreadyHas = WeaponInst->ItemAttachments.ContainsByPredicate([&](const FItemAttachment& Attach) { return Attach.Slot == AttachFrag->TargetSlot; });
+		if (!bAlreadyHas) return WeaponInst;
+	}
+	return nullptr;
+}
+
 bool UBackpackManagerComponent::AddItemToNearbyPickupItems(APickupItem* PickupItemActor)
 {
 	if (!PickupItemActor) return false;
-	
+
 	if (!NearbyPickupItems.Contains(PickupItemActor))
 	{
 		NearbyPickupItems.Add(PickupItemActor);
 		OnEnterPickupRange.Broadcast(PickupItemActor);
-		
+
+		UE_LOG(LogTemp, Warning, TEXT("PUBGNearby: + %s def=%s netmode=%d"),
+			*PickupItemActor->GetName(),
+			PickupItemActor->ItemDefinition ? *PickupItemActor->ItemDefinition->GetName() : TEXT("NULL"),
+			GetOwner() ? static_cast<int32>(GetOwner()->GetNetMode()) : -1);
+
 		return true;
 	}
 	return false;
@@ -1213,7 +1581,7 @@ bool UBackpackManagerComponent::AddItemToNearbyPickupItems(APickupItem* PickupIt
 void UBackpackManagerComponent::RemoveItemFromNearbyPickupItems(APickupItem* PickupItemActor)
 {
 	if (!PickupItemActor) return;
-	
+
 	if (NearbyPickupItems.Remove(PickupItemActor) > 0)
 	{
 		OnLeavePickupRange.Broadcast(PickupItemActor);
@@ -1289,6 +1657,29 @@ TArray<UBackpackItemInstance*> UBackpackManagerComponent::GetBackpackItems() con
 	{
 		if (Entry.ItemInstance) Result.Add(Entry.ItemInstance);
 	}
+
+	auto CategoryOrder = [](const UBackpackItemInstance* Item)
+	{
+		const EItemType Type = (Item && Item->Definition) ? Item->Definition->ItemType : EItemType::None;
+		switch (Type)
+		{
+		case EItemType::Weapon:      return 0;
+		case EItemType::MeleeWeapon: return 1;
+		case EItemType::Equipment:   return 2;
+		case EItemType::Healing:     return 3;
+		case EItemType::Energy:      return 4;
+		case EItemType::Attachment:  return 5;
+		case EItemType::Throwable:   return 6;
+		case EItemType::Ammo:        return 7;
+		default:                     return 8;
+		}
+	};
+
+	Result.StableSort([&](const UBackpackItemInstance& A, const UBackpackItemInstance& B)
+	{
+		return CategoryOrder(&A) < CategoryOrder(&B);
+	});
+
 	return Result;
 }
 

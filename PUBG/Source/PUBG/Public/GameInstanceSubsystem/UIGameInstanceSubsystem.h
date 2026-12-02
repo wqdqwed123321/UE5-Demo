@@ -1,5 +1,3 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
 #pragma once
 
 #include "CoreMinimal.h"
@@ -12,19 +10,17 @@ class UCommonUserWidget;
 class UActivatableWidget_KillFeed;
 class UBaseCommonActivatableWidget;
 class UGameCommonUserWidget;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UUIGameInstanceSubsystem : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
-	
+
 public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
-	
+
 	static UUIGameInstanceSubsystem* Get(const UObject* WorldContextObject);
-	
+
 public:
 	UFUNCTION(BlueprintCallable)
 	void RegisterCreatedPrimaryLayoutWidget(UGameCommonUserWidget* InCreatedWidget);
@@ -32,7 +28,12 @@ public:
 	bool IsWidgetActiveInStack(const FGameplayTag& StackTag, TSubclassOf<UBaseCommonActivatableWidget> WidgetClass) const;
 	UBaseCommonActivatableWidget* GetTopWidgetInStack(const FGameplayTag& StackTag);
 	void RegisterEmbeddedWidget(UCommonUserWidget* InWidget);
-	
+
+	void SetMatchHUDVisible(bool bVisible);
+	bool IsMatchHUDVisible() const { return bMatchHUDVisible; }
+
+	bool IsMenuStackActive();
+
 public:
 	template<typename T>
 	T* GetEmbeddedWidget() const
@@ -49,11 +50,13 @@ public:
 		}
 		return nullptr;
 	}
-	
+
 private:
 	UPROPERTY(Transient)
 	TObjectPtr<UGameCommonUserWidget> CreatedPrimaryLayout;
-	
+
 	UPROPERTY(Transient)
 	TMap<TSubclassOf<UCommonUserWidget>, TWeakObjectPtr<UCommonUserWidget>> EmbeddedWidgets;
+
+	bool bMatchHUDVisible = true;
 };

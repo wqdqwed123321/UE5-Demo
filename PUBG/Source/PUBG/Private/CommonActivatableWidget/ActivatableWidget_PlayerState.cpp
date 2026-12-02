@@ -9,11 +9,14 @@
 #include "Components/SizeBox.h"
 #include "Components/TextBlock.h"
 #include "Components/ProgressBar.h"
+#include "CommonActivatableWidget/ActivatableWidget_Countdown.h"
+#include "GameInstanceSubsystem/UIGameInstanceSubsystem.h"
 #include "GameFramework/PlayerState.h"
 #include "PlayerController/GlobalPlayerController.h"
 #include "AbilitySystemInterface.h"
 #include "AbilitySystemComponent/CharacterAbilitySystemComponent.h"
 #include "AttributeSet/CharacterAttributeSet.h"
+#include "Blueprint/WidgetTree.h"
 #include "Object/BackpackItemDefinition.h"
 #include "Object/BackpackItemFragment_Ammo.h"
 #include "Object/BackpackItemFragment_Weapon.h"
@@ -25,32 +28,104 @@ TOptional<FUIInputConfig> UActivatableWidget_PlayerState::GetDesiredInputConfig(
 	return FUIInputConfig(ECommonInputMode::Game, EMouseCaptureMode::CapturePermanently, true);
 }
 
+void UActivatableWidget_PlayerState::SetMatchHUDVisible(bool bVisible)
+{
+	bMatchHUDVisibleState = bVisible;
+	ApplyMatchPhaseVisibility();
+}
+
+void UActivatableWidget_PlayerState::ApplyMatchPhaseVisibility()
+{
+
+	auto ApplyOne = [this](UWidget* W)
+	{
+		if (!W) return;
+		if (!bMatchHUDVisibleState)
+		{
+			if (W->GetVisibility() != ESlateVisibility::Collapsed)
+			{
+				SavedMatchPhaseVisibility.FindOrAdd(W) = W->GetVisibility();
+				W->SetVisibility(ESlateVisibility::Collapsed);
+			}
+		}
+		else if (const ESlateVisibility* Prev = SavedMatchPhaseVisibility.Find(W))
+		{
+			W->SetVisibility(*Prev);
+		}
+	};
+
+	if (WidgetTree)
+	{
+		ApplyOne(WidgetTree->FindWidget<USizeBox>(FName(TEXT("SizeBox_0"))));
+		ApplyOne(WidgetTree->FindWidget<USizeBox>(FName(TEXT("SizeBox_647"))));
+	}
+
+	ApplyOne(SizeBox_Primary);
+	ApplyOne(Image_Primary1);
+	ApplyOne(Image_Primary2);
+	ApplyOne(SizeBox_Secondary);
+	ApplyOne(SizeBox_Pistol);
+	ApplyOne(Image_Pistol);
+	ApplyOne(SizeBox_Melee);
+	ApplyOne(Image_Melee);
+	ApplyOne(SizeBox_Throw);
+	ApplyOne(Image_Throw);
+}
+
 void UActivatableWidget_PlayerState::NativeOnActivated()
 {
 	Super::NativeOnActivated();
 
+	if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
+	{
+		UISub->RegisterEmbeddedWidget(this);
+	}
+
+	ApplyMatchPhaseVisibility();
+
 	if (SizeBox_GunInfo) SizeBox_GunInfo->SetVisibility(ESlateVisibility::Hidden);
-	
+
+	CachedObservedChar = GetObservedCharacter();
 	InitUIWithBackpack();
 	InitUIWithASC();
 
-	if (APlayerCharacter* PC = Cast<APlayerCharacter>(GetOwningPlayerPawn()))
+	if (APlayerCharacter* Observed = CachedObservedChar.Get())
 	{
-		PC->OnWeaponSlotChanged.RemoveDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
-		PC->OnWeaponSlotChanged.AddDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
+		Observed->OnWeaponSlotChanged.RemoveDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
+		Observed->OnWeaponSlotChanged.AddDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
 	}
 }
 
 void UActivatableWidget_PlayerState::NativeOnDeactivated()
 {
-	if (APlayerCharacter* PC = Cast<APlayerCharacter>(GetOwningPlayerPawn()))
+	UnbindObservedCharacter();
+	Super::NativeOnDeactivated();
+}
+
+APlayerCharacter* UActivatableWidget_PlayerState::GetObservedCharacter() const
+{
+	AGlobalPlayerController* PC = GetOwningPlayerController();
+	if (!PC) return nullptr;
+
+	if (APlayerCharacter* SpectateTarget = PC->GetSpectateTarget())
 	{
-		PC->OnWeaponSlotChanged.RemoveDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
+		return SpectateTarget;
+	}
+
+	return Cast<APlayerCharacter>(PC->GetPawn());
+}
+
+void UActivatableWidget_PlayerState::UnbindObservedCharacter()
+{
+	if (APlayerCharacter* OldChar = CachedObservedChar.Get())
+	{
+		OldChar->OnWeaponSlotChanged.RemoveDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
 	}
 
 	if (CachedBackpackComp)
 	{
 		CachedBackpackComp->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
+		CachedBackpackComp = nullptr;
 	}
 
 	if (UCharacterAbilitySystemComponent* ASC = CachedASC.Get())
@@ -58,19 +133,39 @@ void UActivatableWidget_PlayerState::NativeOnDeactivated()
 		ASC->GetGameplayAttributeValueChangeDelegate(UCharacterAttributeSet::GetHealthAttribute()).Remove(HealthChangedHandle);
 		ASC->GetGameplayAttributeValueChangeDelegate(UCharacterAttributeSet::GetDownedMaxHealthAttribute()).Remove(DownedMaxHealthChangedHandle);
 		ASC->GetGameplayAttributeValueChangeDelegate(UCharacterAttributeSet::GetDownedHealthAttribute()).Remove(DownedHealthChangedHandle);
-		
+
 		ASC->OnHealStartedDelegate.RemoveDynamic(this, &UActivatableWidget_PlayerState::HandleHealStarted);
 		ASC->OnHealCompletedDelegate.RemoveDynamic(this, &UActivatableWidget_PlayerState::HandleHealCompleted);
 		ASC->OnHealCancelledDelegate.RemoveDynamic(this, &UActivatableWidget_PlayerState::HandleHealCancelled);
 	}
 
-	Super::NativeOnDeactivated();
+	CachedASC = nullptr;
+	CachedObservedChar = nullptr;
+}
+
+void UActivatableWidget_PlayerState::PollObservedCharacterSwitch()
+{
+	APlayerCharacter* Observed = GetObservedCharacter();
+	if (!Observed || Observed == CachedObservedChar.Get()) return;
+
+	UnbindObservedCharacter();
+	CachedObservedChar = Observed;
+
+	Observed->OnWeaponSlotChanged.RemoveDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
+	Observed->OnWeaponSlotChanged.AddDynamic(this, &UActivatableWidget_PlayerState::OnInventoryChanged);
+
+	CachedBackpackComp = nullptr;
+	InitUIWithBackpack();
+	InitUIWithASC();
+	OnInventoryChanged();
 }
 
 void UActivatableWidget_PlayerState::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
-	
+
+	if (!bMatchHUDVisibleState) return;
+
 	if (bDamageDelaying)
 	{
 		if (DamageDelayTimer > 0.f)
@@ -87,7 +182,7 @@ void UActivatableWidget_PlayerState::NativeTick(const FGeometry& MyGeometry, flo
 				DamageDelayPercent = DamageDelayTargetPercent;
 				UpdateDamageDelayBar();
 				bDamageDelaying = false;
-				
+
 				if (APlayerCharacter* Char = Cast<APlayerCharacter>(GetOwningPlayerPawn()))
 				{
 					if (Char->GetLifeState() == ECharacterLifeState::Downed)
@@ -109,7 +204,9 @@ void UActivatableWidget_PlayerState::NativeTick(const FGeometry& MyGeometry, flo
 		}
 	}
 
-	APlayerCharacter* PC = Cast<APlayerCharacter>(GetOwningPlayerPawn());
+	PollObservedCharacterSwitch();
+
+	APlayerCharacter* PC = GetObservedCharacter();
 	if (!PC) return;
 
 	if (bWasTogglingFireMode && !PC->GetIsTogglingFireMode())
@@ -121,7 +218,12 @@ void UActivatableWidget_PlayerState::NativeTick(const FGeometry& MyGeometry, flo
 
 void UActivatableWidget_PlayerState::InitUIWithBackpack()
 {
-	APlayerState* PS = GetOwningPlayerState();
+
+	APlayerState* PS = nullptr;
+	if (const APlayerCharacter* Observed = GetObservedCharacter())
+	{
+		PS = Observed->GetPlayerState();
+	}
 	if (!PS)
 	{
 		GetWorld()->GetTimerManager().SetTimerForNextTick(this, &UActivatableWidget_PlayerState::InitUIWithBackpack);
@@ -143,10 +245,9 @@ void UActivatableWidget_PlayerState::InitUIWithBackpack()
 
 void UActivatableWidget_PlayerState::RefreshWeaponSlotUI()
 {
-	APlayerCharacter* PC = Cast<APlayerCharacter>(GetOwningPlayerPawn());
-	APlayerState* PS = GetOwningPlayerState();
-	UBackpackManagerComponent* Comp = PS ? PS->FindComponentByClass<UBackpackManagerComponent>() : nullptr;
-	
+	APlayerCharacter* PC = GetObservedCharacter();
+	UBackpackManagerComponent* Comp = CachedBackpackComp;
+
 	if (!PC || !Comp) return;
 
 	bool bHasGun = PC->IsHoldingFireArm();
@@ -156,19 +257,19 @@ void UActivatableWidget_PlayerState::RefreshWeaponSlotUI()
 	}
 
 	ECharacterHeldSlot CurrentSlot = PC->GetCharacterHeldSlot();
-	
+
 	UBackpackItemInstance* Primary1Item = Comp->GetWeaponSlotItem(0);
 	UBackpackItemInstance* Primary2Item = Comp->GetWeaponSlotItem(1);
 	UBackpackItemInstance* PistolItem   = Comp->GetWeaponSlotItem(2);
 	UBackpackItemInstance* MeleeItem    = Comp->GetWeaponSlotItem(3);
 	UBackpackItemInstance* ThrowItem    = Comp->GetWeaponSlotItem(4);
-	
+
 	if (SizeBox_Primary)   SizeBox_Primary->SetVisibility(Primary1Item ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 	if (SizeBox_Secondary) SizeBox_Secondary->SetVisibility(Primary2Item ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 	if (SizeBox_Pistol)    SizeBox_Pistol->SetVisibility(PistolItem ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 	if (SizeBox_Melee)     SizeBox_Melee->SetVisibility(MeleeItem ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 	if (SizeBox_Throw)     SizeBox_Throw->SetVisibility(ThrowItem ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
-	
+
 	UpdateWeaponSlotUI(Image_Primary1, ECharacterHeldSlot::Primary1, CurrentSlot, Primary1Item);
 	UpdateWeaponSlotUI(Image_Primary2, ECharacterHeldSlot::Primary2, CurrentSlot, Primary2Item);
 	UpdateWeaponSlotUI(Image_Pistol,   ECharacterHeldSlot::Secondary, CurrentSlot, PistolItem);
@@ -179,18 +280,18 @@ void UActivatableWidget_PlayerState::RefreshWeaponSlotUI()
 void UActivatableWidget_PlayerState::UpdateWeaponSlotUI(UImage* TargetImage, ECharacterHeldSlot SlotEnum, ECharacterHeldSlot CurrentHeldSlot, UBackpackItemInstance* Item)
 {
 	if (!TargetImage) return;
-	
+
 	if (!Item || !Item->Definition)
 	{
 		TargetImage->SetVisibility(ESlateVisibility::Collapsed);
 		return;
 	}
-	
+
 	TargetImage->SetVisibility(ESlateVisibility::HitTestInvisible);
 	TargetImage->SetColorAndOpacity(FLinearColor(1.f, 1.f, 1.f, 0.6f));
-	
+
 	UBackpackItemFragment_WhiteIcon* IconFrag = Cast<UBackpackItemFragment_WhiteIcon>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(Item->Definition->GetClass(), UBackpackItemFragment_WhiteIcon::StaticClass()));
-	
+
 	if (IconFrag && IconFrag->Icon)
 	{
 		TargetImage->SetBrushFromTexture(IconFrag->Icon);
@@ -204,7 +305,7 @@ void UActivatableWidget_PlayerState::UpdateWeaponSlotUI(UImage* TargetImage, ECh
 
 void UActivatableWidget_PlayerState::RefreshFireModeUI()
 {
-	APlayerCharacter* PC = Cast<APlayerCharacter>(GetOwningPlayerPawn());
+	APlayerCharacter* PC = GetObservedCharacter();
 	if (!PC) return;
 
 	bool bHasGun = PC->IsHoldingFireArm();
@@ -229,9 +330,8 @@ void UActivatableWidget_PlayerState::RefreshAmmoUI()
 {
 	if (!TextBlock_CurrentNumber || !TextBlock_BackNumber) return;
 
-	APlayerCharacter* PC = Cast<APlayerCharacter>(GetOwningPlayerPawn());
-	APlayerState* PS = GetOwningPlayerState();
-	UBackpackManagerComponent* Comp = PS ? PS->FindComponentByClass<UBackpackManagerComponent>() : nullptr;
+	APlayerCharacter* PC = GetObservedCharacter();
+	UBackpackManagerComponent* Comp = CachedBackpackComp;
 
 	if (!PC || !Comp) return;
 
@@ -281,10 +381,9 @@ void UActivatableWidget_PlayerState::RefreshAmmoUI()
 
 void UActivatableWidget_PlayerState::RefreshEquipmentUI()
 {
-	APlayerState* PS = GetOwningPlayerState();
-	UBackpackManagerComponent* Comp = PS ? PS->FindComponentByClass<UBackpackManagerComponent>() : nullptr;
+	UBackpackManagerComponent* Comp = CachedBackpackComp;
 	if (!Comp) return;
-	
+
 	UBackpackItemInstance* HelmetItem = Comp->GetEquipmentItem(EEquipmentSlot::Helmet);
 	if (Image_Helmet)
 	{
@@ -297,7 +396,7 @@ void UActivatableWidget_PlayerState::RefreshEquipmentUI()
 		if (IconFrag && IconFrag->Icon) Image_Helmet->SetBrushFromTexture(IconFrag->Icon);
 		else if (Default_Helmet)        Image_Helmet->SetBrushFromTexture(Default_Helmet);
 	}
-	
+
 	UBackpackItemInstance* VestItem = Comp->GetEquipmentItem(EEquipmentSlot::Vest);
 	if (Image_Armor)
 	{
@@ -318,7 +417,7 @@ void UActivatableWidget_PlayerState::OnInventoryChanged()
 	RefreshAmmoUI();
 	RefreshEquipmentUI();
 
-	APlayerCharacter* PC = Cast<APlayerCharacter>(GetOwningPlayerPawn());
+	APlayerCharacter* PC = GetObservedCharacter();
 	if (PC)
 	{
 		if (!PC->GetIsTogglingFireMode())
@@ -334,16 +433,17 @@ void UActivatableWidget_PlayerState::OnInventoryChanged()
 
 UCharacterAbilitySystemComponent* UActivatableWidget_PlayerState::GetASC() const
 {
-	AGlobalPlayerController* PC = GetOwningPlayerController();
-	if (!PC) return nullptr;
 
-	if (APawn* Pawn = PC->GetPawn())
+	if (const APlayerCharacter* Observed = GetObservedCharacter())
 	{
-		if (IAbilitySystemInterface* ASI = Cast<IAbilitySystemInterface>(Pawn))
+		if (UCharacterAbilitySystemComponent* ASC = Cast<UCharacterAbilitySystemComponent>(Observed->GetAbilitySystemComponent()))
 		{
-			return Cast<UCharacterAbilitySystemComponent>(ASI->GetAbilitySystemComponent());
+			return ASC;
 		}
 	}
+
+	AGlobalPlayerController* PC = GetOwningPlayerController();
+	if (!PC) return nullptr;
 
 	if (APlayerState* PS = PC->PlayerState)
 	{
@@ -370,7 +470,7 @@ void UActivatableWidget_PlayerState::InitUIWithASC()
 	HealthChangedHandle = BaseASC->GetGameplayAttributeValueChangeDelegate(UCharacterAttributeSet::GetHealthAttribute()).AddUObject(this, &UActivatableWidget_PlayerState::OnHealthChanged);
 	DownedMaxHealthChangedHandle = BaseASC->GetGameplayAttributeValueChangeDelegate(UCharacterAttributeSet::GetDownedMaxHealthAttribute()).AddUObject(this, &UActivatableWidget_PlayerState::OnDownedHealthChanged);
 	DownedHealthChangedHandle = BaseASC->GetGameplayAttributeValueChangeDelegate(UCharacterAttributeSet::GetDownedHealthAttribute()).AddUObject(this, &UActivatableWidget_PlayerState::OnDownedHealthChanged);
-	
+
 	BaseASC->OnHealStartedDelegate.AddDynamic(this, &UActivatableWidget_PlayerState::HandleHealStarted);
 	BaseASC->OnHealCompletedDelegate.AddDynamic(this, &UActivatableWidget_PlayerState::HandleHealCompleted);
 	BaseASC->OnHealCancelledDelegate.AddDynamic(this, &UActivatableWidget_PlayerState::HandleHealCancelled);
@@ -385,6 +485,7 @@ void UActivatableWidget_PlayerState::InitUIWithASC()
 	}
 	UpdateDamageDelayBar();
 
+	bHealInProgress = false;
 	SyncHealProgressBarToCurrentHealth();
 	StopHealProgressBar();
 }
@@ -413,7 +514,16 @@ void UActivatableWidget_PlayerState::OnHealthChanged(const FOnAttributeChangeDat
 			UpdateDamageDelayBar();
 		}
 
-		SyncHealProgressBarToCurrentHealth();
+		if (bHealInProgress && ProgressBar_Heal)
+		{
+			const float DamageDelta = (Data.OldValue - Data.NewValue) / CharacterAttributeSet->GetMaxHealth();
+			HealTargetPercent = FMath::Max(NewPercent, HealTargetPercent - DamageDelta);
+			ProgressBar_Heal->SetPercent(HealTargetPercent);
+		}
+		else
+		{
+			SyncHealProgressBarToCurrentHealth();
+		}
 	}
 	else if (Data.NewValue > Data.OldValue)
 	{
@@ -423,7 +533,10 @@ void UActivatableWidget_PlayerState::OnHealthChanged(const FOnAttributeChangeDat
 		DamageDelayTimer = 0.f;
 		UpdateDamageDelayBar();
 
-		SyncHealProgressBarToCurrentHealth();
+		if (!bHealInProgress)
+		{
+			SyncHealProgressBarToCurrentHealth();
+		}
 	}
 }
 
@@ -454,7 +567,7 @@ void UActivatableWidget_PlayerState::RefreshCurrentHealthBar()
 			return;
 		}
 	}
-	
+
 	if (!ProgressBar_HP) return;
 
 	UCharacterAbilitySystemComponent* ASC = CachedASC.Get();
@@ -502,6 +615,23 @@ void UActivatableWidget_PlayerState::SyncHealProgressBarToCurrentHealth()
 
 void UActivatableWidget_PlayerState::HandleHealStarted(float TotalDuration, float HealAmount, float MaxHealthPercentage)
 {
+	if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
+	{
+		if (UActivatableWidget_Countdown* Countdown = UISub->GetEmbeddedWidget<UActivatableWidget_Countdown>())
+		{
+			Countdown->SetCountdownDuration(TotalDuration);
+
+			if (!Countdown->IsActivated())
+			{
+				Countdown->ActivateWidget();
+			}
+			else
+			{
+				Countdown->StartCountdown();
+			}
+		}
+	}
+
 	if (!ProgressBar_Heal) return;
 
 	UCharacterAbilitySystemComponent* ASC = CachedASC.Get();
@@ -517,16 +647,34 @@ void UActivatableWidget_PlayerState::HandleHealStarted(float TotalDuration, floa
 	const float PredictedHealth = FMath::Clamp(CurrentHealth + HealAmount, 0.f, LimitHealth);
 	const float PredictedPercent = FMath::Clamp(PredictedHealth / MaxHealth, 0.f, 1.f);
 
+	bHealInProgress = true;
+	HealTargetPercent = PredictedPercent;
+
 	ProgressBar_Heal->SetPercent(PredictedPercent);
 	ProgressBar_Heal->SetVisibility(ESlateVisibility::HitTestInvisible);
 }
 
 void UActivatableWidget_PlayerState::HandleHealCompleted()
 {
+	bHealInProgress = false;
 	StopHealProgressBar();
+	StopHealCountdown();
 }
 
 void UActivatableWidget_PlayerState::HandleHealCancelled()
 {
+	bHealInProgress = false;
 	StopHealProgressBar();
+	StopHealCountdown();
+}
+
+void UActivatableWidget_PlayerState::StopHealCountdown()
+{
+	if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
+	{
+		if (UActivatableWidget_Countdown* Countdown = UISub->GetEmbeddedWidget<UActivatableWidget_Countdown>())
+		{
+			Countdown->ResetCountdown();
+		}
+	}
 }

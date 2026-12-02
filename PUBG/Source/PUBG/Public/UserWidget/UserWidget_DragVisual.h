@@ -9,9 +9,7 @@
 class UBackpackItemInstance;
 class UBorder;
 class UImage;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UUserWidget_DragVisual : public UUserWidget
 {
@@ -23,7 +21,7 @@ public:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Picture;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UBorder> Border_Frame;
 

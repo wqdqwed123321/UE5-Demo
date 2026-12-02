@@ -6,6 +6,7 @@
 
 #include "UObject/GeneratedCppIncludes.h"
 #include "PUBGType.h"
+#include "Engine/NetSerialization.h"
 #include "GameplayTagContainer.h"
 
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
@@ -13,10 +14,13 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 void EmptyLinkFunctionForGeneratedCodePUBGType() {}
 
 // ********** Begin Cross Module References ********************************************************
+COREUOBJECT_API UClass* Z_Construct_UClass_UClass();
 COREUOBJECT_API UScriptStruct* Z_Construct_UScriptStruct_FVector();
 ENGINE_API UClass* Z_Construct_UClass_UAnimSequence_NoRegister();
 ENGINE_API UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();
+ENGINE_API UScriptStruct* Z_Construct_UScriptStruct_FVector_NetQuantize();
 GAMEPLAYTAGS_API UScriptStruct* Z_Construct_UScriptStruct_FGameplayTag();
+PUBG_API UClass* Z_Construct_UClass_UBackpackItemDefinition_NoRegister();
 PUBG_API UClass* Z_Construct_UClass_UBackpackItemInstance_NoRegister();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EAmmoType();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EAsyncPushWidgetState();
@@ -29,20 +33,26 @@ PUBG_API UEnum* Z_Construct_UEnum_PUBG_ECharacterHeldSlot();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_ECharacterLifeState();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_ECharacterStance();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EEquipmentSlot();
+PUBG_API UEnum* Z_Construct_UEnum_PUBG_EInputMethod();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EItemType();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EKillFeedType();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EKillMessageRole();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EThrowMode();
+PUBG_API UEnum* Z_Construct_UEnum_PUBG_EToggleableInputAction();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EWeaponFireMode();
 PUBG_API UEnum* Z_Construct_UEnum_PUBG_EWeaponType();
+PUBG_API UEnum* Z_Construct_UEnum_PUBG_EZoneState();
 PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FCharacterDirectionAnimations();
 PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FCharacterGaitSettings();
 PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FCharacterTurnAngleAnimations();
 PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FItemAttachment();
 PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FItemAttribute();
+PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FLootTableRow();
+PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FMapMarkerInfo();
 PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FRecoilSettings();
 PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FSpreadSettings();
 PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FTPPCameraSettings();
+PUBG_API UScriptStruct* Z_Construct_UScriptStruct_FZonePhaseInfo();
 UPackage* Z_Construct_UPackage__Script_PUBG();
 // ********** End Cross Module References **********************************************************
 
@@ -159,6 +169,120 @@ UEnum* Z_Construct_UEnum_PUBG_ECharacterStance()
 	return Z_Registration_Info_UEnum_ECharacterStance.InnerSingleton;
 }
 // ********** End Enum ECharacterStance ************************************************************
+
+// ********** Begin Enum EInputMethod **************************************************************
+static FEnumRegistrationInfo Z_Registration_Info_UEnum_EInputMethod;
+static UEnum* EInputMethod_StaticEnum()
+{
+	if (!Z_Registration_Info_UEnum_EInputMethod.OuterSingleton)
+	{
+		Z_Registration_Info_UEnum_EInputMethod.OuterSingleton = GetStaticEnum(Z_Construct_UEnum_PUBG_EInputMethod, (UObject*)Z_Construct_UPackage__Script_PUBG(), TEXT("EInputMethod"));
+	}
+	return Z_Registration_Info_UEnum_EInputMethod.OuterSingleton;
+}
+template<> PUBG_API UEnum* StaticEnum<EInputMethod>()
+{
+	return EInputMethod_StaticEnum();
+}
+struct Z_Construct_UEnum_PUBG_EInputMethod_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Enum_MetaDataParams[] = {
+		{ "BlueprintType", "true" },
+		{ "Hold.DisplayName", "\xe9\x95\xbf\xe6\x8c\x89" },
+		{ "Hold.Name", "EInputMethod::Hold" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+		{ "Toggle.DisplayName", "\xe5\x88\x87\xe6\x8d\xa2" },
+		{ "Toggle.Name", "EInputMethod::Toggle" },
+	};
+#endif // WITH_METADATA
+	static constexpr UECodeGen_Private::FEnumeratorParam Enumerators[] = {
+		{ "EInputMethod::Toggle", (int64)EInputMethod::Toggle },
+		{ "EInputMethod::Hold", (int64)EInputMethod::Hold },
+	};
+	static const UECodeGen_Private::FEnumParams EnumParams;
+};
+const UECodeGen_Private::FEnumParams Z_Construct_UEnum_PUBG_EInputMethod_Statics::EnumParams = {
+	(UObject*(*)())Z_Construct_UPackage__Script_PUBG,
+	nullptr,
+	"EInputMethod",
+	"EInputMethod",
+	Z_Construct_UEnum_PUBG_EInputMethod_Statics::Enumerators,
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	UE_ARRAY_COUNT(Z_Construct_UEnum_PUBG_EInputMethod_Statics::Enumerators),
+	EEnumFlags::None,
+	(uint8)UEnum::ECppForm::EnumClass,
+	METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UEnum_PUBG_EInputMethod_Statics::Enum_MetaDataParams), Z_Construct_UEnum_PUBG_EInputMethod_Statics::Enum_MetaDataParams)
+};
+UEnum* Z_Construct_UEnum_PUBG_EInputMethod()
+{
+	if (!Z_Registration_Info_UEnum_EInputMethod.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUEnum(Z_Registration_Info_UEnum_EInputMethod.InnerSingleton, Z_Construct_UEnum_PUBG_EInputMethod_Statics::EnumParams);
+	}
+	return Z_Registration_Info_UEnum_EInputMethod.InnerSingleton;
+}
+// ********** End Enum EInputMethod ****************************************************************
+
+// ********** Begin Enum EToggleableInputAction ****************************************************
+static FEnumRegistrationInfo Z_Registration_Info_UEnum_EToggleableInputAction;
+static UEnum* EToggleableInputAction_StaticEnum()
+{
+	if (!Z_Registration_Info_UEnum_EToggleableInputAction.OuterSingleton)
+	{
+		Z_Registration_Info_UEnum_EToggleableInputAction.OuterSingleton = GetStaticEnum(Z_Construct_UEnum_PUBG_EToggleableInputAction, (UObject*)Z_Construct_UPackage__Script_PUBG(), TEXT("EToggleableInputAction"));
+	}
+	return Z_Registration_Info_UEnum_EToggleableInputAction.OuterSingleton;
+}
+template<> PUBG_API UEnum* StaticEnum<EToggleableInputAction>()
+{
+	return EToggleableInputAction_StaticEnum();
+}
+struct Z_Construct_UEnum_PUBG_EToggleableInputAction_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Enum_MetaDataParams[] = {
+		{ "Aim.DisplayName", "\xe7\x9e\x84\xe5\x87\x86" },
+		{ "Aim.Name", "EToggleableInputAction::Aim" },
+		{ "BlueprintType", "true" },
+		{ "Crouch.DisplayName", "\xe8\xb9\xb2" },
+		{ "Crouch.Name", "EToggleableInputAction::Crouch" },
+		{ "Lean.DisplayName", "\xe5\x80\xbe\xe6\x96\x9c" },
+		{ "Lean.Name", "EToggleableInputAction::Lean" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+		{ "Sprint.DisplayName", "\xe5\x86\xb2\xe5\x88\xba" },
+		{ "Sprint.Name", "EToggleableInputAction::Sprint" },
+	};
+#endif // WITH_METADATA
+	static constexpr UECodeGen_Private::FEnumeratorParam Enumerators[] = {
+		{ "EToggleableInputAction::Lean", (int64)EToggleableInputAction::Lean },
+		{ "EToggleableInputAction::Aim", (int64)EToggleableInputAction::Aim },
+		{ "EToggleableInputAction::Crouch", (int64)EToggleableInputAction::Crouch },
+		{ "EToggleableInputAction::Sprint", (int64)EToggleableInputAction::Sprint },
+	};
+	static const UECodeGen_Private::FEnumParams EnumParams;
+};
+const UECodeGen_Private::FEnumParams Z_Construct_UEnum_PUBG_EToggleableInputAction_Statics::EnumParams = {
+	(UObject*(*)())Z_Construct_UPackage__Script_PUBG,
+	nullptr,
+	"EToggleableInputAction",
+	"EToggleableInputAction",
+	Z_Construct_UEnum_PUBG_EToggleableInputAction_Statics::Enumerators,
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	UE_ARRAY_COUNT(Z_Construct_UEnum_PUBG_EToggleableInputAction_Statics::Enumerators),
+	EEnumFlags::None,
+	(uint8)UEnum::ECppForm::EnumClass,
+	METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UEnum_PUBG_EToggleableInputAction_Statics::Enum_MetaDataParams), Z_Construct_UEnum_PUBG_EToggleableInputAction_Statics::Enum_MetaDataParams)
+};
+UEnum* Z_Construct_UEnum_PUBG_EToggleableInputAction()
+{
+	if (!Z_Registration_Info_UEnum_EToggleableInputAction.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUEnum(Z_Registration_Info_UEnum_EToggleableInputAction.InnerSingleton, Z_Construct_UEnum_PUBG_EToggleableInputAction_Statics::EnumParams);
+	}
+	return Z_Registration_Info_UEnum_EToggleableInputAction.InnerSingleton;
+}
+// ********** End Enum EToggleableInputAction ******************************************************
 
 // ********** Begin Enum ECharacterGait ************************************************************
 static FEnumRegistrationInfo Z_Registration_Info_UEnum_ECharacterGait;
@@ -1076,6 +1200,326 @@ UEnum* Z_Construct_UEnum_PUBG_EKillMessageRole()
 }
 // ********** End Enum EKillMessageRole ************************************************************
 
+// ********** Begin ScriptStruct FMapMarkerInfo ****************************************************
+static FStructRegistrationInfo Z_Registration_Info_UScriptStruct_FMapMarkerInfo;
+class UScriptStruct* FMapMarkerInfo::StaticStruct()
+{
+	if (!Z_Registration_Info_UScriptStruct_FMapMarkerInfo.OuterSingleton)
+	{
+		Z_Registration_Info_UScriptStruct_FMapMarkerInfo.OuterSingleton = GetStaticStruct(Z_Construct_UScriptStruct_FMapMarkerInfo, (UObject*)Z_Construct_UPackage__Script_PUBG(), TEXT("MapMarkerInfo"));
+	}
+	return Z_Registration_Info_UScriptStruct_FMapMarkerInfo.OuterSingleton;
+}
+struct Z_Construct_UScriptStruct_FMapMarkerInfo_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Struct_MetaDataParams[] = {
+		{ "BlueprintType", "true" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Location_MetaData[] = {
+		{ "Category", "MapMarkerInfo" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OwnerName_MetaData[] = {
+		{ "Category", "MapMarkerInfo" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bHasMarker_MetaData[] = {
+		{ "Category", "MapMarkerInfo" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FStructPropertyParams NewProp_Location;
+	static const UECodeGen_Private::FStrPropertyParams NewProp_OwnerName;
+	static void NewProp_bHasMarker_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bHasMarker;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static void* NewStructOps()
+	{
+		return (UScriptStruct::ICppStructOps*)new UScriptStruct::TCppStructOps<FMapMarkerInfo>();
+	}
+	static const UECodeGen_Private::FStructParams StructParams;
+};
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewProp_Location = { "Location", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FMapMarkerInfo, Location), Z_Construct_UScriptStruct_FVector_NetQuantize, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Location_MetaData), NewProp_Location_MetaData) }; // 1339770568
+const UECodeGen_Private::FStrPropertyParams Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewProp_OwnerName = { "OwnerName", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Str, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FMapMarkerInfo, OwnerName), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OwnerName_MetaData), NewProp_OwnerName_MetaData) };
+void Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewProp_bHasMarker_SetBit(void* Obj)
+{
+	((FMapMarkerInfo*)Obj)->bHasMarker = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewProp_bHasMarker = { "bHasMarker", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(FMapMarkerInfo), &Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewProp_bHasMarker_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bHasMarker_MetaData), NewProp_bHasMarker_MetaData) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewProp_Location,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewProp_OwnerName,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewProp_bHasMarker,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FStructParams Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::StructParams = {
+	(UObject* (*)())Z_Construct_UPackage__Script_PUBG,
+	nullptr,
+	&NewStructOps,
+	"MapMarkerInfo",
+	Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::PropPointers,
+	UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::PropPointers),
+	sizeof(FMapMarkerInfo),
+	alignof(FMapMarkerInfo),
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	EStructFlags(0x00000001),
+	METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::Struct_MetaDataParams), Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::Struct_MetaDataParams)
+};
+UScriptStruct* Z_Construct_UScriptStruct_FMapMarkerInfo()
+{
+	if (!Z_Registration_Info_UScriptStruct_FMapMarkerInfo.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUScriptStruct(Z_Registration_Info_UScriptStruct_FMapMarkerInfo.InnerSingleton, Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::StructParams);
+	}
+	return Z_Registration_Info_UScriptStruct_FMapMarkerInfo.InnerSingleton;
+}
+// ********** End ScriptStruct FMapMarkerInfo ******************************************************
+
+// ********** Begin ScriptStruct FLootTableRow *****************************************************
+static_assert(std::is_polymorphic<FLootTableRow>() == std::is_polymorphic<FTableRowBase>(), "USTRUCT FLootTableRow cannot be polymorphic unless super FTableRowBase is polymorphic");
+static FStructRegistrationInfo Z_Registration_Info_UScriptStruct_FLootTableRow;
+class UScriptStruct* FLootTableRow::StaticStruct()
+{
+	if (!Z_Registration_Info_UScriptStruct_FLootTableRow.OuterSingleton)
+	{
+		Z_Registration_Info_UScriptStruct_FLootTableRow.OuterSingleton = GetStaticStruct(Z_Construct_UScriptStruct_FLootTableRow, (UObject*)Z_Construct_UPackage__Script_PUBG(), TEXT("LootTableRow"));
+	}
+	return Z_Registration_Info_UScriptStruct_FLootTableRow.OuterSingleton;
+}
+struct Z_Construct_UScriptStruct_FLootTableRow_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Struct_MetaDataParams[] = {
+		{ "BlueprintType", "true" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ItemDefinition_MetaData[] = {
+		{ "Category", "LootTableRow" },
+		{ "DisplayName", "\xe7\x89\xa9\xe5\x93\x81\xe5\xae\x9a\xe4\xb9\x89" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Category_MetaData[] = {
+		{ "Category", "LootTableRow" },
+		{ "DisplayName", "\xe7\x89\xa9\xe5\x93\x81\xe7\xb1\xbb\xe5\x88\xab" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Weight_MetaData[] = {
+		{ "Category", "LootTableRow" },
+		{ "ClampMin", "0.0" },
+		{ "DisplayName", "\xe6\x9d\x83\xe9\x87\x8d" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_MinQuantity_MetaData[] = {
+		{ "Category", "LootTableRow" },
+		{ "ClampMin", "1" },
+		{ "DisplayName", "\xe6\x9c\x80\xe5\xb0\x8f\xe6\x95\xb0\xe9\x87\x8f" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_MaxQuantity_MetaData[] = {
+		{ "Category", "LootTableRow" },
+		{ "ClampMin", "1" },
+		{ "DisplayName", "\xe6\x9c\x80\xe5\xa4\xa7\xe6\x95\xb0\xe9\x87\x8f" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FClassPropertyParams NewProp_ItemDefinition;
+	static const UECodeGen_Private::FBytePropertyParams NewProp_Category_Underlying;
+	static const UECodeGen_Private::FEnumPropertyParams NewProp_Category;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_Weight;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_MinQuantity;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_MaxQuantity;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static void* NewStructOps()
+	{
+		return (UScriptStruct::ICppStructOps*)new UScriptStruct::TCppStructOps<FLootTableRow>();
+	}
+	static const UECodeGen_Private::FStructParams StructParams;
+};
+const UECodeGen_Private::FClassPropertyParams Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_ItemDefinition = { "ItemDefinition", nullptr, (EPropertyFlags)0x0014000000010015, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FLootTableRow, ItemDefinition), Z_Construct_UClass_UClass, Z_Construct_UClass_UBackpackItemDefinition_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemDefinition_MetaData), NewProp_ItemDefinition_MetaData) };
+const UECodeGen_Private::FBytePropertyParams Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_Category_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FEnumPropertyParams Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_Category = { "Category", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Enum, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FLootTableRow, Category), Z_Construct_UEnum_PUBG_EItemType, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Category_MetaData), NewProp_Category_MetaData) }; // 3672737843
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_Weight = { "Weight", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FLootTableRow, Weight), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Weight_MetaData), NewProp_Weight_MetaData) };
+const UECodeGen_Private::FIntPropertyParams Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_MinQuantity = { "MinQuantity", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FLootTableRow, MinQuantity), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_MinQuantity_MetaData), NewProp_MinQuantity_MetaData) };
+const UECodeGen_Private::FIntPropertyParams Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_MaxQuantity = { "MaxQuantity", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FLootTableRow, MaxQuantity), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_MaxQuantity_MetaData), NewProp_MaxQuantity_MetaData) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UScriptStruct_FLootTableRow_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_ItemDefinition,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_Category_Underlying,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_Category,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_Weight,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_MinQuantity,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FLootTableRow_Statics::NewProp_MaxQuantity,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FLootTableRow_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FStructParams Z_Construct_UScriptStruct_FLootTableRow_Statics::StructParams = {
+	(UObject* (*)())Z_Construct_UPackage__Script_PUBG,
+	Z_Construct_UScriptStruct_FTableRowBase,
+	&NewStructOps,
+	"LootTableRow",
+	Z_Construct_UScriptStruct_FLootTableRow_Statics::PropPointers,
+	UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FLootTableRow_Statics::PropPointers),
+	sizeof(FLootTableRow),
+	alignof(FLootTableRow),
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	EStructFlags(0x00000001),
+	METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FLootTableRow_Statics::Struct_MetaDataParams), Z_Construct_UScriptStruct_FLootTableRow_Statics::Struct_MetaDataParams)
+};
+UScriptStruct* Z_Construct_UScriptStruct_FLootTableRow()
+{
+	if (!Z_Registration_Info_UScriptStruct_FLootTableRow.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUScriptStruct(Z_Registration_Info_UScriptStruct_FLootTableRow.InnerSingleton, Z_Construct_UScriptStruct_FLootTableRow_Statics::StructParams);
+	}
+	return Z_Registration_Info_UScriptStruct_FLootTableRow.InnerSingleton;
+}
+// ********** End ScriptStruct FLootTableRow *******************************************************
+
+// ********** Begin Enum EZoneState ****************************************************************
+static FEnumRegistrationInfo Z_Registration_Info_UEnum_EZoneState;
+static UEnum* EZoneState_StaticEnum()
+{
+	if (!Z_Registration_Info_UEnum_EZoneState.OuterSingleton)
+	{
+		Z_Registration_Info_UEnum_EZoneState.OuterSingleton = GetStaticEnum(Z_Construct_UEnum_PUBG_EZoneState, (UObject*)Z_Construct_UPackage__Script_PUBG(), TEXT("EZoneState"));
+	}
+	return Z_Registration_Info_UEnum_EZoneState.OuterSingleton;
+}
+template<> PUBG_API UEnum* StaticEnum<EZoneState>()
+{
+	return EZoneState_StaticEnum();
+}
+struct Z_Construct_UEnum_PUBG_EZoneState_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Enum_MetaDataParams[] = {
+		{ "BlueprintType", "true" },
+		{ "Finished.DisplayName", "\xe5\xb7\xb2\xe7\xbb\x93\xe6\x9d\x9f" },
+		{ "Finished.Name", "EZoneState::Finished" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+		{ "Shrinking.DisplayName", "\xe7\xbc\xa9\xe5\x9c\x88\xe4\xb8\xad" },
+		{ "Shrinking.Name", "EZoneState::Shrinking" },
+		{ "Waiting.DisplayName", "\xe7\xad\x89\xe5\xbe\x85\xe7\xbc\xa9\xe5\x9c\x88" },
+		{ "Waiting.Name", "EZoneState::Waiting" },
+	};
+#endif // WITH_METADATA
+	static constexpr UECodeGen_Private::FEnumeratorParam Enumerators[] = {
+		{ "EZoneState::Waiting", (int64)EZoneState::Waiting },
+		{ "EZoneState::Shrinking", (int64)EZoneState::Shrinking },
+		{ "EZoneState::Finished", (int64)EZoneState::Finished },
+	};
+	static const UECodeGen_Private::FEnumParams EnumParams;
+};
+const UECodeGen_Private::FEnumParams Z_Construct_UEnum_PUBG_EZoneState_Statics::EnumParams = {
+	(UObject*(*)())Z_Construct_UPackage__Script_PUBG,
+	nullptr,
+	"EZoneState",
+	"EZoneState",
+	Z_Construct_UEnum_PUBG_EZoneState_Statics::Enumerators,
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	UE_ARRAY_COUNT(Z_Construct_UEnum_PUBG_EZoneState_Statics::Enumerators),
+	EEnumFlags::None,
+	(uint8)UEnum::ECppForm::EnumClass,
+	METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UEnum_PUBG_EZoneState_Statics::Enum_MetaDataParams), Z_Construct_UEnum_PUBG_EZoneState_Statics::Enum_MetaDataParams)
+};
+UEnum* Z_Construct_UEnum_PUBG_EZoneState()
+{
+	if (!Z_Registration_Info_UEnum_EZoneState.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUEnum(Z_Registration_Info_UEnum_EZoneState.InnerSingleton, Z_Construct_UEnum_PUBG_EZoneState_Statics::EnumParams);
+	}
+	return Z_Registration_Info_UEnum_EZoneState.InnerSingleton;
+}
+// ********** End Enum EZoneState ******************************************************************
+
+// ********** Begin ScriptStruct FZonePhaseInfo ****************************************************
+static FStructRegistrationInfo Z_Registration_Info_UScriptStruct_FZonePhaseInfo;
+class UScriptStruct* FZonePhaseInfo::StaticStruct()
+{
+	if (!Z_Registration_Info_UScriptStruct_FZonePhaseInfo.OuterSingleton)
+	{
+		Z_Registration_Info_UScriptStruct_FZonePhaseInfo.OuterSingleton = GetStaticStruct(Z_Construct_UScriptStruct_FZonePhaseInfo, (UObject*)Z_Construct_UPackage__Script_PUBG(), TEXT("ZonePhaseInfo"));
+	}
+	return Z_Registration_Info_UScriptStruct_FZonePhaseInfo.OuterSingleton;
+}
+struct Z_Construct_UScriptStruct_FZonePhaseInfo_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Struct_MetaDataParams[] = {
+		{ "BlueprintType", "true" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_WaitTime_MetaData[] = {
+		{ "Category", "ZonePhaseInfo" },
+		{ "ClampMin", "0.0" },
+		{ "DisplayName", "\xe7\xad\x89\xe5\xbe\x85\xe6\x97\xb6\xe9\x97\xb4\xef\xbc\x88\xe7\xa7\x92\xef\xbc\x89" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ShrinkTime_MetaData[] = {
+		{ "Category", "ZonePhaseInfo" },
+		{ "ClampMin", "1.0" },
+		{ "DisplayName", "\xe7\xbc\xa9\xe5\x9c\x88\xe6\x97\xb6\xe9\x97\xb4\xef\xbc\x88\xe7\xa7\x92\xef\xbc\x89" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DamagePerSecond_MetaData[] = {
+		{ "Category", "ZonePhaseInfo" },
+		{ "ClampMin", "0.0" },
+		{ "DisplayName", "\xe5\x9c\x88\xe5\xa4\x96\xe6\xaf\x8f\xe7\xa7\x92\xe4\xbc\xa4\xe5\xae\xb3" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_RadiusScale_MetaData[] = {
+		{ "Category", "ZonePhaseInfo" },
+		{ "ClampMax", "1.0" },
+		{ "ClampMin", "0.05" },
+		{ "DisplayName", "\xe7\x9b\xae\xe6\xa0\x87\xe5\x9c\x88\xe5\x8d\x8a\xe5\xbe\x84\xe6\xaf\x94\xe4\xbe\x8b" },
+		{ "ModuleRelativePath", "Public/PUBGType.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_WaitTime;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_ShrinkTime;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_DamagePerSecond;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_RadiusScale;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static void* NewStructOps()
+	{
+		return (UScriptStruct::ICppStructOps*)new UScriptStruct::TCppStructOps<FZonePhaseInfo>();
+	}
+	static const UECodeGen_Private::FStructParams StructParams;
+};
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewProp_WaitTime = { "WaitTime", nullptr, (EPropertyFlags)0x0010000000000015, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FZonePhaseInfo, WaitTime), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WaitTime_MetaData), NewProp_WaitTime_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewProp_ShrinkTime = { "ShrinkTime", nullptr, (EPropertyFlags)0x0010000000000015, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FZonePhaseInfo, ShrinkTime), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ShrinkTime_MetaData), NewProp_ShrinkTime_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewProp_DamagePerSecond = { "DamagePerSecond", nullptr, (EPropertyFlags)0x0010000000000015, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FZonePhaseInfo, DamagePerSecond), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DamagePerSecond_MetaData), NewProp_DamagePerSecond_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewProp_RadiusScale = { "RadiusScale", nullptr, (EPropertyFlags)0x0010000000000015, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FZonePhaseInfo, RadiusScale), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_RadiusScale_MetaData), NewProp_RadiusScale_MetaData) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewProp_WaitTime,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewProp_ShrinkTime,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewProp_DamagePerSecond,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewProp_RadiusScale,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FStructParams Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::StructParams = {
+	(UObject* (*)())Z_Construct_UPackage__Script_PUBG,
+	nullptr,
+	&NewStructOps,
+	"ZonePhaseInfo",
+	Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::PropPointers,
+	UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::PropPointers),
+	sizeof(FZonePhaseInfo),
+	alignof(FZonePhaseInfo),
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	EStructFlags(0x00000001),
+	METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::Struct_MetaDataParams), Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::Struct_MetaDataParams)
+};
+UScriptStruct* Z_Construct_UScriptStruct_FZonePhaseInfo()
+{
+	if (!Z_Registration_Info_UScriptStruct_FZonePhaseInfo.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUScriptStruct(Z_Registration_Info_UScriptStruct_FZonePhaseInfo.InnerSingleton, Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::StructParams);
+	}
+	return Z_Registration_Info_UScriptStruct_FZonePhaseInfo.InnerSingleton;
+}
+// ********** End ScriptStruct FZonePhaseInfo ******************************************************
+
 // ********** Begin ScriptStruct FItemAttribute ****************************************************
 static FStructRegistrationInfo Z_Registration_Info_UScriptStruct_FItemAttribute;
 class UScriptStruct* FItemAttribute::StaticStruct()
@@ -1777,6 +2221,8 @@ struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG
 	static constexpr FEnumRegisterCompiledInInfo EnumInfo[] = {
 		{ ECharacterDirection_StaticEnum, TEXT("ECharacterDirection"), &Z_Registration_Info_UEnum_ECharacterDirection, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 1925861661U) },
 		{ ECharacterStance_StaticEnum, TEXT("ECharacterStance"), &Z_Registration_Info_UEnum_ECharacterStance, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 570544318U) },
+		{ EInputMethod_StaticEnum, TEXT("EInputMethod"), &Z_Registration_Info_UEnum_EInputMethod, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 3175261500U) },
+		{ EToggleableInputAction_StaticEnum, TEXT("EToggleableInputAction"), &Z_Registration_Info_UEnum_EToggleableInputAction, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 517340061U) },
 		{ ECharacterGait_StaticEnum, TEXT("ECharacterGait"), &Z_Registration_Info_UEnum_ECharacterGait, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 515073860U) },
 		{ ECharacterHeldSlot_StaticEnum, TEXT("ECharacterHeldSlot"), &Z_Registration_Info_UEnum_ECharacterHeldSlot, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 3266210547U) },
 		{ EAsyncPushWidgetState_StaticEnum, TEXT("EAsyncPushWidgetState"), &Z_Registration_Info_UEnum_EAsyncPushWidgetState, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 1000021643U) },
@@ -1792,8 +2238,12 @@ struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG
 		{ ECharacterLifeState_StaticEnum, TEXT("ECharacterLifeState"), &Z_Registration_Info_UEnum_ECharacterLifeState, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 3444255614U) },
 		{ EKillFeedType_StaticEnum, TEXT("EKillFeedType"), &Z_Registration_Info_UEnum_EKillFeedType, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 234721871U) },
 		{ EKillMessageRole_StaticEnum, TEXT("EKillMessageRole"), &Z_Registration_Info_UEnum_EKillMessageRole, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 470993802U) },
+		{ EZoneState_StaticEnum, TEXT("EZoneState"), &Z_Registration_Info_UEnum_EZoneState, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 3824933718U) },
 	};
 	static constexpr FStructRegisterCompiledInInfo ScriptStructInfo[] = {
+		{ FMapMarkerInfo::StaticStruct, Z_Construct_UScriptStruct_FMapMarkerInfo_Statics::NewStructOps, TEXT("MapMarkerInfo"), &Z_Registration_Info_UScriptStruct_FMapMarkerInfo, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FMapMarkerInfo), 462695851U) },
+		{ FLootTableRow::StaticStruct, Z_Construct_UScriptStruct_FLootTableRow_Statics::NewStructOps, TEXT("LootTableRow"), &Z_Registration_Info_UScriptStruct_FLootTableRow, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FLootTableRow), 57099727U) },
+		{ FZonePhaseInfo::StaticStruct, Z_Construct_UScriptStruct_FZonePhaseInfo_Statics::NewStructOps, TEXT("ZonePhaseInfo"), &Z_Registration_Info_UScriptStruct_FZonePhaseInfo, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FZonePhaseInfo), 1709568899U) },
 		{ FItemAttribute::StaticStruct, Z_Construct_UScriptStruct_FItemAttribute_Statics::NewStructOps, TEXT("ItemAttribute"), &Z_Registration_Info_UScriptStruct_FItemAttribute, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FItemAttribute), 3623147177U) },
 		{ FItemAttachment::StaticStruct, Z_Construct_UScriptStruct_FItemAttachment_Statics::NewStructOps, TEXT("ItemAttachment"), &Z_Registration_Info_UScriptStruct_FItemAttachment, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FItemAttachment), 3164557440U) },
 		{ FRecoilSettings::StaticStruct, Z_Construct_UScriptStruct_FRecoilSettings_Statics::NewStructOps, TEXT("RecoilSettings"), &Z_Registration_Info_UScriptStruct_FRecoilSettings, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FRecoilSettings), 1496086511U) },
@@ -1804,7 +2254,7 @@ struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG
 		{ FTPPCameraSettings::StaticStruct, Z_Construct_UScriptStruct_FTPPCameraSettings_Statics::NewStructOps, TEXT("TPPCameraSettings"), &Z_Registration_Info_UScriptStruct_FTPPCameraSettings, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FTPPCameraSettings), 2260429809U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG_4032738090(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG_1710698718(TEXT("/Script/PUBG"),
 	nullptr, 0,
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG_Statics::ScriptStructInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG_Statics::ScriptStructInfo),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG_Statics::EnumInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PUBGType_h__Script_PUBG_Statics::EnumInfo));

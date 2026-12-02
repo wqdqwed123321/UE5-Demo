@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "Object/BackpackItemInstance.h"
 
 #include "Net/UnrealNetwork.h"
@@ -8,11 +7,12 @@
 void UBackpackItemInstance::GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const
 {
 	UObject::GetLifetimeReplicatedProps(OutLifetimeProps);
-	
+
 	DOREPLIFETIME(UBackpackItemInstance, Definition);
 	DOREPLIFETIME(UBackpackItemInstance, Quantity);
 	DOREPLIFETIME(UBackpackItemInstance, ItemAttributes);
 	DOREPLIFETIME(UBackpackItemInstance, ItemAttachments);
+	DOREPLIFETIME(UBackpackItemInstance, OwningContainer);
 }
 
 float UBackpackItemInstance::GetItemAttribute(FGameplayTag AttributeTag) const
@@ -37,7 +37,7 @@ void UBackpackItemInstance::SetAttribute(FGameplayTag AttributeTag, float Value)
 			return;
 		}
 	}
-		
+
 	ItemAttributes.Add(FItemAttribute(AttributeTag, Value));
 }
 
@@ -72,11 +72,11 @@ void UBackpackItemInstance::SetItemAttachment(EAttachmentSlot Slot, UBackpackIte
 	{
 		if (Attach.Slot == Slot)
 		{
-			Attach.ItemInstance = InAttachment; 
+			Attach.ItemInstance = InAttachment;
 			return;
 		}
 	}
-	
+
 	FItemAttachment NewEntry;
 	NewEntry.Slot = Slot;
 	NewEntry.ItemInstance = InAttachment;

@@ -204,7 +204,6 @@ UClass* Z_Construct_UClass_UActivatableWidget_EquipmentSlot()
 	}
 	return Z_Registration_Info_UClass_UActivatableWidget_EquipmentSlot.OuterSingleton;
 }
-UActivatableWidget_EquipmentSlot::UActivatableWidget_EquipmentSlot(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {}
 DEFINE_VTABLE_PTR_HELPER_CTOR(UActivatableWidget_EquipmentSlot);
 UActivatableWidget_EquipmentSlot::~UActivatableWidget_EquipmentSlot() {}
 // ********** End Class UActivatableWidget_EquipmentSlot *******************************************
@@ -213,10 +212,10 @@ UActivatableWidget_EquipmentSlot::~UActivatableWidget_EquipmentSlot() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_EquipmentSlot_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UActivatableWidget_EquipmentSlot, UActivatableWidget_EquipmentSlot::StaticClass, TEXT("UActivatableWidget_EquipmentSlot"), &Z_Registration_Info_UClass_UActivatableWidget_EquipmentSlot, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_EquipmentSlot), 3007820178U) },
+		{ Z_Construct_UClass_UActivatableWidget_EquipmentSlot, UActivatableWidget_EquipmentSlot::StaticClass, TEXT("UActivatableWidget_EquipmentSlot"), &Z_Registration_Info_UClass_UActivatableWidget_EquipmentSlot, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_EquipmentSlot), 2111482861U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_EquipmentSlot_h__Script_PUBG_1684467022(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_EquipmentSlot_h__Script_PUBG_540202911(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_EquipmentSlot_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_EquipmentSlot_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

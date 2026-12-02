@@ -5,12 +5,9 @@
 #include "CoreMinimal.h"
 #include "BackpackItemFragment.generated.h"
 
-/**
- * 
- */
 UCLASS(Abstract, BlueprintType, Blueprintable, DefaultToInstanced, EditInlineNew)
 class PUBG_API UBackpackItemFragment : public UObject
 {
 	GENERATED_BODY()
-	
+
 };

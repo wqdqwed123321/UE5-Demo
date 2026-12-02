@@ -109,9 +109,6 @@ struct Z_Construct_UClass_UUIGameInstanceSubsystem_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "GameInstanceSubsystem/UIGameInstanceSubsystem.h" },
 		{ "ModuleRelativePath", "Public/GameInstanceSubsystem/UIGameInstanceSubsystem.h" },
 	};
@@ -186,10 +183,10 @@ UUIGameInstanceSubsystem::~UUIGameInstanceSubsystem() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_GameInstanceSubsystem_UIGameInstanceSubsystem_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UUIGameInstanceSubsystem, UUIGameInstanceSubsystem::StaticClass, TEXT("UUIGameInstanceSubsystem"), &Z_Registration_Info_UClass_UUIGameInstanceSubsystem, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UUIGameInstanceSubsystem), 2888729308U) },
+		{ Z_Construct_UClass_UUIGameInstanceSubsystem, UUIGameInstanceSubsystem::StaticClass, TEXT("UUIGameInstanceSubsystem"), &Z_Registration_Info_UClass_UUIGameInstanceSubsystem, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UUIGameInstanceSubsystem), 1455270610U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_GameInstanceSubsystem_UIGameInstanceSubsystem_h__Script_PUBG_3097184053(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_GameInstanceSubsystem_UIGameInstanceSubsystem_h__Script_PUBG_1075028042(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_GameInstanceSubsystem_UIGameInstanceSubsystem_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_GameInstanceSubsystem_UIGameInstanceSubsystem_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

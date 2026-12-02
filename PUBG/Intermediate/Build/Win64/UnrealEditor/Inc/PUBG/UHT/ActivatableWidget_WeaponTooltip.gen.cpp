@@ -59,9 +59,6 @@ struct Z_Construct_UClass_UActivatableWidget_WeaponTooltip_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "CommonActivatableWidget/ActivatableWidget_WeaponTooltip.h" },
 		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_WeaponTooltip.h" },
 	};
@@ -257,10 +254,10 @@ UActivatableWidget_WeaponTooltip::~UActivatableWidget_WeaponTooltip() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_WeaponTooltip_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UActivatableWidget_WeaponTooltip, UActivatableWidget_WeaponTooltip::StaticClass, TEXT("UActivatableWidget_WeaponTooltip"), &Z_Registration_Info_UClass_UActivatableWidget_WeaponTooltip, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_WeaponTooltip), 2860136688U) },
+		{ Z_Construct_UClass_UActivatableWidget_WeaponTooltip, UActivatableWidget_WeaponTooltip::StaticClass, TEXT("UActivatableWidget_WeaponTooltip"), &Z_Registration_Info_UClass_UActivatableWidget_WeaponTooltip, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_WeaponTooltip), 1091912554U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_WeaponTooltip_h__Script_PUBG_2088003789(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_WeaponTooltip_h__Script_PUBG_3043110451(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_WeaponTooltip_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_WeaponTooltip_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

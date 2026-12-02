@@ -10,24 +10,22 @@ class UActivatableWidget_CharacterEquipment;
 class UBackpackManagerComponent;
 class UActivatableWidget_ThrowableDetail;
 class UActivatableWidget_WeaponDetail;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UActivatableWidget_Equipment : public UBaseCommonActivatableWidget
 {
 	GENERATED_BODY()
-	
+
 public:
 	void InitEquipment();
-	
+
 protected:
 	virtual bool NativeOnDrop(const FGeometry& InGeometry, const FDragDropEvent& InDragDropEvent, UDragDropOperation* InOperation) override;
 	virtual bool NativeOnDragOver(const FGeometry& InGeometry, const FDragDropEvent& InDragDropEvent, UDragDropOperation* InOperation) override;
-	
+
 protected:
 	UBackpackManagerComponent* GetBackpackComp() const;
-	
+
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_WeaponDetail> WB_WeaponItem_Primary;
@@ -37,13 +35,13 @@ private:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_WeaponDetail> WB_PistolItem;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_ThrowableDetail> WB_SmallWeaponItem_Melee;
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_ThrowableDetail> WB_SmallWeaponItem_Throw;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_CharacterEquipment> CharacterEquipmentPanel;
 };

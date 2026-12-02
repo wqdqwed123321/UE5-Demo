@@ -15,27 +15,27 @@ UCLASS()
 class PUBG_API APickupItem : public AActor
 {
 	GENERATED_BODY()
-	
-public:	
-	// Sets default values for this actor's properties
+
+public:
+
 	APickupItem();
 
 protected:
-	// Called when the game starts or when spawned
+
 	virtual void BeginPlay() override;
 
-public:	
-	// Called every frame
+public:
+
 	virtual void Tick(float DeltaTime) override;
-	
+
 	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override;
-	
+
 public:
 	UFUNCTION()
 	void OnRep_ItemDefinition();
-	
+
 	void InitItemData(TSubclassOf<UBackpackItemDefinition> InDefinition, int32 InQuantity);
-	
+
 private:
 	UPROPERTY(VisibleDefaultsOnly)
 	TObjectPtr<UStaticMeshComponent> StaticMesh;
@@ -43,13 +43,13 @@ private:
 public:
 	UPROPERTY(EditAnywhere, ReplicatedUsing = OnRep_ItemDefinition)
 	TSubclassOf<UBackpackItemDefinition> ItemDefinition;
-	
+
 	UPROPERTY(EditAnywhere, Replicated)
 	int32 Quantity = 1;
-	
+
 	UPROPERTY(Replicated)
 	TArray<FItemAttachment> SavedAttachments;
-	
+
 	UPROPERTY(Replicated)
-	TArray<FItemAttribute> SavedAttributes; 
+	TArray<FItemAttribute> SavedAttributes;
 };

@@ -15,6 +15,7 @@ void EmptyLinkFunctionForGeneratedCodeBackpackItemInstance() {}
 
 // ********** Begin Cross Module References ********************************************************
 COREUOBJECT_API UClass* Z_Construct_UClass_UObject();
+ENGINE_API UClass* Z_Construct_UClass_AActor_NoRegister();
 GAMEPLAYTAGS_API UScriptStruct* Z_Construct_UScriptStruct_FGameplayTag();
 PUBG_API UClass* Z_Construct_UClass_UBackpackItemDefinition_NoRegister();
 PUBG_API UClass* Z_Construct_UClass_UBackpackItemInstance();
@@ -262,9 +263,6 @@ struct Z_Construct_UClass_UBackpackItemInstance_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "Object/BackpackItemInstance.h" },
 		{ "ModuleRelativePath", "Public/Object/BackpackItemInstance.h" },
 	};
@@ -284,6 +282,10 @@ struct Z_Construct_UClass_UBackpackItemInstance_Statics
 		{ "Category", "BackpackItemInstance" },
 		{ "ModuleRelativePath", "Public/Object/BackpackItemInstance.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OwningContainer_MetaData[] = {
+		{ "Category", "BackpackItemInstance" },
+		{ "ModuleRelativePath", "Public/Object/BackpackItemInstance.h" },
+	};
 #endif // WITH_METADATA
 	static const UECodeGen_Private::FIntPropertyParams NewProp_Quantity;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_Definition;
@@ -291,6 +293,7 @@ struct Z_Construct_UClass_UBackpackItemInstance_Statics
 	static const UECodeGen_Private::FArrayPropertyParams NewProp_ItemAttributes;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_ItemAttachments_Inner;
 	static const UECodeGen_Private::FArrayPropertyParams NewProp_ItemAttachments;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_OwningContainer;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
@@ -311,6 +314,7 @@ const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackItemI
 const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_ItemAttributes = { "ItemAttributes", nullptr, (EPropertyFlags)0x0010000000000034, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemInstance, ItemAttributes), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemAttributes_MetaData), NewProp_ItemAttributes_MetaData) }; // 3623147177
 const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_ItemAttachments_Inner = { "ItemAttachments", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FItemAttachment, METADATA_PARAMS(0, nullptr) }; // 3164557440
 const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_ItemAttachments = { "ItemAttachments", nullptr, (EPropertyFlags)0x0010000000000034, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemInstance, ItemAttachments), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemAttachments_MetaData), NewProp_ItemAttachments_MetaData) }; // 3164557440
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_OwningContainer = { "OwningContainer", nullptr, (EPropertyFlags)0x0114000000000034, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemInstance, OwningContainer), Z_Construct_UClass_AActor_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OwningContainer_MetaData), NewProp_OwningContainer_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_UBackpackItemInstance_Statics::PropPointers[] = {
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_Quantity,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_Definition,
@@ -318,6 +322,7 @@ const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_UBackpack
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_ItemAttributes,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_ItemAttachments_Inner,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_ItemAttachments,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemInstance_Statics::NewProp_OwningContainer,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UClass_UBackpackItemInstance_Statics::PropPointers) < 2048);
 UObject* (*const Z_Construct_UClass_UBackpackItemInstance_Statics::DependentSingletons[])() = {
@@ -355,11 +360,13 @@ void UBackpackItemInstance::ValidateGeneratedRepEnums(const TArray<struct FRepRe
 	static FName Name_Definition(TEXT("Definition"));
 	static FName Name_ItemAttributes(TEXT("ItemAttributes"));
 	static FName Name_ItemAttachments(TEXT("ItemAttachments"));
+	static FName Name_OwningContainer(TEXT("OwningContainer"));
 	const bool bIsValid = true
 		&& Name_Quantity == ClassReps[(int32)ENetFields_Private::Quantity].Property->GetFName()
 		&& Name_Definition == ClassReps[(int32)ENetFields_Private::Definition].Property->GetFName()
 		&& Name_ItemAttributes == ClassReps[(int32)ENetFields_Private::ItemAttributes].Property->GetFName()
-		&& Name_ItemAttachments == ClassReps[(int32)ENetFields_Private::ItemAttachments].Property->GetFName();
+		&& Name_ItemAttachments == ClassReps[(int32)ENetFields_Private::ItemAttachments].Property->GetFName()
+		&& Name_OwningContainer == ClassReps[(int32)ENetFields_Private::OwningContainer].Property->GetFName();
 	checkf(bIsValid, TEXT("UHT Generated Rep Indices do not match runtime populated Rep Indices for properties in UBackpackItemInstance"));
 }
 #endif
@@ -372,10 +379,10 @@ UBackpackItemInstance::~UBackpackItemInstance() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemInstance_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UBackpackItemInstance, UBackpackItemInstance::StaticClass, TEXT("UBackpackItemInstance"), &Z_Registration_Info_UClass_UBackpackItemInstance, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemInstance), 469338529U) },
+		{ Z_Construct_UClass_UBackpackItemInstance, UBackpackItemInstance::StaticClass, TEXT("UBackpackItemInstance"), &Z_Registration_Info_UClass_UBackpackItemInstance, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemInstance), 3849815006U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemInstance_h__Script_PUBG_2372502750(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemInstance_h__Script_PUBG_3097678360(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemInstance_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemInstance_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

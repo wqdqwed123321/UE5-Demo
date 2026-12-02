@@ -55,9 +55,6 @@ struct Z_Construct_UClass_UAnimNotify_ReloadMagIn_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "HideCategories", "Object" },
 		{ "IncludePath", "AnimNotify/AnimNotify_ReloadMagIn.h" },
 		{ "ModuleRelativePath", "Public/AnimNotify/AnimNotify_ReloadMagIn.h" },
@@ -106,10 +103,10 @@ UAnimNotify_ReloadMagIn::~UAnimNotify_ReloadMagIn() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimNotify_AnimNotify_ReloadMagIn_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UAnimNotify_ReloadMagIn, UAnimNotify_ReloadMagIn::StaticClass, TEXT("UAnimNotify_ReloadMagIn"), &Z_Registration_Info_UClass_UAnimNotify_ReloadMagIn, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UAnimNotify_ReloadMagIn), 2004509038U) },
+		{ Z_Construct_UClass_UAnimNotify_ReloadMagIn, UAnimNotify_ReloadMagIn::StaticClass, TEXT("UAnimNotify_ReloadMagIn"), &Z_Registration_Info_UClass_UAnimNotify_ReloadMagIn, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UAnimNotify_ReloadMagIn), 2523917425U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimNotify_AnimNotify_ReloadMagIn_h__Script_PUBG_2403491509(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimNotify_AnimNotify_ReloadMagIn_h__Script_PUBG_3340325364(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimNotify_AnimNotify_ReloadMagIn_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimNotify_AnimNotify_ReloadMagIn_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

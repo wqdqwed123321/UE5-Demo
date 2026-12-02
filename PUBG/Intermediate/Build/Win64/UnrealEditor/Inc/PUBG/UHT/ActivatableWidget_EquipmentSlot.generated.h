@@ -35,14 +35,12 @@ public: \
 
 
 #define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_EquipmentSlot_h_20_ENHANCED_CONSTRUCTORS \
-	/** Standard constructor, called after all reflected properties have been initialized */ \
-	NO_API UActivatableWidget_EquipmentSlot(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
 	UActivatableWidget_EquipmentSlot(UActivatableWidget_EquipmentSlot&&) = delete; \
 	UActivatableWidget_EquipmentSlot(const UActivatableWidget_EquipmentSlot&) = delete; \
 	DECLARE_VTABLE_PTR_HELPER_CTOR(NO_API, UActivatableWidget_EquipmentSlot); \
 	DEFINE_VTABLE_PTR_HELPER_CTOR_CALLER(UActivatableWidget_EquipmentSlot); \
-	DEFINE_DEFAULT_OBJECT_INITIALIZER_CONSTRUCTOR_CALL(UActivatableWidget_EquipmentSlot) \
+	DEFINE_DEFAULT_CONSTRUCTOR_CALL(UActivatableWidget_EquipmentSlot) \
 	NO_API virtual ~UActivatableWidget_EquipmentSlot();
 
 

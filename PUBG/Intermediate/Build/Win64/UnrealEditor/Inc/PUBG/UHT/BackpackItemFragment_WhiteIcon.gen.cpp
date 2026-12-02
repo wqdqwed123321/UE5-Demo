@@ -56,9 +56,6 @@ struct Z_Construct_UClass_UBackpackItemFragment_WhiteIcon_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "Object/BackpackItemFragment_WhiteIcon.h" },
 		{ "ModuleRelativePath", "Public/Object/BackpackItemFragment_WhiteIcon.h" },
 	};
@@ -117,10 +114,10 @@ UBackpackItemFragment_WhiteIcon::~UBackpackItemFragment_WhiteIcon() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_WhiteIcon_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UBackpackItemFragment_WhiteIcon, UBackpackItemFragment_WhiteIcon::StaticClass, TEXT("UBackpackItemFragment_WhiteIcon"), &Z_Registration_Info_UClass_UBackpackItemFragment_WhiteIcon, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemFragment_WhiteIcon), 3509933797U) },
+		{ Z_Construct_UClass_UBackpackItemFragment_WhiteIcon, UBackpackItemFragment_WhiteIcon::StaticClass, TEXT("UBackpackItemFragment_WhiteIcon"), &Z_Registration_Info_UClass_UBackpackItemFragment_WhiteIcon, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemFragment_WhiteIcon), 747395980U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_WhiteIcon_h__Script_PUBG_181663384(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_WhiteIcon_h__Script_PUBG_113177322(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_WhiteIcon_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_WhiteIcon_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

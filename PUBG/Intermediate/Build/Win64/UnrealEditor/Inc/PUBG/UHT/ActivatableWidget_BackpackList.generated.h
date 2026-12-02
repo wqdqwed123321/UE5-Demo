@@ -20,6 +20,7 @@ class APickupItem;
 
 // ********** Begin Class UActivatableWidget_BackpackList ******************************************
 #define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_BackpackList_h_19_RPC_WRAPPERS_NO_PURE_DECLS \
+	DECLARE_FUNCTION(execOnContainerRangeChanged); \
 	DECLARE_FUNCTION(execOnInventoryChangedCallback); \
 	DECLARE_FUNCTION(execOnPickupRangeChanged);
 

@@ -61,9 +61,6 @@ struct Z_Construct_UClass_UCharacterAnimLayerInstance_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "HideCategories", "AnimInstance" },
 		{ "IncludePath", "AnimInstance/CharacterAnimLayerInstance.h" },
 		{ "ModuleRelativePath", "Public/AnimInstance/CharacterAnimLayerInstance.h" },
@@ -108,6 +105,10 @@ struct Z_Construct_UClass_UCharacterAnimLayerInstance_Statics
 		{ "Category", "CharacterAnimLayerInstance" },
 		{ "ModuleRelativePath", "Public/AnimInstance/CharacterAnimLayerInstance.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_MaxFallingSpeed_MetaData[] = {
+		{ "Category", "CharacterAnimLayerInstance" },
+		{ "ModuleRelativePath", "Public/AnimInstance/CharacterAnimLayerInstance.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CharacterAnimInstance_MetaData[] = {
 		{ "ModuleRelativePath", "Public/AnimInstance/CharacterAnimLayerInstance.h" },
 	};
@@ -126,6 +127,7 @@ struct Z_Construct_UClass_UCharacterAnimLayerInstance_Statics
 	static void NewProp_bIsCharacterStanceChanged_SetBit(void* Obj);
 	static const UECodeGen_Private::FBoolPropertyParams NewProp_bIsCharacterStanceChanged;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_CurrentLeanDirection;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_MaxFallingSpeed;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_CharacterAnimInstance;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
@@ -151,6 +153,7 @@ void Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_bIsCharacte
 }
 const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_bIsCharacterStanceChanged = { "bIsCharacterStanceChanged", nullptr, (EPropertyFlags)0x0020080000000014, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(UCharacterAnimLayerInstance), &Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_bIsCharacterStanceChanged_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bIsCharacterStanceChanged_MetaData), NewProp_bIsCharacterStanceChanged_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_CurrentLeanDirection = { "CurrentLeanDirection", nullptr, (EPropertyFlags)0x0020080000000014, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UCharacterAnimLayerInstance, CurrentLeanDirection), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CurrentLeanDirection_MetaData), NewProp_CurrentLeanDirection_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_MaxFallingSpeed = { "MaxFallingSpeed", nullptr, (EPropertyFlags)0x0020080000000014, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UCharacterAnimLayerInstance, MaxFallingSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_MaxFallingSpeed_MetaData), NewProp_MaxFallingSpeed_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_CharacterAnimInstance = { "CharacterAnimInstance", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UCharacterAnimLayerInstance, CharacterAnimInstance), Z_Construct_UClass_UCharacterAnimInstance_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CharacterAnimInstance_MetaData), NewProp_CharacterAnimInstance_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::PropPointers[] = {
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_CharacterGait_Underlying,
@@ -166,6 +169,7 @@ const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_UCharacte
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_CharacterAO_Pitch,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_bIsCharacterStanceChanged,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_CurrentLeanDirection,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_MaxFallingSpeed,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::NewProp_CharacterAnimInstance,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UClass_UCharacterAnimLayerInstance_Statics::PropPointers) < 2048);
@@ -206,10 +210,10 @@ UCharacterAnimLayerInstance::~UCharacterAnimLayerInstance() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UCharacterAnimLayerInstance, UCharacterAnimLayerInstance::StaticClass, TEXT("UCharacterAnimLayerInstance"), &Z_Registration_Info_UClass_UCharacterAnimLayerInstance, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UCharacterAnimLayerInstance), 3597490868U) },
+		{ Z_Construct_UClass_UCharacterAnimLayerInstance, UCharacterAnimLayerInstance::StaticClass, TEXT("UCharacterAnimLayerInstance"), &Z_Registration_Info_UClass_UCharacterAnimLayerInstance, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UCharacterAnimLayerInstance), 3084453725U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h__Script_PUBG_725699901(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h__Script_PUBG_2994258204(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

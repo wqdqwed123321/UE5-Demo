@@ -8,29 +8,31 @@
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Character/PlayerCharacter.h"
+#include "Mass/MassCrowdSubsystem.h"
 
 ABulletProjectile::ABulletProjectile()
 {
- 	PrimaryActorTick.bCanEverTick = false;
-	
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickGroup = TG_PostPhysics;
+
 	CollisionComp = CreateDefaultSubobject<USphereComponent>(TEXT("CollisionComp"));
 	CollisionComp->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-	CollisionComp->InitSphereRadius(3.f); 
+	CollisionComp->InitSphereRadius(3.f);
 	CollisionComp->SetCollisionObjectType(ECC_WorldDynamic);
 	CollisionComp->SetCollisionResponseToAllChannels(ECR_Block);
 	CollisionComp->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	CollisionComp->SetGenerateOverlapEvents(false);
 	CollisionComp->OnComponentHit.AddDynamic(this, &ABulletProjectile::HandleHit);
 	RootComponent = CollisionComp;
-	
+
 	ProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileMovement"));
 	ProjectileMovement->SetUpdatedComponent(CollisionComp);
 	ProjectileMovement->bRotationFollowsVelocity = true;
 	ProjectileMovement->bShouldBounce = false;
 	ProjectileMovement->bSweepCollision = true;
-	ProjectileMovement->ProjectileGravityScale = 1.f; 
+	ProjectileMovement->ProjectileGravityScale = 1.f;
 	ProjectileMovement->InitialSpeed = 0.f;
-	
+
 	bReplicates = true;
 	InitialLifeSpan = 10.f;
 }
@@ -38,18 +40,52 @@ ABulletProjectile::ABulletProjectile()
 void ABulletProjectile::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
+	PreviousLocation = GetActorLocation();
 	if (GetOwner())
 	{
 		CollisionComp->IgnoreActorWhenMoving(GetOwner(), true);
 	}
-	
+
 	SetReplicateMovement(false);
 }
 
 void ABulletProjectile::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	if (!HasAuthority()) return;
+
+	const FVector CurrentLocation = GetActorLocation();
+	const FVector Segment = CurrentLocation - PreviousLocation;
+	if (Segment.IsNearlyZero()) return;
+
+	UWorld* World = GetWorld();
+	UMassCrowdSubsystem* CrowdSubsystem = World ? World->GetSubsystem<UMassCrowdSubsystem>() : nullptr;
+	FMassEntityHandle Entity;
+	FVector HitLocation;
+	if (CrowdSubsystem && CrowdSubsystem->TraceBullet(PreviousLocation, CurrentLocation, Entity, HitLocation))
+	{
+		const float Damage = CalcDamage(FVector::Dist(StartLocation, HitLocation), NAME_None);
+		APlayerCharacter* PlayerChar = Cast<APlayerCharacter>(GetInstigator());
+		const FString WeaponName = PlayerChar ? PlayerChar->GetCurrentWeaponName() : FString();
+		if (CrowdSubsystem->DamageAgent(Entity, Damage, PreviousLocation, PlayerChar, WeaponName))
+		{
+			if (PlayerChar)
+			{
+				PlayerChar->Multicast_PlayImpactFX(HitLocation, -Segment.GetSafeNormal(),
+					FleshImpactFX ? FleshImpactFX : DefaultImpactFX, nullptr, BulletHoleDecalSize, BulletHoleDecalLifeSpan);
+			}
+
+			SetActorTickEnabled(false);
+			CollisionComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			ProjectileMovement->StopMovementImmediately();
+			SetActorHiddenInGame(true);
+			SetLifeSpan(0.5f);
+			return;
+		}
+	}
+
+	PreviousLocation = CurrentLocation;
 }
 
 void ABulletProjectile::InitBullet(const FVector& InDirection, float InSpeedMS, float InGravityScale,
@@ -64,9 +100,9 @@ void ABulletProjectile::InitBullet(const FVector& InDirection, float InSpeedMS, 
 	HeadshotMultiplier = InHeadshotMultiplier;
 	ChestMultiplier = InChestMultiplier;
 	InstigatorController = InInstigatorController;
-	
+
 	const float SpeedCm = InSpeedMS * 100.f;
-	
+
 	ProjectileMovement->ProjectileGravityScale = InGravityScale;
 	ProjectileMovement->InitialSpeed = SpeedCm;
 	ProjectileMovement->MaxSpeed = SpeedCm;
@@ -78,29 +114,36 @@ void ABulletProjectile::HandleHit(UPrimitiveComponent* HitComponent, AActor* Oth
 	FVector NormalImpulse, const FHitResult& Hit)
 {
 	if (!HasAuthority()) return;
-	
+
 	APlayerCharacter* PlayerChar = Cast<APlayerCharacter>(GetInstigator());
 	if (PlayerChar)
 	{
-		const EPhysicalSurface SurfaceType = UGameplayStatics::GetSurfaceType(Hit);
+		const bool bHitPawn = IsValid(OtherActor) && OtherActor->IsA(APawn::StaticClass());
+
 		UNiagaraSystem* ImpactFX = DefaultImpactFX;
-		if (const TObjectPtr<UNiagaraSystem>* FoundFX = ImpactFXMap.Find(SurfaceType))
+		if (bHitPawn)
+		{
+			if (FleshImpactFX) ImpactFX = FleshImpactFX;
+		}
+		else if (const TObjectPtr<UNiagaraSystem>* FoundFX = ImpactFXMap.Find(UGameplayStatics::GetSurfaceType(Hit)))
 		{
 			if (*FoundFX) ImpactFX = *FoundFX;
 		}
-		PlayerChar->Multicast_PlayImpactFX(Hit.ImpactPoint, Hit.ImpactNormal, ImpactFX);
+
+		PlayerChar->Multicast_PlayImpactFX(Hit.ImpactPoint, Hit.ImpactNormal, ImpactFX,
+			bHitPawn ? nullptr : BulletHoleDecalMaterial, BulletHoleDecalSize, BulletHoleDecalLifeSpan);
 	}
-	
+
 	if (IsValid(OtherActor) && OtherActor != GetOwner() && OtherActor->IsA(APawn::StaticClass()))
 	{
 		const float DistanceCm = FVector::Dist(StartLocation, Hit.ImpactPoint);
 		const float Damage = CalcDamage(DistanceCm, Hit.BoneName);
-		
+
 		if (IAbilitySystemInterface* TargetASI = Cast<IAbilitySystemInterface>(OtherActor))
 		{
 			UAbilitySystemComponent* TargetASC = TargetASI->GetAbilitySystemComponent();
 			UAbilitySystemComponent* SourceASC = nullptr;
-			
+
 			if (InstigatorController.IsValid())
 			{
 				if (IAbilitySystemInterface* SourceASI = Cast<IAbilitySystemInterface>(InstigatorController->GetPawn()))
@@ -113,18 +156,18 @@ void ABulletProjectile::HandleHit(UPrimitiveComponent* HitComponent, AActor* Oth
 			{
 				FGameplayEffectContextHandle ContextHandle = SourceASC->MakeEffectContext();
 				ContextHandle.AddInstigator(InstigatorController.Get()->GetPawn(), this);
-				ContextHandle.AddHitResult(Hit); 
-				
+				ContextHandle.AddHitResult(Hit);
+
 				FGameplayEffectSpecHandle SpecHandle = SourceASC->MakeOutgoingSpec(DamageEffectClass, 1.f, ContextHandle);
 				if (SpecHandle.IsValid())
 				{
-					SpecHandle.Data->SetSetByCallerMagnitude(PUBGGameplayTag::PUBG_GE_Damage, -Damage); 
-					
+					SpecHandle.Data->SetSetByCallerMagnitude(PUBGGameplayTag::PUBG_GE_Damage, -Damage);
+
 					SourceASC->ApplyGameplayEffectSpecToTarget(*SpecHandle.Data.Get(), TargetASC);
 				}
 			}
 		}
-		
+
 		if (APlayerCharacter* VictimChar = Cast<APlayerCharacter>(OtherActor))
 		{
 			FVector SourceLoc = Hit.ImpactPoint;
@@ -135,7 +178,8 @@ void ABulletProjectile::HandleHit(UPrimitiveComponent* HitComponent, AActor* Oth
 			VictimChar->Multicast_PlayHitReaction(SourceLoc);
 		}
 	}
-	
+
+	SetActorTickEnabled(false);
 	SetLifeSpan(0.5f);
 	CollisionComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	ProjectileMovement->StopMovementImmediately();
@@ -145,7 +189,7 @@ void ABulletProjectile::HandleHit(UPrimitiveComponent* HitComponent, AActor* Oth
 float ABulletProjectile::CalcDamage(float DistanceCm, FName BoneName) const
 {
 	float Damage = BaseDamage;
-	
+
 	if (FalloffEnd > FalloffStart && DistanceCm > FalloffStart)
 	{
 		const float Alpha = FMath::Clamp((DistanceCm - FalloffStart) / (FalloffEnd - FalloffStart), 0.f, 1.f);

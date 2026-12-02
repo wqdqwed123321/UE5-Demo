@@ -1,11 +1,12 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "GameInstanceSubsystem/UIGameInstanceSubsystem.h"
 
+#include "PUBGGameplayTag.h"
 #include "CommonActivatableWidget/BaseCommonActivatableWidget.h"
 #include "CommonUserWidget/GameCommonUserWidget.h"
 #include "Engine/AssetManager.h"
+#include "Interface/MatchPhaseWidget.h"
 #include "Widgets/CommonActivatableWidgetContainer.h"
 
 bool UUIGameInstanceSubsystem::ShouldCreateSubsystem(UObject* Outer) const
@@ -14,7 +15,7 @@ bool UUIGameInstanceSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 	{
 		TArray<UClass*> FoundClasses;
 		GetDerivedClasses(GetClass(), FoundClasses);
-		
+
 		return FoundClasses.IsEmpty();
 	}
 	return false;
@@ -25,10 +26,10 @@ UUIGameInstanceSubsystem* UUIGameInstanceSubsystem::Get(const UObject* WorldCont
 	if (GEngine)
 	{
 		UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::Assert);
-		
+
 		return UGameInstance::GetSubsystem<UUIGameInstanceSubsystem>(World->GetGameInstance());
 	}
-	
+
 	return nullptr;
 }
 
@@ -45,7 +46,7 @@ void UUIGameInstanceSubsystem::PushSoftWidgetToStackAsync(const FGameplayTag& In
                                                           TFunction<void(EAsyncPushWidgetState, UBaseCommonActivatableWidget*)> AysncPushStateCallback)
 {
 	if (InSoftWidgetClass.IsNull()) return;
-	
+
 	UAssetManager::Get().GetStreamableManager().RequestAsyncLoad(
 		InSoftWidgetClass.ToSoftObjectPath(),
 		FStreamableDelegate::CreateLambda(
@@ -74,7 +75,7 @@ bool UUIGameInstanceSubsystem::IsWidgetActiveInStack(const FGameplayTag& StackTa
 	if (!CreatedPrimaryLayout || !WidgetClass) return false;
 	UCommonActivatableWidgetContainerBase* Stack = CreatedPrimaryLayout->FindWidgetStackByTag(StackTag);
 	if (!Stack) return false;
-	
+
 	UCommonActivatableWidget* ActiveWidget = Stack->GetActiveWidget();
 	return ActiveWidget && ActiveWidget->IsA(WidgetClass);
 }
@@ -91,4 +92,30 @@ void UUIGameInstanceSubsystem::RegisterEmbeddedWidget(UCommonUserWidget* InWidge
 {
 	if (!InWidget) return;
 	EmbeddedWidgets.FindOrAdd(InWidget->GetClass()) = InWidget;
+
+	if (IMatchPhaseWidget* PhaseWidget = Cast<IMatchPhaseWidget>(InWidget))
+	{
+		PhaseWidget->SetMatchHUDVisible(bMatchHUDVisible);
+	}
+}
+
+void UUIGameInstanceSubsystem::SetMatchHUDVisible(bool bVisible)
+{
+	bMatchHUDVisible = bVisible;
+
+	for (const TPair<TSubclassOf<UCommonUserWidget>, TWeakObjectPtr<UCommonUserWidget>>& Pair : EmbeddedWidgets)
+	{
+		if (UCommonUserWidget* Widget = Pair.Value.Get())
+		{
+			if (IMatchPhaseWidget* PhaseWidget = Cast<IMatchPhaseWidget>(Widget))
+			{
+				PhaseWidget->SetMatchHUDVisible(bVisible);
+			}
+		}
+	}
+}
+
+bool UUIGameInstanceSubsystem::IsMenuStackActive()
+{
+	return GetTopWidgetInStack(PUBGGameplayTag::PUBG_UI_Stack_Menu) != nullptr;
 }

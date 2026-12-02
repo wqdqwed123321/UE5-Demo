@@ -17,7 +17,7 @@
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 // ********** Begin Class UActivatableWidget_PlayerState *******************************************
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_22_RPC_WRAPPERS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_24_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execHandleHealCancelled); \
 	DECLARE_FUNCTION(execHandleHealCompleted); \
 	DECLARE_FUNCTION(execHandleHealStarted); \
@@ -26,7 +26,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 PUBG_API UClass* Z_Construct_UClass_UActivatableWidget_PlayerState_NoRegister();
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_22_INCLASS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_24_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUActivatableWidget_PlayerState(); \
 	friend struct Z_Construct_UClass_UActivatableWidget_PlayerState_Statics; \
@@ -34,10 +34,11 @@ private: \
 	friend PUBG_API UClass* Z_Construct_UClass_UActivatableWidget_PlayerState_NoRegister(); \
 public: \
 	DECLARE_CLASS2(UActivatableWidget_PlayerState, UBaseCommonActivatableWidget, COMPILED_IN_FLAGS(0), CASTCLASS_None, TEXT("/Script/PUBG"), Z_Construct_UClass_UActivatableWidget_PlayerState_NoRegister) \
-	DECLARE_SERIALIZER(UActivatableWidget_PlayerState)
+	DECLARE_SERIALIZER(UActivatableWidget_PlayerState) \
+	virtual UObject* _getUObject() const override { return const_cast<UActivatableWidget_PlayerState*>(this); }
 
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_22_ENHANCED_CONSTRUCTORS \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_24_ENHANCED_CONSTRUCTORS \
 	/** Standard constructor, called after all reflected properties have been initialized */ \
 	NO_API UActivatableWidget_PlayerState(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
@@ -49,13 +50,13 @@ public: \
 	NO_API virtual ~UActivatableWidget_PlayerState();
 
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_19_PROLOG
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_22_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_21_PROLOG
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_24_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_22_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_22_INCLASS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_22_ENHANCED_CONSTRUCTORS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_24_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_24_INCLASS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h_24_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

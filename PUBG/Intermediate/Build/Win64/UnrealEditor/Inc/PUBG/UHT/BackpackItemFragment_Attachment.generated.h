@@ -19,7 +19,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 // ********** Begin Class UBackpackItemFragment_Attachment *****************************************
 PUBG_API UClass* Z_Construct_UClass_UBackpackItemFragment_Attachment_NoRegister();
 
-#define FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_16_INCLASS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_14_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUBackpackItemFragment_Attachment(); \
 	friend struct Z_Construct_UClass_UBackpackItemFragment_Attachment_Statics; \
@@ -30,7 +30,7 @@ public: \
 	DECLARE_SERIALIZER(UBackpackItemFragment_Attachment)
 
 
-#define FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_16_ENHANCED_CONSTRUCTORS \
+#define FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_14_ENHANCED_CONSTRUCTORS \
 	/** Standard constructor, called after all reflected properties have been initialized */ \
 	NO_API UBackpackItemFragment_Attachment(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
@@ -42,12 +42,12 @@ public: \
 	NO_API virtual ~UBackpackItemFragment_Attachment();
 
 
-#define FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_13_PROLOG
-#define FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_16_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_11_PROLOG
+#define FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_14_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_16_INCLASS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_16_ENHANCED_CONSTRUCTORS \
+	FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_14_INCLASS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Attachment_h_14_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

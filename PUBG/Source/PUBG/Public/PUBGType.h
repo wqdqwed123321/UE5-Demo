@@ -1,9 +1,10 @@
-﻿#pragma once
+#pragma once
 
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
 #include "PUBGType.generated.h"
 
+class UBackpackItemDefinition;
 class UBackpackItemInstance;
 
 UENUM(BlueprintType)
@@ -20,6 +21,22 @@ enum class ECharacterStance : uint8
 {
 	Stand        UMETA(DisplayName = "站立"),
 	Crouch       UMETA(DisplayName = "下蹲")
+};
+
+UENUM(BlueprintType)
+enum class EInputMethod : uint8
+{
+	Toggle       UMETA(DisplayName = "切换"),
+	Hold         UMETA(DisplayName = "长按")
+};
+
+UENUM(BlueprintType)
+enum class EToggleableInputAction : uint8
+{
+	Lean         UMETA(DisplayName = "倾斜"),
+	Aim          UMETA(DisplayName = "瞄准"),
+	Crouch       UMETA(DisplayName = "蹲"),
+	Sprint       UMETA(DisplayName = "冲刺")
 };
 
 UENUM(BlueprintType)
@@ -165,25 +182,87 @@ enum class EKillMessageRole : uint8
 };
 
 USTRUCT(BlueprintType)
+struct FMapMarkerInfo
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FVector_NetQuantize Location = FVector::ZeroVector;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString OwnerName;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bHasMarker = false;
+};
+
+USTRUCT(BlueprintType)
+struct FLootTableRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "物品定义"))
+	TSubclassOf<UBackpackItemDefinition> ItemDefinition;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "物品类别"))
+	EItemType Category = EItemType::None;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "权重", ClampMin = "0.0"))
+	float Weight = 1.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "最小数量", ClampMin = "1"))
+	int32 MinQuantity = 1;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "最大数量", ClampMin = "1"))
+	int32 MaxQuantity = 1;
+};
+
+UENUM(BlueprintType)
+enum class EZoneState : uint8
+{
+	Waiting     UMETA(DisplayName = "等待缩圈"),
+	Shrinking   UMETA(DisplayName = "缩圈中"),
+	Finished    UMETA(DisplayName = "已结束")
+};
+
+USTRUCT(BlueprintType)
+struct FZonePhaseInfo
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (DisplayName = "等待时间（秒）", ClampMin = "0.0"))
+	float WaitTime = 60.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (DisplayName = "缩圈时间（秒）", ClampMin = "1.0"))
+	float ShrinkTime = 60.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (DisplayName = "圈外每秒伤害", ClampMin = "0.0"))
+	float DamagePerSecond = 1.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (DisplayName = "目标圈半径比例", ClampMin = "0.05", ClampMax = "1.0"))
+	float RadiusScale = 0.55f;
+};
+
+USTRUCT(BlueprintType)
 struct FItemAttribute
 {
 	GENERATED_BODY()
-	
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FGameplayTag Tag;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float Value;
+	float Value = 0.f;
 };
 
 USTRUCT(BlueprintType)
 struct FItemAttachment
 {
 	GENERATED_BODY()
-	
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EAttachmentSlot Slot;
-	
+	EAttachmentSlot Slot = EAttachmentSlot::Stock;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<UBackpackItemInstance> ItemInstance;
 };
@@ -194,35 +273,35 @@ struct FRecoilSettings
 	GENERATED_BODY()
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "垂直后坐力"))
-	float VerticalRecoil;
+	float VerticalRecoil = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "水平后坐力随机"))
-	float HorizontalRecoil;
+	float HorizontalRecoil = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "后坐力恢复速度"))
-	float RecoilRecoverySpeed;
+	float RecoilRecoverySpeed = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "后坐力恢复延迟(秒)"))
-	float RecoilRecoveryDelay;
+	float RecoilRecoveryDelay = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "蹲下后坐力倍率"))
-	float CrouchMultiplier;
+	float CrouchMultiplier = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "开镜后坐力倍率"))
-	float ADSRecoilMultiplier;
-	
+	float ADSRecoilMultiplier = 0.f;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "垂直抬升上限(度)", ClampMin = "0.0"))
 	float MaxVerticalRecoil = 10.f;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "每发衰减系数", ClampMin = "0.0", ClampMax = "0.5"))
 	float PerShotDecay = 0.08f;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "衰减下限", ClampMin = "0.0", ClampMax = "1.0"))
 	float MinDecay = 0.5f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "连发重置窗口(秒)", ClampMin = "0.0"))
 	float RecoilResetWindow = 0.35f;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "后坐力回正比例", ClampMin = "0.0", ClampMax = "1.0"))
 	float RecoveryRatio = 0.6f;
 };
@@ -233,53 +312,53 @@ struct FSpreadSettings
 	GENERATED_BODY()
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "基础散射角度"))
-	float BaseSpreadAngle;
+	float BaseSpreadAngle = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "移动散射倍数"))
-	float MoveMultiplier;
-	
+	float MoveMultiplier = 0.f;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "静步散射倍数"))
-	float WalkMultiplier;
-	
+	float WalkMultiplier = 0.f;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "冲刺散射倍数"))
-	float SprintMultiplier; 
+	float SprintMultiplier = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "蹲下散射倍数"))
-	float CrouchMultiplier;
+	float CrouchMultiplier = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "空中散射倍数"))
-	float AirMultiplier;
+	float AirMultiplier = 0.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "连射累积角度"))
-	float SpreadPerShot;
-	
+	float SpreadPerShot = 0.f;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "最大散布角度"))
-	float MaxSpreadAngle;
-	
+	float MaxSpreadAngle = 0.f;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "散布恢复延迟(秒)"))
-	float SpreadRecoveryDelay;
-	
+	float SpreadRecoveryDelay = 0.f;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "散布恢复速度"))
-	float SpreadRecoverySpeed;
-	
+	float SpreadRecoverySpeed = 0.f;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (DisplayName = "开镜散布倍率"))
-	float ADSSpreadMultiplier;
+	float ADSSpreadMultiplier = 0.f;
 };
 
 USTRUCT(BlueprintType)
 struct FCharacterDirectionAnimations
 {
 	GENERATED_BODY()
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UAnimSequence> ForwardAnimInstance;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UAnimSequence> BackwardAnimInstance;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UAnimSequence> LeftAnimInstance;
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UAnimSequence> RightAnimInstance;
 };
@@ -288,10 +367,10 @@ USTRUCT(BlueprintType)
 struct FCharacterTurnAngleAnimations
 {
 	GENERATED_BODY()
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UAnimSequence> TurnRight90;
-    
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UAnimSequence> TurnLeft90;
 };
@@ -300,22 +379,22 @@ USTRUCT(BlueprintType)
 struct FCharacterGaitSettings : public FTableRowBase
 {
 	GENERATED_BODY()
-    
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	float MaxWalkSpeed;
+	float MaxWalkSpeed = 0.f;
 };
 
 USTRUCT(BlueprintType)
 struct FTPPCameraSettings : public FTableRowBase
 {
 	GENERATED_BODY()
-    
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	float TargetArmLength;
-	
+	float TargetArmLength = 0.f;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	FVector SocketOffset;
-	
+	FVector SocketOffset = FVector::ZeroVector;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float FOV = 90.f;
 };

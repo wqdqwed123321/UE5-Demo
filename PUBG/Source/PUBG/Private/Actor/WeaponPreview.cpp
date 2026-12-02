@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "Actor/WeaponPreview.h"
 
 #include "Components/SceneCaptureComponent2D.h"
@@ -16,11 +15,11 @@ AWeaponPreview::AWeaponPreview()
 
 	RootSceneComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootSceneComp"));
 	RootComponent = RootSceneComp;
-	
+
 	WeaponMeshComp = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("WeaponMeshComp"));
 	WeaponMeshComp->SetupAttachment(RootComponent);
 	WeaponMeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	
+
 	SceneCaptureComp = CreateDefaultSubobject<USceneCaptureComponent2D>(TEXT("SceneCaptureComp"));
 	SceneCaptureComp->SetupAttachment(RootComponent);
 	SceneCaptureComp->SetRelativeLocation(FVector(-150.f, 0.f, 0.f));
@@ -34,7 +33,7 @@ AWeaponPreview::AWeaponPreview()
 	SceneCaptureComp->ShowFlags.SetSkyLighting(false);
 	SceneCaptureComp->ShowFlags.SetMotionBlur(false);
 	SceneCaptureComp->ShowFlags.SetEyeAdaptation(false);
-	
+
 	KeyLight = CreateDefaultSubobject<USpotLightComponent>(TEXT("KeyLight"));
 	KeyLight->SetupAttachment(RootComponent);
 	KeyLight->SetRelativeLocation(FVector(-120.f, 60.f, 100.f));
@@ -43,7 +42,7 @@ AWeaponPreview::AWeaponPreview()
 	KeyLight->InnerConeAngle = 15.f;
 	KeyLight->OuterConeAngle = 40.f;
 	KeyLight->AttenuationRadius = 600.f;
-	
+
 	FillLight = CreateDefaultSubobject<UPointLightComponent>(TEXT("FillLight"));
 	FillLight->SetupAttachment(RootComponent);
 	FillLight->SetRelativeLocation(FVector(-60.f, -80.f, 20.f));
@@ -125,7 +124,7 @@ void AWeaponPreview::UpdateWeaponAttachments(const TArray<FItemAttachment>& Atta
 			ProcessedSlots.Add(Attach.Slot);
 
 			UBackpackItemDefinition* AttachDef = Attach.ItemInstance->Definition;
-			UStaticMesh* AttachMesh = AttachDef->WorldMesh; 
+			UStaticMesh* AttachMesh = AttachDef->WorldMesh;
 
 			UBackpackItemFragment_Attachment* AttachFrag = Cast<UBackpackItemFragment_Attachment>(
 				UBackpackItemDefinition::FindBackpackItemFragmentByClass(AttachDef->GetClass(), UBackpackItemFragment_Attachment::StaticClass())
@@ -153,7 +152,7 @@ void AWeaponPreview::UpdateWeaponAttachments(const TArray<FItemAttachment>& Atta
 					NewComp->SetRelativeLocationAndRotation(FVector::ZeroVector, FRotator::ZeroRotator);
 					NewComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 					NewComp->SetVisibility(true);
-					
+
 					AttachmentMeshComponents.Add(NewComp);
 
 					if (SceneCaptureComp)
@@ -165,4 +164,3 @@ void AWeaponPreview::UpdateWeaponAttachments(const TArray<FItemAttachment>& Atta
 		}
 	}
 }
-

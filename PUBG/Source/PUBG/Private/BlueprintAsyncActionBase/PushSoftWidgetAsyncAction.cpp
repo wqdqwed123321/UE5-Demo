@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "BlueprintAsyncActionBase/PushSoftWidgetAsyncAction.h"
 
 #include "PUBGType.h"
@@ -11,11 +10,11 @@
 void UPushSoftWidgetAsyncAction::Activate()
 {
 	Super::Activate();
-	
+
 	UUIGameInstanceSubsystem* UISubsystem = UUIGameInstanceSubsystem::Get(CachedOwningWorld.Get());
 	if (UISubsystem)
 	{
-		UISubsystem->PushSoftWidgetToStackAsync(CachedWidgetStackTag, CachedSoftWidgetClass, 
+		UISubsystem->PushSoftWidgetToStackAsync(CachedWidgetStackTag, CachedSoftWidgetClass,
 			[this](EAsyncPushWidgetState InPushState, UBaseCommonActivatableWidget* PushedWidget){
 				switch (InPushState)
 				{
@@ -32,7 +31,7 @@ void UPushSoftWidgetAsyncAction::Activate()
 							WidgetToFocus->SetFocus();
 						}
 					}
-					
+
 					SetReadyToDestroy();
 					break;
 				}
@@ -57,12 +56,12 @@ UPushSoftWidgetAsyncAction* UPushSoftWidgetAsyncAction::PushSoftWidget(const UOb
 			Node->CachedSoftWidgetClass = InSoftWidgetClass;
 			Node->CachedWidgetStackTag = InWidgetStackTag;
 			Node->bCachedFocusOnNewlyPushedWidget = bFocusOnNewlyPushedWidget;
-			
+
 			Node->RegisterWithGameInstance(World);
-			
+
 			return Node;
 		}
 	}
-	
+
 	return nullptr;
 }

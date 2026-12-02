@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "CommonActivatableWidget/ActivatableWidget_PickupPrompt.h"
 
 #include "CommonTextBlock.h"
@@ -26,7 +25,46 @@ void UActivatableWidget_PickupPrompt::NativeTick(const FGeometry& MyGeometry, fl
 void UActivatableWidget_PickupPrompt::RefreshPrompt()
 {
 	APlayerCharacter* Char = Cast<APlayerCharacter>(GetOwningPlayerPawn());
-	APickupItem* Item = Char ? Char->GetPickupItemUnderCrosshair() : nullptr;
+	if (!Char)
+	{
+		CurrentItem = nullptr;
+		Overlay->SetVisibility(ESlateVisibility::Collapsed);
+		return;
+	}
+
+	if (Char->GetLifeState() != ECharacterLifeState::Alive)
+	{
+		CurrentItem = nullptr;
+		Overlay->SetVisibility(ESlateVisibility::Collapsed);
+		return;
+	}
+
+	if (Char->IsReviving())
+	{
+		CurrentItem = nullptr;
+		Text_Action->SetText(NSLOCTEXT("PUBG", "Revive_Cancel", "取消"));
+		Text_ItemName->SetText(NSLOCTEXT("PUBG", "Revive_Doing", "救援中"));
+		Overlay->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+		return;
+	}
+
+	if (APlayerCharacter* ReviveTarget = Char->FindDownedTeammateForRevive())
+	{
+		CurrentItem = nullptr;
+
+		FString TargetName;
+		if (const APlayerState* TargetPS = ReviveTarget->GetPlayerState())
+		{
+			TargetName = TargetPS->GetPlayerName();
+		}
+
+		Text_Action->SetText(NSLOCTEXT("PUBG", "Revive_Action", "救援"));
+		Text_ItemName->SetText(FText::FromString(TargetName));
+		Overlay->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+		return;
+	}
+
+	APickupItem* Item = Char->GetPickupItemUnderCrosshair();
 
 	if (!Item || !Item->ItemDefinition)
 	{
@@ -39,15 +77,15 @@ void UActivatableWidget_PickupPrompt::RefreshPrompt()
 	{
 		CurrentItem = Item;
 		UBackpackItemDefinition* Def = Item->ItemDefinition.GetDefaultObject();
-		
-		FString Action = TEXT("拾取");
+
+		FString Action = NSLOCTEXT("PUBG", "Pickup_Pickup", "拾取").ToString();
 		switch (Def->ItemType)
 		{
 		case EItemType::Weapon:
 		case EItemType::MeleeWeapon:
 		case EItemType::Throwable:
 		case EItemType::Equipment:
-			Action = TEXT("装备");
+			Action = NSLOCTEXT("PUBG", "Pickup_Equip", "装备").ToString();
 			break;
 		case EItemType::Attachment:
 			if (AGlobalPlayerState* PS = Char->GetPlayerState<AGlobalPlayerState>())
@@ -56,7 +94,7 @@ void UActivatableWidget_PickupPrompt::RefreshPrompt()
 				{
 					if (Manager->CanAutoEquipAttachment(Def))
 					{
-						Action = TEXT("装备");
+						Action = NSLOCTEXT("PUBG", "Pickup_Equip", "装备").ToString();
 					}
 				}
 			}

@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "Object/BackpackItemDefinition.h"
 
 #include "Object/BackpackItemFragment.h"
@@ -11,7 +10,7 @@ UBackpackItemFragment* UBackpackItemDefinition::FindBackpackItemFragmentByClass(
 	if (!(ItemDefinitionClass && ItemFragmentClass)) return nullptr;
 
 	const UBackpackItemDefinition* ItemDefinition = ItemDefinitionClass.GetDefaultObject();
-	
+
 	for (TObjectPtr<UBackpackItemFragment> ItemFragment : ItemDefinition->Fragments)
 	{
 		if (ItemFragment.IsA(ItemFragmentClass))
@@ -19,6 +18,6 @@ UBackpackItemFragment* UBackpackItemDefinition::FindBackpackItemFragmentByClass(
 			return ItemFragment;
 		}
 	}
-	
+
 	return nullptr;
 }

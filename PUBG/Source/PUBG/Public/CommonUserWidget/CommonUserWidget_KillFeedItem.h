@@ -8,17 +8,15 @@
 #include "CommonUserWidget_KillFeedItem.generated.h"
 
 class UCommonTextBlock;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UCommonUserWidget_KillFeedItem : public UCommonUserWidget, public IUserObjectListEntry
 {
 	GENERATED_BODY()
-	
+
 protected:
 	virtual void NativeOnListItemObjectSet(UObject* ListItemObject) override;
-	
+
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_Killer;

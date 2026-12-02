@@ -29,6 +29,12 @@
     <None Include="..\..\Config\DefaultInput.ini">
       <Filter>Config</Filter>
     </None>
+    <Filter Include="Config\Localization">
+      <UniqueIdentifier>{25C28B87-132A-3131-93E6-9EBC1CFCF780}</UniqueIdentifier>
+    </Filter>
+    <None Include="..\..\Config\Localization\Game_Gather.ini">
+      <Filter>Config\Localization</Filter>
+    </None>
     <Filter Include="Plugins">
       <UniqueIdentifier>{BB38096A-B391-30DC-A0D4-4F3EA6B44507}</UniqueIdentifier>
     </Filter>
@@ -1345,6 +1351,12 @@
     </None>
     <None Include="..\..\Plugins\EngineWire\Resources\Recipes\Interaction\SwitchToggle.json">
       <Filter>Plugins\EngineWire\Resources\Recipes\Interaction</Filter>
+    </None>
+    <Filter Include="Plugins\UnrealEngineMCP">
+      <UniqueIdentifier>{9525C433-9CD8-3E54-980F-BE123E769F52}</UniqueIdentifier>
+    </Filter>
+    <None Include="..\..\Plugins\UnrealEngineMCP\UnrealEngineMCP.uplugin">
+      <Filter>Plugins\UnrealEngineMCP</Filter>
     </None>
     <Filter Include="Plugins\Developer\RiderLink\Source\RiderAgentTools">
       <UniqueIdentifier>{84B2A1F6-1611-3D0D-990A-6FBF5FADA761}</UniqueIdentifier>
@@ -8282,6 +8294,75 @@
     <ClInclude Include="..\..\Plugins\EngineWire\Source\EngineWire\Public\McpQueueFairness.h">
       <Filter>Plugins\EngineWire\Source\EngineWire\Public</Filter>
     </ClInclude>
+    <Filter Include="Plugins\UnrealEngineMCP\Source">
+      <UniqueIdentifier>{C1A5D30F-C571-3F3A-BB62-F9CBC3C81EB3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\UnrealEngineMCP\Source\UnrealEngineMCP">
+      <UniqueIdentifier>{2A696DE0-D106-3CC9-9412-4683BEDD0EFC}</UniqueIdentifier>
+    </Filter>
+    <None Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\UnrealEngineMCP.Build.cs">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP</Filter>
+    </None>
+    <Filter Include="Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private">
+      <UniqueIdentifier>{0A026720-DCF0-302A-B524-51EACF17A588}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\UnrealEngineMCP.cpp">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\UnrealEngineMCPBridge.cpp">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\UnrealEngineMCPRunnable.cpp">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private</Filter>
+    </ClCompile>
+    <Filter Include="Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands">
+      <UniqueIdentifier>{FA9063BF-D607-3AB8-9379-6DBE136EA260}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands\BlueprintCommands.cpp">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands\CommonUtils.cpp">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands\EditorCommands.cpp">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands\PCGCommands.cpp">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands\PythonExecutor.cpp">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Private\Commands</Filter>
+    </ClCompile>
+    <Filter Include="Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public">
+      <UniqueIdentifier>{7D59AAE3-293E-3D66-BA05-4AB3748069E6}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\UnrealEngineMCP.h">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\UnrealEngineMCPBridge.h">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\UnrealEngineMCPRunnable.h">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public</Filter>
+    </ClInclude>
+    <Filter Include="Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands">
+      <UniqueIdentifier>{9199FCD5-2AA1-3876-8876-B477EE7B8480}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands\BlueprintCommands.h">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands\CommonUtils.h">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands\EditorCommands.h">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands\PCGCommands.h">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands\PythonExecutor.h">
+      <Filter>Plugins\UnrealEngineMCP\Source\UnrealEngineMCP\Public\Commands</Filter>
+    </ClInclude>
     <Filter Include="Source\PUBG">
       <UniqueIdentifier>{817CD9BE-3323-3984-8F1F-3008E2A23C1B}</UniqueIdentifier>
     </Filter>
@@ -8309,13 +8390,31 @@
     <ClCompile Include="..\..\Source\PUBG\Private\Actor\BulletProjectile.cpp">
       <Filter>Source\PUBG\Private\Actor</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Actor\CharacterPreview.cpp">
+      <Filter>Source\PUBG\Private\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Actor\DeathBox.cpp">
+      <Filter>Source\PUBG\Private\Actor</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\Actor\GrenadeProjectile.cpp">
+      <Filter>Source\PUBG\Private\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Actor\LootManager.cpp">
+      <Filter>Source\PUBG\Private\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Actor\LootSpawnPoint.cpp">
       <Filter>Source\PUBG\Private\Actor</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\Actor\PickupItem.cpp">
       <Filter>Source\PUBG\Private\Actor</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Actor\SpectatorCameraActor.cpp">
+      <Filter>Source\PUBG\Private\Actor</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\Actor\WeaponPreview.cpp">
+      <Filter>Source\PUBG\Private\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Actor\ZoneManager.cpp">
       <Filter>Source\PUBG\Private\Actor</Filter>
     </ClCompile>
     <Filter Include="Source\PUBG\Private\ActorComponent">
@@ -8323,6 +8422,12 @@
     </Filter>
     <ClCompile Include="..\..\Source\PUBG\Private\ActorComponent\BackpackManagerComponent.cpp">
       <Filter>Source\PUBG\Private\ActorComponent</Filter>
+    </ClCompile>
+    <Filter Include="Source\PUBG\Private\AIController">
+      <UniqueIdentifier>{98EF6DA1-F7CD-3E74-91B0-B627774572CA}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\AIController\AIController_NPC.cpp">
+      <Filter>Source\PUBG\Private\AIController</Filter>
     </ClCompile>
     <Filter Include="Source\PUBG\Private\AnimInstance">
       <UniqueIdentifier>{715D6DBF-EBDC-30D9-8F65-0150EABA3B1A}</UniqueIdentifier>
@@ -8360,6 +8465,9 @@
     <Filter Include="Source\PUBG\Private\BlueprintAsyncActionBase">
       <UniqueIdentifier>{D7AE7A23-9E47-3D7E-BBC4-0781BDD8E57E}</UniqueIdentifier>
     </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\BlueprintAsyncActionBase\AsyncAction_PushConfirmScreen.cpp">
+      <Filter>Source\PUBG\Private\BlueprintAsyncActionBase</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\BlueprintAsyncActionBase\PushSoftWidgetAsyncAction.cpp">
       <Filter>Source\PUBG\Private\BlueprintAsyncActionBase</Filter>
     </ClCompile>
@@ -8372,6 +8480,9 @@
     <Filter Include="Source\PUBG\Private\CommonActivatableWidget">
       <UniqueIdentifier>{1329CC3C-0416-37CC-9621-761AA798EFDC}</UniqueIdentifier>
     </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_AmmoDrop.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_AttachmentSlot.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
@@ -8384,10 +8495,25 @@
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_CharacterEquipment.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_Chat.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_ChickenDinner.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_Compass.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_ConfirmDialog.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_Countdown.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_Crosshair.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_DeathScreen.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_Equipment.cpp">
@@ -8402,13 +8528,31 @@
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_KillMessage.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_MainLobby.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_PickupPrompt.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_PlayerState.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_SearchingMatch.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_Settings.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_SettingsMenu.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_SystemMenu.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_ThrowableDetail.cpp">
+      <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_WaitingRoom.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\ActivatableWidget_WeaponDetail.cpp">
@@ -8420,10 +8564,22 @@
     <ClCompile Include="..\..\Source\PUBG\Private\CommonActivatableWidget\BaseCommonActivatableWidget.cpp">
       <Filter>Source\PUBG\Private\CommonActivatableWidget</Filter>
     </ClCompile>
+    <Filter Include="Source\PUBG\Private\CommonButtonBase">
+      <UniqueIdentifier>{DB40CE51-24B6-378C-A6AB-7738E8B701EF}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonButtonBase\CommonButton_General.cpp">
+      <Filter>Source\PUBG\Private\CommonButtonBase</Filter>
+    </ClCompile>
     <Filter Include="Source\PUBG\Private\CommonUserWidget">
       <UniqueIdentifier>{24766880-B4CB-3648-9E11-016F89935CDD}</UniqueIdentifier>
     </Filter>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_BackpackItem.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_ChatLine.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_KeyBindRow.cpp">
       <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_KillFeedItem.cpp">
@@ -8432,8 +8588,35 @@
     <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_KillMessageLine.cpp">
       <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_NameEntry.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_PlayerCard.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_PlayerContextMenu.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_RoomListItem.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_WorldMap.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_WorldMarker.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\CommonUserWidget_WorldMarkerLayer.cpp">
+      <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\CommonUserWidget\GameCommonUserWidget.cpp">
       <Filter>Source\PUBG\Private\CommonUserWidget</Filter>
+    </ClCompile>
+    <Filter Include="Source\PUBG\Private\Debug">
+      <UniqueIdentifier>{A392A57E-B0BA-39D3-84D6-24C25B162DD0}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\Debug\DemoClimbVaultArena.cpp">
+      <Filter>Source\PUBG\Private\Debug</Filter>
     </ClCompile>
     <Filter Include="Source\PUBG\Private\DragDropOperation">
       <UniqueIdentifier>{60466339-A348-3D85-B91F-F553B4B60452}</UniqueIdentifier>
@@ -8444,12 +8627,21 @@
     <Filter Include="Source\PUBG\Private\GameInstanceSubsystem">
       <UniqueIdentifier>{721EC5A2-0061-3BDD-AF1C-EC299B7E445C}</UniqueIdentifier>
     </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\GameInstanceSubsystem\MatchSessionSubsystem.cpp">
+      <Filter>Source\PUBG\Private\GameInstanceSubsystem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\GameInstanceSubsystem\OnlineSessionSubsystem.cpp">
+      <Filter>Source\PUBG\Private\GameInstanceSubsystem</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\GameInstanceSubsystem\UIGameInstanceSubsystem.cpp">
       <Filter>Source\PUBG\Private\GameInstanceSubsystem</Filter>
     </ClCompile>
     <Filter Include="Source\PUBG\Private\GameMode">
       <UniqueIdentifier>{8E4BE698-0334-3FBD-9675-74A81314E236}</UniqueIdentifier>
     </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\GameMode\LobbyGameMode.cpp">
+      <Filter>Source\PUBG\Private\GameMode</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PUBG\Private\GameMode\PlayGameMode.cpp">
       <Filter>Source\PUBG\Private\GameMode</Filter>
     </ClCompile>
@@ -8458,6 +8650,39 @@
     </Filter>
     <ClCompile Include="..\..\Source\PUBG\Private\GameplayAbility\CharacterClimbVaultGA.cpp">
       <Filter>Source\PUBG\Private\GameplayAbility</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\GameplayAbility\CharacterHealBandageGA.cpp">
+      <Filter>Source\PUBG\Private\GameplayAbility</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\GameplayAbility\CharacterPunchGA.cpp">
+      <Filter>Source\PUBG\Private\GameplayAbility</Filter>
+    </ClCompile>
+    <Filter Include="Source\PUBG\Private\Localization">
+      <UniqueIdentifier>{5F55BC81-9E14-38E7-A8B4-F883E26A8C6E}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\Localization\LocalizationLibrary.cpp">
+      <Filter>Source\PUBG\Private\Localization</Filter>
+    </ClCompile>
+    <Filter Include="Source\PUBG\Private\Mass">
+      <UniqueIdentifier>{C7F67A2A-9E67-394C-91D6-700559B0C324}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\Mass\MassCrowdCircleSpawnGenerator.cpp">
+      <Filter>Source\PUBG\Private\Mass</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Mass\MassCrowdStateTreeTasks.cpp">
+      <Filter>Source\PUBG\Private\Mass</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Mass\MassCrowdSubsystem.cpp">
+      <Filter>Source\PUBG\Private\Mass</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Mass\MassCrowdTypes.cpp">
+      <Filter>Source\PUBG\Private\Mass</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Mass\MassCrowdVisualizationProcessors.cpp">
+      <Filter>Source\PUBG\Private\Mass</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Mass\MassCrowdZombieActor.cpp">
+      <Filter>Source\PUBG\Private\Mass</Filter>
     </ClCompile>
     <Filter Include="Source\PUBG\Private\Object">
       <UniqueIdentifier>{226185F9-1724-3F93-BE12-E857CCD874CE}</UniqueIdentifier>
@@ -8525,6 +8750,15 @@
     <ClCompile Include="..\..\Source\PUBG\Private\PlayerState\GlobalPlayerState.cpp">
       <Filter>Source\PUBG\Private\PlayerState</Filter>
     </ClCompile>
+    <Filter Include="Source\PUBG\Private\Settings">
+      <UniqueIdentifier>{505E3639-0D54-3D9D-AD21-5A2FCA0BAB8D}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\PUBG\Private\Settings\PUBGGameUserSettings.cpp">
+      <Filter>Source\PUBG\Private\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PUBG\Private\Settings\SettingsSubsystem.cpp">
+      <Filter>Source\PUBG\Private\Settings</Filter>
+    </ClCompile>
     <Filter Include="Source\PUBG\Private\UserWidget">
       <UniqueIdentifier>{5EE6E0FE-5EB5-3489-BB1F-143DE40E4CB9}</UniqueIdentifier>
     </Filter>
@@ -8561,13 +8795,31 @@
     <ClInclude Include="..\..\Source\PUBG\Public\Actor\BulletProjectile.h">
       <Filter>Source\PUBG\Public\Actor</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Actor\CharacterPreview.h">
+      <Filter>Source\PUBG\Public\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Actor\DeathBox.h">
+      <Filter>Source\PUBG\Public\Actor</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\Actor\GrenadeProjectile.h">
+      <Filter>Source\PUBG\Public\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Actor\LootManager.h">
+      <Filter>Source\PUBG\Public\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Actor\LootSpawnPoint.h">
       <Filter>Source\PUBG\Public\Actor</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\Actor\PickupItem.h">
       <Filter>Source\PUBG\Public\Actor</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Actor\SpectatorCameraActor.h">
+      <Filter>Source\PUBG\Public\Actor</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\Actor\WeaponPreview.h">
+      <Filter>Source\PUBG\Public\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Actor\ZoneManager.h">
       <Filter>Source\PUBG\Public\Actor</Filter>
     </ClInclude>
     <Filter Include="Source\PUBG\Public\ActorComponent">
@@ -8575,6 +8827,12 @@
     </Filter>
     <ClInclude Include="..\..\Source\PUBG\Public\ActorComponent\BackpackManagerComponent.h">
       <Filter>Source\PUBG\Public\ActorComponent</Filter>
+    </ClInclude>
+    <Filter Include="Source\PUBG\Public\AIController">
+      <UniqueIdentifier>{D97B9910-CD11-3193-8F2A-6F96234FA11C}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\AIController\AIController_NPC.h">
+      <Filter>Source\PUBG\Public\AIController</Filter>
     </ClInclude>
     <Filter Include="Source\PUBG\Public\AnimInstance">
       <UniqueIdentifier>{F64EE3F0-362F-3F46-9405-6BD351F88396}</UniqueIdentifier>
@@ -8612,6 +8870,9 @@
     <Filter Include="Source\PUBG\Public\BlueprintAsyncActionBase">
       <UniqueIdentifier>{6E6E25B0-E0FC-3CB1-983D-B611F2627A46}</UniqueIdentifier>
     </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\BlueprintAsyncActionBase\AsyncAction_PushConfirmScreen.h">
+      <Filter>Source\PUBG\Public\BlueprintAsyncActionBase</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\BlueprintAsyncActionBase\PushSoftWidgetAsyncAction.h">
       <Filter>Source\PUBG\Public\BlueprintAsyncActionBase</Filter>
     </ClInclude>
@@ -8624,6 +8885,9 @@
     <Filter Include="Source\PUBG\Public\CommonActivatableWidget">
       <UniqueIdentifier>{6B9CFF9C-55A2-3D6E-A9E4-0A60AF97CB1E}</UniqueIdentifier>
     </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_AmmoDrop.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_AttachmentSlot.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
@@ -8636,10 +8900,25 @@
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_CharacterEquipment.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_Chat.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_ChickenDinner.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_Compass.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_ConfirmDialog.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_Countdown.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_Crosshair.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_DeathScreen.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_Equipment.h">
@@ -8654,13 +8933,31 @@
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_KillMessage.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_MainLobby.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_PickupPrompt.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_PlayerState.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_SearchingMatch.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_Settings.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_SettingsMenu.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_SystemMenu.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_ThrowableDetail.h">
+      <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_WaitingRoom.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\ActivatableWidget_WeaponDetail.h">
@@ -8672,10 +8969,22 @@
     <ClInclude Include="..\..\Source\PUBG\Public\CommonActivatableWidget\BaseCommonActivatableWidget.h">
       <Filter>Source\PUBG\Public\CommonActivatableWidget</Filter>
     </ClInclude>
+    <Filter Include="Source\PUBG\Public\CommonButtonBase">
+      <UniqueIdentifier>{B87F2B06-A10A-3195-A116-FCF64F340613}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonButtonBase\CommonButton_General.h">
+      <Filter>Source\PUBG\Public\CommonButtonBase</Filter>
+    </ClInclude>
     <Filter Include="Source\PUBG\Public\CommonUserWidget">
       <UniqueIdentifier>{6F4A602B-E8E8-3B81-A834-4FA6B7B47E2E}</UniqueIdentifier>
     </Filter>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_BackpackItem.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_ChatLine.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_KeyBindRow.h">
       <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_KillFeedItem.h">
@@ -8684,8 +8993,35 @@
     <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_KillMessageLine.h">
       <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_NameEntry.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_PlayerCard.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_PlayerContextMenu.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_RoomListItem.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_WorldMap.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_WorldMarker.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\CommonUserWidget_WorldMarkerLayer.h">
+      <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\CommonUserWidget\GameCommonUserWidget.h">
       <Filter>Source\PUBG\Public\CommonUserWidget</Filter>
+    </ClInclude>
+    <Filter Include="Source\PUBG\Public\Debug">
+      <UniqueIdentifier>{E6590AD9-74A4-3058-92C6-05E8B081EB24}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\Debug\DemoClimbVaultArena.h">
+      <Filter>Source\PUBG\Public\Debug</Filter>
     </ClInclude>
     <Filter Include="Source\PUBG\Public\DragDropOperation">
       <UniqueIdentifier>{06AF42B8-FAE2-3112-9DE3-8669DD7547DA}</UniqueIdentifier>
@@ -8696,12 +9032,21 @@
     <Filter Include="Source\PUBG\Public\GameInstanceSubsystem">
       <UniqueIdentifier>{BA6789BE-C7D5-34D7-BD6B-BFA8C917B069}</UniqueIdentifier>
     </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\GameInstanceSubsystem\MatchSessionSubsystem.h">
+      <Filter>Source\PUBG\Public\GameInstanceSubsystem</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\GameInstanceSubsystem\OnlineSessionSubsystem.h">
+      <Filter>Source\PUBG\Public\GameInstanceSubsystem</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\GameInstanceSubsystem\UIGameInstanceSubsystem.h">
       <Filter>Source\PUBG\Public\GameInstanceSubsystem</Filter>
     </ClInclude>
     <Filter Include="Source\PUBG\Public\GameMode">
       <UniqueIdentifier>{582878FD-F257-390B-9178-DE20825DD006}</UniqueIdentifier>
     </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\GameMode\LobbyGameMode.h">
+      <Filter>Source\PUBG\Public\GameMode</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PUBG\Public\GameMode\PlayGameMode.h">
       <Filter>Source\PUBG\Public\GameMode</Filter>
     </ClInclude>
@@ -8710,6 +9055,45 @@
     </Filter>
     <ClInclude Include="..\..\Source\PUBG\Public\GameplayAbility\CharacterClimbVaultGA.h">
       <Filter>Source\PUBG\Public\GameplayAbility</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\GameplayAbility\CharacterHealBandageGA.h">
+      <Filter>Source\PUBG\Public\GameplayAbility</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\GameplayAbility\CharacterPunchGA.h">
+      <Filter>Source\PUBG\Public\GameplayAbility</Filter>
+    </ClInclude>
+    <Filter Include="Source\PUBG\Public\Interface">
+      <UniqueIdentifier>{159B3918-3D14-30F1-99DE-35E48B888F85}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\Interface\MatchPhaseWidget.h">
+      <Filter>Source\PUBG\Public\Interface</Filter>
+    </ClInclude>
+    <Filter Include="Source\PUBG\Public\Localization">
+      <UniqueIdentifier>{C291F3C6-E94D-3547-85D4-5ACC1F9AB24F}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\Localization\LocalizationLibrary.h">
+      <Filter>Source\PUBG\Public\Localization</Filter>
+    </ClInclude>
+    <Filter Include="Source\PUBG\Public\Mass">
+      <UniqueIdentifier>{B6405F4F-8222-3ABB-85D2-4F37D8A658C4}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\Mass\MassCrowdCircleSpawnGenerator.h">
+      <Filter>Source\PUBG\Public\Mass</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Mass\MassCrowdStateTreeTasks.h">
+      <Filter>Source\PUBG\Public\Mass</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Mass\MassCrowdSubsystem.h">
+      <Filter>Source\PUBG\Public\Mass</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Mass\MassCrowdTypes.h">
+      <Filter>Source\PUBG\Public\Mass</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Mass\MassCrowdVisualizationProcessors.h">
+      <Filter>Source\PUBG\Public\Mass</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Mass\MassCrowdZombieActor.h">
+      <Filter>Source\PUBG\Public\Mass</Filter>
     </ClInclude>
     <Filter Include="Source\PUBG\Public\Object">
       <UniqueIdentifier>{B5F5E7D1-A14D-359F-A5AE-D5FC4A35B61C}</UniqueIdentifier>
@@ -8765,6 +9149,9 @@
     <ClInclude Include="..\..\Source\PUBG\Public\Object\KillFeedEntryData.h">
       <Filter>Source\PUBG\Public\Object</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Object\RoomListEntryObject.h">
+      <Filter>Source\PUBG\Public\Object</Filter>
+    </ClInclude>
     <Filter Include="Source\PUBG\Public\PlayerController">
       <UniqueIdentifier>{86E77ECD-34F7-3C1C-AE5C-17DC37320E3D}</UniqueIdentifier>
     </Filter>
@@ -8776,6 +9163,21 @@
     </Filter>
     <ClInclude Include="..\..\Source\PUBG\Public\PlayerState\GlobalPlayerState.h">
       <Filter>Source\PUBG\Public\PlayerState</Filter>
+    </ClInclude>
+    <Filter Include="Source\PUBG\Public\SaveGame">
+      <UniqueIdentifier>{60770955-940A-358D-8A8F-2C2DE42C8DAB}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\SaveGame\PlayerNameSaveGame.h">
+      <Filter>Source\PUBG\Public\SaveGame</Filter>
+    </ClInclude>
+    <Filter Include="Source\PUBG\Public\Settings">
+      <UniqueIdentifier>{D3806663-8206-36CA-A01E-D2031CD33F69}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\Source\PUBG\Public\Settings\PUBGGameUserSettings.h">
+      <Filter>Source\PUBG\Public\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PUBG\Public\Settings\SettingsSubsystem.h">
+      <Filter>Source\PUBG\Public\Settings</Filter>
     </ClInclude>
     <Filter Include="Source\PUBG\Public\UserWidget">
       <UniqueIdentifier>{65B4FA39-D8F1-3A46-B1CD-16B136A34212}</UniqueIdentifier>

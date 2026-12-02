@@ -10,21 +10,22 @@
 class UTextBlock;
 class UCommonUserWidget_KillMessageLine;
 class UVerticalBox;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UActivatableWidget_KillMessage : public UBaseCommonActivatableWidget
 {
 	GENERATED_BODY()
-	
+
 protected:
 	virtual void NativeConstruct() override;
-	
+	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
+
 public:
-	void InitMessage(const FString& KillerName, const FString& VictimName, const FString& WeaponName, bool bKnock, bool bFriendlyFire, int32 KillCount, EKillMessageRole Role);
+	void InitMessage(const FString& KillerName, const FString& VictimName, const FString& WeaponName, bool bKnock, bool bFriendlyFire, int32 KillCount, EKillMessageRole Role, bool bZombieKill = false, bool bZoneDeath = false);
 
 private:
+	void PlayKillCountPulse();
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UVerticalBox> Box_MessageLines;
 
@@ -43,6 +44,8 @@ private:
 
 private:
 	FTimerHandle CountHideTimer;
-	
+
 	int32 LastKillCount = 0;
+	float CountPulseElapsed = 0.f;
+	bool bCountPulsePlaying = false;
 };

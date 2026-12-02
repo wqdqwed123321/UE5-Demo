@@ -6,14 +6,11 @@
 #include "Animation/AnimNotifies/AnimNotify.h"
 #include "AnimNotify_ReloadMagGrab.generated.h"
 
-/**
- * 
- */
 UCLASS()
 class PUBG_API UAnimNotify_ReloadMagGrab : public UAnimNotify
 {
 	GENERATED_BODY()
-	
+
 public:
 	virtual void Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation) override;
 };

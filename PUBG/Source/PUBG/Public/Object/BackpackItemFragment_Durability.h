@@ -6,14 +6,11 @@
 #include "BackpackItemFragment.h"
 #include "BackpackItemFragment_Durability.generated.h"
 
-/**
- * 
- */
 UCLASS()
 class PUBG_API UBackpackItemFragment_Durability : public UBackpackItemFragment
 {
 	GENERATED_BODY()
-	
+
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float MaxDurability = 100.f;

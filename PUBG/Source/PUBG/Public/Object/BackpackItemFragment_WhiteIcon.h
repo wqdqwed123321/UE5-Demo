@@ -6,14 +6,11 @@
 #include "BackpackItemFragment.h"
 #include "BackpackItemFragment_WhiteIcon.generated.h"
 
-/**
- * 
- */
 UCLASS()
 class PUBG_API UBackpackItemFragment_WhiteIcon : public UBackpackItemFragment
 {
 	GENERATED_BODY()
-	
+
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UTexture2D> Icon;

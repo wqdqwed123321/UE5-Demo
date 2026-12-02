@@ -16,41 +16,52 @@
 
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
+class ADeathBox;
 class APickupItem;
 class UBackpackItemInstance;
 enum class EAttachmentSlot : uint8;
 enum class EEquipmentSlot : uint8;
 
 // ********** Begin Delegate FOnEnterPickupRange ***************************************************
-#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_18_DELEGATE \
+#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_17_DELEGATE \
 PUBG_API void FOnEnterPickupRange_DelegateWrapper(const FMulticastScriptDelegate& OnEnterPickupRange, APickupItem* PickupItemActor);
 
 
 // ********** End Delegate FOnEnterPickupRange *****************************************************
 
 // ********** Begin Delegate FOnLeavePickupRange ***************************************************
-#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_19_DELEGATE \
+#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_18_DELEGATE \
 PUBG_API void FOnLeavePickupRange_DelegateWrapper(const FMulticastScriptDelegate& OnLeavePickupRange, APickupItem* PickupItemActor);
 
 
 // ********** End Delegate FOnLeavePickupRange *****************************************************
 
 // ********** Begin Delegate FOnInventoryChanged ***************************************************
-#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_20_DELEGATE \
+#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_19_DELEGATE \
 PUBG_API void FOnInventoryChanged_DelegateWrapper(const FMulticastScriptDelegate& OnInventoryChanged);
 
 
 // ********** End Delegate FOnInventoryChanged *****************************************************
 
 // ********** Begin Delegate FOnWeaponAttachmentsChanged *******************************************
-#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_21_DELEGATE \
+#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_20_DELEGATE \
 PUBG_API void FOnWeaponAttachmentsChanged_DelegateWrapper(const FMulticastScriptDelegate& OnWeaponAttachmentsChanged);
 
 
 // ********** End Delegate FOnWeaponAttachmentsChanged *********************************************
 
+// ********** Begin Delegate FOnNearbyContainerChanged *********************************************
+#define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_21_DELEGATE \
+PUBG_API void FOnNearbyContainerChanged_DelegateWrapper(const FMulticastScriptDelegate& OnNearbyContainerChanged);
+
+
+// ********** End Delegate FOnNearbyContainerChanged ***********************************************
+
 // ********** Begin Class UBackpackManagerComponent ************************************************
 #define FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h_26_RPC_WRAPPERS_NO_PURE_DECLS \
+	virtual void Server_EquipBackpackItemToEquipmentSlot_Implementation(UBackpackItemInstance* ItemInstance); \
+	virtual void Server_UnequipAttachmentPreferBackpack_Implementation(UBackpackItemInstance* WeaponInstance, EAttachmentSlot TargetSlot); \
+	virtual void Server_PickupFromBox_Implementation(ADeathBox* Box, UBackpackItemInstance* ItemInstance); \
 	virtual void Server_QuickPickupItem_Implementation(APickupItem* ItemToPickup); \
 	virtual void Server_DropAttachment_Implementation(UBackpackItemInstance* WeaponInstance, EAttachmentSlot TargetSlot); \
 	virtual void Server_UnequipAttachmentToBackpack_Implementation(UBackpackItemInstance* WeaponInstance, EAttachmentSlot TargetSlot); \
@@ -63,8 +74,12 @@ PUBG_API void FOnWeaponAttachmentsChanged_DelegateWrapper(const FMulticastScript
 	virtual void Server_DropWeaponSlot_Implementation(int32 SlotIndex); \
 	virtual void Server_EquipGroundEquipmentToSlot_Implementation(APickupItem* GroundItem, EEquipmentSlot TargetSlot); \
 	virtual void Server_EquipGroundWeaponToSlot_Implementation(APickupItem* GroundItem, int32 TargetSlotIndex); \
+	virtual void Server_DropItemQuantity_Implementation(UBackpackItemInstance* ItemInstance, int32 Quantity); \
 	virtual void Server_DropItem_Implementation(UBackpackItemInstance* ItemInstance); \
 	virtual void Server_PickupItem_Implementation(APickupItem* ItemToPickup); \
+	DECLARE_FUNCTION(execServer_EquipBackpackItemToEquipmentSlot); \
+	DECLARE_FUNCTION(execServer_UnequipAttachmentPreferBackpack); \
+	DECLARE_FUNCTION(execServer_PickupFromBox); \
 	DECLARE_FUNCTION(execServer_QuickPickupItem); \
 	DECLARE_FUNCTION(execServer_DropAttachment); \
 	DECLARE_FUNCTION(execServer_UnequipAttachmentToBackpack); \
@@ -77,6 +92,7 @@ PUBG_API void FOnWeaponAttachmentsChanged_DelegateWrapper(const FMulticastScript
 	DECLARE_FUNCTION(execServer_DropWeaponSlot); \
 	DECLARE_FUNCTION(execServer_EquipGroundEquipmentToSlot); \
 	DECLARE_FUNCTION(execServer_EquipGroundWeaponToSlot); \
+	DECLARE_FUNCTION(execServer_DropItemQuantity); \
 	DECLARE_FUNCTION(execServer_DropItem); \
 	DECLARE_FUNCTION(execServer_PickupItem);
 

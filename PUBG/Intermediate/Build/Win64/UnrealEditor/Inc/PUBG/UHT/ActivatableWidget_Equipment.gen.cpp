@@ -58,9 +58,6 @@ struct Z_Construct_UClass_UActivatableWidget_Equipment_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "CommonActivatableWidget/ActivatableWidget_Equipment.h" },
 		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_Equipment.h" },
 	};
@@ -160,10 +157,10 @@ UActivatableWidget_Equipment::~UActivatableWidget_Equipment() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Equipment_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UActivatableWidget_Equipment, UActivatableWidget_Equipment::StaticClass, TEXT("UActivatableWidget_Equipment"), &Z_Registration_Info_UClass_UActivatableWidget_Equipment, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_Equipment), 1909693555U) },
+		{ Z_Construct_UClass_UActivatableWidget_Equipment, UActivatableWidget_Equipment::StaticClass, TEXT("UActivatableWidget_Equipment"), &Z_Registration_Info_UClass_UActivatableWidget_Equipment, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_Equipment), 1454936982U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Equipment_h__Script_PUBG_718901067(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Equipment_h__Script_PUBG_3016166875(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Equipment_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_Equipment_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

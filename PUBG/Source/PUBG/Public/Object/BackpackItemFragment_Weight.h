@@ -6,14 +6,11 @@
 #include "BackpackItemFragment.h"
 #include "BackpackItemFragment_Weight.generated.h"
 
-/**
- * 
- */
 UCLASS()
 class PUBG_API UBackpackItemFragment_Weight : public UBackpackItemFragment
 {
 	GENERATED_BODY()
-	
+
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float Weight;

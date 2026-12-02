@@ -17,13 +17,16 @@
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 // ********** Begin Class UActivatableWidget_CharacterEquipment ************************************
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_17_RPC_WRAPPERS_NO_PURE_DECLS \
-	DECLARE_FUNCTION(execOnInventoryChangedHandler);
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_21_RPC_WRAPPERS_NO_PURE_DECLS \
+	DECLARE_FUNCTION(execOnInventoryChangedHandler); \
+	DECLARE_FUNCTION(execOnWeaponAttachmentsChangedHandler); \
+	DECLARE_FUNCTION(execSetPreviewYaw); \
+	DECLARE_FUNCTION(execAddPreviewYaw);
 
 
 PUBG_API UClass* Z_Construct_UClass_UActivatableWidget_CharacterEquipment_NoRegister();
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_17_INCLASS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_21_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUActivatableWidget_CharacterEquipment(); \
 	friend struct Z_Construct_UClass_UActivatableWidget_CharacterEquipment_Statics; \
@@ -34,7 +37,7 @@ public: \
 	DECLARE_SERIALIZER(UActivatableWidget_CharacterEquipment)
 
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_17_ENHANCED_CONSTRUCTORS \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_21_ENHANCED_CONSTRUCTORS \
 	/** Standard constructor, called after all reflected properties have been initialized */ \
 	NO_API UActivatableWidget_CharacterEquipment(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
@@ -46,13 +49,13 @@ public: \
 	NO_API virtual ~UActivatableWidget_CharacterEquipment();
 
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_14_PROLOG
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_17_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_18_PROLOG
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_21_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_17_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_17_INCLASS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_17_ENHANCED_CONSTRUCTORS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_21_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_21_INCLASS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_CharacterEquipment_h_21_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

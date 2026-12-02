@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "CommonActivatableWidget/ActivatableWidget_EquipmentSlot.h"
 
 #include "ActorComponent/BackpackManagerComponent.h"
@@ -11,6 +10,7 @@
 #include "DragDropOperation/BackpackDragDropOperation.h"
 #include "Object/BackpackItemDefinition.h"
 #include "Object/BackpackItemInstance.h"
+#include "PlayerController/GlobalPlayerController.h"
 #include "PlayerState/GlobalPlayerState.h"
 #include "UserWidget/UserWidget_DragVisual.h"
 
@@ -21,14 +21,19 @@ void UActivatableWidget_EquipmentSlot::NativeDestruct()
 		CachedComp->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_EquipmentSlot::OnInventoryChangedHandler);
 		CachedComp = nullptr;
 	}
-	
+
 	Super::NativeDestruct();
+}
+
+UActivatableWidget_EquipmentSlot::UActivatableWidget_EquipmentSlot()
+{
+	SetIsFocusable(false);
 }
 
 void UActivatableWidget_EquipmentSlot::NativeConstruct()
 {
 	Super::NativeConstruct();
-	
+
 	if (TooltipClass)
 	{
 		ActiveTooltip = CreateWidget<UActivatableWidget_WeaponTooltip>(GetOwningPlayer(), TooltipClass);
@@ -41,6 +46,11 @@ void UActivatableWidget_EquipmentSlot::NativeConstruct()
 
 void UActivatableWidget_EquipmentSlot::NativeOnDragDetected(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent, UDragDropOperation*& OutOperation)
 {
+
+	if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(GetOwningPlayer()))
+	{
+		if (GPC->IsSpectating()) return;
+	}
 	Super::NativeOnDragDetected(InGeometry, InMouseEvent, OutOperation);
 
 	if (!CachedComp) return;
@@ -49,12 +59,12 @@ void UActivatableWidget_EquipmentSlot::NativeOnDragDetected(const FGeometry& InG
 	if (!Item) return;
 
 	UBackpackDragDropOperation* DragOp = Cast<UBackpackDragDropOperation>(UWidgetBlueprintLibrary::CreateDragDropOperation(UBackpackDragDropOperation::StaticClass()));
-	
+
 	if (DragOp)
 	{
 		DragOp->Payload = Item;
 		DragOp->DragSource = EBackpackDragSource::Equipment;
-		DragOp->SourceEquipmentSlot = EquipmentSlot; 
+		DragOp->SourceEquipmentSlot = EquipmentSlot;
 
 		if (DragVisualClass)
 		{
@@ -79,15 +89,32 @@ FReply UActivatableWidget_EquipmentSlot::NativeOnMouseButtonDown(const FGeometry
 		return FReply::Handled().DetectDrag(TakeWidget(), EKeys::LeftMouseButton);
 	}
 
+	if (InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton)
+	{
+		UBackpackManagerComponent* Comp = CachedComp ? CachedComp.Get() : GetBackpackComp();
+		if (Comp && Comp->GetEquipmentItem(EquipmentSlot))
+		{
+			Comp->Server_DropEquipmentSlot(EquipmentSlot);
+		}
+		return FReply::Handled();
+	}
+
 	return Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
 }
 
 void UActivatableWidget_EquipmentSlot::InitEquipmentSlot()
 {
-	CachedComp = GetBackpackComp();
-	
+	UBackpackManagerComponent* NewComp = GetBackpackComp();
+	if (CachedComp && CachedComp != NewComp)
+	{
+		CachedComp->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_EquipmentSlot::OnInventoryChangedHandler);
+	}
+	CachedComp = NewComp;
+
 	if (CachedComp)
 	{
+
+		CachedComp->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_EquipmentSlot::OnInventoryChangedHandler);
 		CachedComp->OnInventoryChanged.AddDynamic(this, &UActivatableWidget_EquipmentSlot::OnInventoryChangedHandler);
 	}
 	OnInventoryChangedHandler();
@@ -105,7 +132,17 @@ UBackpackManagerComponent* UActivatableWidget_EquipmentSlot::GetBackpackComp() c
 {
 	if (APlayerController* PC = GetOwningPlayer())
 	{
-		if (AGlobalPlayerState* PS = PC->GetPlayerState<AGlobalPlayerState>())
+
+		AGlobalPlayerState* PS = nullptr;
+		if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(PC))
+		{
+			PS = GPC->GetViewedPlayerState();
+		}
+		else
+		{
+			PS = PC->GetPlayerState<AGlobalPlayerState>();
+		}
+		if (PS)
 		{
 			return PS->FindComponentByClass<UBackpackManagerComponent>();
 		}
@@ -116,7 +153,7 @@ UBackpackManagerComponent* UActivatableWidget_EquipmentSlot::GetBackpackComp() c
 void UActivatableWidget_EquipmentSlot::SetupEquipmentSlot(UBackpackItemInstance* EquipmentItem)
 {
 	if (!Image_Picture) return;
-	
+
 	if (EquipmentItem && EquipmentItem->Definition && EquipmentItem->Definition->Icon)
 	{
 		Image_Picture->SetBrushFromTexture(EquipmentItem->Definition->Icon);
@@ -125,7 +162,7 @@ void UActivatableWidget_EquipmentSlot::SetupEquipmentSlot(UBackpackItemInstance*
 	else
 	{
 		Image_Picture->SetBrushFromTexture(nullptr);
-		Image_Picture->SetColorAndOpacity(FLinearColor(1.f, 1.f, 1.f, 0.f)); 
+		Image_Picture->SetColorAndOpacity(FLinearColor(1.f, 1.f, 1.f, 0.f));
 	}
 
 	if (ActiveTooltip)

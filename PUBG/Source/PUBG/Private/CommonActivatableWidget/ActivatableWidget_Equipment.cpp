@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "CommonActivatableWidget/ActivatableWidget_Equipment.h"
 
 #include "Actor/PickupItem.h"
@@ -14,6 +13,7 @@
 #include "Object/BackpackItemFragment_Attachment.h"
 #include "Object/BackpackItemFragment_Weapon.h"
 #include "Object/BackpackItemInstance.h"
+#include "PlayerController/GlobalPlayerController.h"
 #include "PlayerState/GlobalPlayerState.h"
 
 void UActivatableWidget_Equipment::InitEquipment()
@@ -30,24 +30,34 @@ bool UActivatableWidget_Equipment::NativeOnDragOver(const FGeometry& InGeometry,
 {
 	Super::NativeOnDragOver(InGeometry, InDragDropEvent, InOperation);
 
+	if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(GetOwningPlayer()))
+	{
+		if (GPC->IsSpectating()) return false;
+	}
+
 	UBackpackDragDropOperation* DragOp = Cast<UBackpackDragDropOperation>(InOperation);
 	if (!DragOp || !DragOp->Payload) return false;
-	
+
 	return DragOp->DragSource == EBackpackDragSource::Ground || DragOp->DragSource == EBackpackDragSource::Backpack;
 }
 
 bool UActivatableWidget_Equipment::NativeOnDrop(const FGeometry& InGeometry, const FDragDropEvent& InDragDropEvent, UDragDropOperation* InOperation)
 {
+
+	if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(GetOwningPlayer()))
+	{
+		if (GPC->IsSpectating()) return false;
+	}
 	UBackpackDragDropOperation* DragOp = Cast<UBackpackDragDropOperation>(InOperation);
 	if (!DragOp || !DragOp->Payload) return Super::NativeOnDrop(InGeometry, InDragDropEvent, InOperation);
 
 	UBackpackManagerComponent* Comp = GetBackpackComp();
 	if (!Comp) return Super::NativeOnDrop(InGeometry, InDragDropEvent, InOperation);
-	
+
 	UBackpackItemDefinition* ItemDef = nullptr;
 	UBackpackItemInstance* BagItem = Cast<UBackpackItemInstance>(DragOp->Payload);
 	APickupItem* GroundItem = Cast<APickupItem>(DragOp->Payload);
-	
+
 	if (BagItem) ItemDef = BagItem->Definition;
 	else if (GroundItem && GroundItem->ItemDefinition) ItemDef = GroundItem->ItemDefinition.GetDefaultObject();
 
@@ -62,10 +72,10 @@ bool UActivatableWidget_Equipment::NativeOnDrop(const FGeometry& InGeometry, con
 				if (Weapon && Weapon->Definition)
 				{
 					UBackpackItemFragment_Weapon* WeaponFrag = Cast<UBackpackItemFragment_Weapon>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(Weapon->Definition->GetClass(), UBackpackItemFragment_Weapon::StaticClass()));
-					
+
 					if (WeaponFrag && WeaponFrag->SupportedAttachmentSlots.Contains(AttachFrag->TargetSlot))
 					{
-						if (BagItem) 
+						if (BagItem)
 						{
 							Comp->Server_EquipAttachmentToWeapon(BagItem, Weapon, AttachFrag->TargetSlot);
 						}
@@ -80,7 +90,7 @@ bool UActivatableWidget_Equipment::NativeOnDrop(const FGeometry& InGeometry, con
 		}
 		return false;
 	}
-	
+
 	if (DragOp->DragSource == EBackpackDragSource::Ground)
 	{
 		if (!GroundItem || !ItemDef) return false;
@@ -137,7 +147,17 @@ UBackpackManagerComponent* UActivatableWidget_Equipment::GetBackpackComp() const
 {
 	if (APlayerController* PC = GetOwningPlayer())
 	{
-		if (AGlobalPlayerState* PS = PC->GetPlayerState<AGlobalPlayerState>())
+
+		AGlobalPlayerState* PS = nullptr;
+		if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(PC))
+		{
+			PS = GPC->GetViewedPlayerState();
+		}
+		else
+		{
+			PS = PC->GetPlayerState<AGlobalPlayerState>();
+		}
+		if (PS)
 		{
 			return PS->FindComponentByClass<UBackpackManagerComponent>();
 		}

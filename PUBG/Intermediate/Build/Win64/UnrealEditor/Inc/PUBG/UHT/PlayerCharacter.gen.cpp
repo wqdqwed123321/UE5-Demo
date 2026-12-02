@@ -24,11 +24,15 @@ ENGINE_API UClass* Z_Construct_UClass_UAnimMontage_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_UCameraComponent_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_UCameraShakeBase_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_UDataTable_NoRegister();
+ENGINE_API UClass* Z_Construct_UClass_UMaterialInterface_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_UPrimitiveComponent_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_USkeletalMeshComponent_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_USoundAttenuation_NoRegister();
+ENGINE_API UClass* Z_Construct_UClass_USoundBase_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_USphereComponent_NoRegister();
+ENGINE_API UClass* Z_Construct_UClass_USplineMeshComponent_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_USpringArmComponent_NoRegister();
+ENGINE_API UClass* Z_Construct_UClass_UStaticMesh_NoRegister();
 ENGINE_API UClass* Z_Construct_UClass_UStaticMeshComponent_NoRegister();
 ENGINE_API UScriptStruct* Z_Construct_UScriptStruct_FHitResult();
 ENGINE_API UScriptStruct* Z_Construct_UScriptStruct_FVector_NetQuantize();
@@ -39,6 +43,7 @@ MOTIONWARPING_API UClass* Z_Construct_UClass_UMotionWarpingComponent_NoRegister(
 NIAGARA_API UClass* Z_Construct_UClass_UNiagaraSystem_NoRegister();
 PUBG_API UClass* Z_Construct_UClass_APlayerCharacter();
 PUBG_API UClass* Z_Construct_UClass_APlayerCharacter_NoRegister();
+PUBG_API UClass* Z_Construct_UClass_UBackpackItemDefinition_NoRegister();
 PUBG_API UClass* Z_Construct_UClass_UBackpackItemInstance_NoRegister();
 PUBG_API UClass* Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister();
 PUBG_API UClass* Z_Construct_UClass_UCharacterAnimInstance_NoRegister();
@@ -287,6 +292,76 @@ DEFINE_FUNCTION(APlayerCharacter::execClient_InitASC)
 }
 // ********** End Class APlayerCharacter Function Client_InitASC ***********************************
 
+// ********** Begin Class APlayerCharacter Function Client_ShowReviveCountdown *********************
+static FName NAME_APlayerCharacter_Client_ShowReviveCountdown = FName(TEXT("Client_ShowReviveCountdown"));
+void APlayerCharacter::Client_ShowReviveCountdown()
+{
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Client_ShowReviveCountdown);
+	ProcessEvent(Func,NULL);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Client_ShowReviveCountdown_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Client_ShowReviveCountdown_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Client_ShowReviveCountdown", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x01020CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Client_ShowReviveCountdown_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Client_ShowReviveCountdown_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_Client_ShowReviveCountdown()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Client_ShowReviveCountdown_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execClient_ShowReviveCountdown)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Client_ShowReviveCountdown_Implementation();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Client_ShowReviveCountdown ***********************
+
+// ********** Begin Class APlayerCharacter Function Client_StopReviveCountdown *********************
+static FName NAME_APlayerCharacter_Client_StopReviveCountdown = FName(TEXT("Client_StopReviveCountdown"));
+void APlayerCharacter::Client_StopReviveCountdown()
+{
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Client_StopReviveCountdown);
+	ProcessEvent(Func,NULL);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Client_StopReviveCountdown_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Client_StopReviveCountdown_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Client_StopReviveCountdown", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x01020CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Client_StopReviveCountdown_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Client_StopReviveCountdown_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_Client_StopReviveCountdown()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Client_StopReviveCountdown_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execClient_StopReviveCountdown)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Client_StopReviveCountdown_Implementation();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Client_StopReviveCountdown ***********************
+
 // ********** Begin Class APlayerCharacter Function GetCrosshairSpreadDegrees **********************
 struct Z_Construct_UFunction_APlayerCharacter_GetCrosshairSpreadDegrees_Statics
 {
@@ -381,6 +456,91 @@ DEFINE_FUNCTION(APlayerCharacter::execMulticast_FireEffect)
 }
 // ********** End Class APlayerCharacter Function Multicast_FireEffect *****************************
 
+// ********** Begin Class APlayerCharacter Function Multicast_HideCorpse ***************************
+static FName NAME_APlayerCharacter_Multicast_HideCorpse = FName(TEXT("Multicast_HideCorpse"));
+void APlayerCharacter::Multicast_HideCorpse()
+{
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Multicast_HideCorpse);
+	ProcessEvent(Func,NULL);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Multicast_HideCorpse_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Multicast_HideCorpse_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Multicast_HideCorpse", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00084CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_HideCorpse_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Multicast_HideCorpse_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_Multicast_HideCorpse()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Multicast_HideCorpse_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execMulticast_HideCorpse)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Multicast_HideCorpse_Implementation();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Multicast_HideCorpse *****************************
+
+// ********** Begin Class APlayerCharacter Function Multicast_PlayClimbMontage *********************
+struct PlayerCharacter_eventMulticast_PlayClimbMontage_Parms
+{
+	UAnimMontage* Montage;
+};
+static FName NAME_APlayerCharacter_Multicast_PlayClimbMontage = FName(TEXT("Multicast_PlayClimbMontage"));
+void APlayerCharacter::Multicast_PlayClimbMontage(UAnimMontage* Montage)
+{
+	PlayerCharacter_eventMulticast_PlayClimbMontage_Parms Parms;
+	Parms.Montage=Montage;
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Multicast_PlayClimbMontage);
+	ProcessEvent(Func,&Parms);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_Montage;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::NewProp_Montage = { "Montage", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayClimbMontage_Parms, Montage), Z_Construct_UClass_UAnimMontage_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::NewProp_Montage,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Multicast_PlayClimbMontage", Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::PropPointers), sizeof(PlayerCharacter_eventMulticast_PlayClimbMontage_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00024CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(PlayerCharacter_eventMulticast_PlayClimbMontage_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayClimbMontage)
+{
+	P_GET_OBJECT(UAnimMontage,Z_Param_Montage);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Multicast_PlayClimbMontage_Implementation(Z_Param_Montage);
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Multicast_PlayClimbMontage ***********************
+
 // ********** Begin Class APlayerCharacter Function Multicast_PlayDownedMontage ********************
 static FName NAME_APlayerCharacter_Multicast_PlayDownedMontage = FName(TEXT("Multicast_PlayDownedMontage"));
 void APlayerCharacter::Multicast_PlayDownedMontage()
@@ -415,6 +575,41 @@ DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayDownedMontage)
 	P_NATIVE_END;
 }
 // ********** End Class APlayerCharacter Function Multicast_PlayDownedMontage **********************
+
+// ********** Begin Class APlayerCharacter Function Multicast_PlayDryFireSound *********************
+static FName NAME_APlayerCharacter_Multicast_PlayDryFireSound = FName(TEXT("Multicast_PlayDryFireSound"));
+void APlayerCharacter::Multicast_PlayDryFireSound()
+{
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Multicast_PlayDryFireSound);
+	ProcessEvent(Func,NULL);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Multicast_PlayDryFireSound_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayDryFireSound_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Multicast_PlayDryFireSound", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00084C40, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayDryFireSound_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Multicast_PlayDryFireSound_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_Multicast_PlayDryFireSound()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Multicast_PlayDryFireSound_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayDryFireSound)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Multicast_PlayDryFireSound_Implementation();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Multicast_PlayDryFireSound ***********************
 
 // ********** Begin Class APlayerCharacter Function Multicast_PlayGrenadeMontage *******************
 struct PlayerCharacter_eventMulticast_PlayGrenadeMontage_Parms
@@ -465,6 +660,56 @@ DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayGrenadeMontage)
 	P_NATIVE_END;
 }
 // ********** End Class APlayerCharacter Function Multicast_PlayGrenadeMontage *********************
+
+// ********** Begin Class APlayerCharacter Function Multicast_PlayHealMontage **********************
+struct PlayerCharacter_eventMulticast_PlayHealMontage_Parms
+{
+	UAnimMontage* MontageToPlay;
+};
+static FName NAME_APlayerCharacter_Multicast_PlayHealMontage = FName(TEXT("Multicast_PlayHealMontage"));
+void APlayerCharacter::Multicast_PlayHealMontage(UAnimMontage* MontageToPlay)
+{
+	PlayerCharacter_eventMulticast_PlayHealMontage_Parms Parms;
+	Parms.MontageToPlay=MontageToPlay;
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Multicast_PlayHealMontage);
+	ProcessEvent(Func,&Parms);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_MontageToPlay;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::NewProp_MontageToPlay = { "MontageToPlay", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayHealMontage_Parms, MontageToPlay), Z_Construct_UClass_UAnimMontage_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::NewProp_MontageToPlay,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Multicast_PlayHealMontage", Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::PropPointers), sizeof(PlayerCharacter_eventMulticast_PlayHealMontage_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00024CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(PlayerCharacter_eventMulticast_PlayHealMontage_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayHealMontage)
+{
+	P_GET_OBJECT(UAnimMontage,Z_Param_MontageToPlay);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Multicast_PlayHealMontage_Implementation(Z_Param_MontageToPlay);
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Multicast_PlayHealMontage ************************
 
 // ********** Begin Class APlayerCharacter Function Multicast_PlayHitReaction **********************
 struct PlayerCharacter_eventMulticast_PlayHitReaction_Parms
@@ -525,14 +770,20 @@ struct PlayerCharacter_eventMulticast_PlayImpactFX_Parms
 	FVector ImpactPoint;
 	FVector ImpactNormal;
 	UNiagaraSystem* ImpactFX;
+	UMaterialInterface* BulletHoleDecal;
+	float BulletHoleSize;
+	float BulletHoleLifeSpan;
 };
 static FName NAME_APlayerCharacter_Multicast_PlayImpactFX = FName(TEXT("Multicast_PlayImpactFX"));
-void APlayerCharacter::Multicast_PlayImpactFX(FVector ImpactPoint, FVector ImpactNormal, UNiagaraSystem* ImpactFX)
+void APlayerCharacter::Multicast_PlayImpactFX(FVector ImpactPoint, FVector ImpactNormal, UNiagaraSystem* ImpactFX, UMaterialInterface* BulletHoleDecal, float BulletHoleSize, float BulletHoleLifeSpan)
 {
 	PlayerCharacter_eventMulticast_PlayImpactFX_Parms Parms;
 	Parms.ImpactPoint=ImpactPoint;
 	Parms.ImpactNormal=ImpactNormal;
 	Parms.ImpactFX=ImpactFX;
+	Parms.BulletHoleDecal=BulletHoleDecal;
+	Parms.BulletHoleSize=BulletHoleSize;
+	Parms.BulletHoleLifeSpan=BulletHoleLifeSpan;
 	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Multicast_PlayImpactFX);
 	ProcessEvent(Func,&Parms);
 }
@@ -546,16 +797,25 @@ struct Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics
 	static const UECodeGen_Private::FStructPropertyParams NewProp_ImpactPoint;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_ImpactNormal;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_ImpactFX;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_BulletHoleDecal;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_BulletHoleSize;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_BulletHoleLifeSpan;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static const UECodeGen_Private::FFunctionParams FuncParams;
 };
 const UECodeGen_Private::FStructPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_ImpactPoint = { "ImpactPoint", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayImpactFX_Parms, ImpactPoint), Z_Construct_UScriptStruct_FVector, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FStructPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_ImpactNormal = { "ImpactNormal", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayImpactFX_Parms, ImpactNormal), Z_Construct_UScriptStruct_FVector, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_ImpactFX = { "ImpactFX", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayImpactFX_Parms, ImpactFX), Z_Construct_UClass_UNiagaraSystem_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_BulletHoleDecal = { "BulletHoleDecal", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayImpactFX_Parms, BulletHoleDecal), Z_Construct_UClass_UMaterialInterface_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_BulletHoleSize = { "BulletHoleSize", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayImpactFX_Parms, BulletHoleSize), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_BulletHoleLifeSpan = { "BulletHoleLifeSpan", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayImpactFX_Parms, BulletHoleLifeSpan), METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::PropPointers[] = {
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_ImpactPoint,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_ImpactNormal,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_ImpactFX,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_BulletHoleDecal,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_BulletHoleSize,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::NewProp_BulletHoleLifeSpan,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::PropPointers) < 2048);
 const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Multicast_PlayImpactFX", Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::PropPointers), sizeof(PlayerCharacter_eventMulticast_PlayImpactFX_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00824C40, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX_Statics::Function_MetaDataParams)},  };
@@ -574,12 +834,124 @@ DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayImpactFX)
 	P_GET_STRUCT(FVector,Z_Param_ImpactPoint);
 	P_GET_STRUCT(FVector,Z_Param_ImpactNormal);
 	P_GET_OBJECT(UNiagaraSystem,Z_Param_ImpactFX);
+	P_GET_OBJECT(UMaterialInterface,Z_Param_BulletHoleDecal);
+	P_GET_PROPERTY(FFloatProperty,Z_Param_BulletHoleSize);
+	P_GET_PROPERTY(FFloatProperty,Z_Param_BulletHoleLifeSpan);
 	P_FINISH;
 	P_NATIVE_BEGIN;
-	P_THIS->Multicast_PlayImpactFX_Implementation(Z_Param_ImpactPoint,Z_Param_ImpactNormal,Z_Param_ImpactFX);
+	P_THIS->Multicast_PlayImpactFX_Implementation(Z_Param_ImpactPoint,Z_Param_ImpactNormal,Z_Param_ImpactFX,Z_Param_BulletHoleDecal,Z_Param_BulletHoleSize,Z_Param_BulletHoleLifeSpan);
 	P_NATIVE_END;
 }
 // ********** End Class APlayerCharacter Function Multicast_PlayImpactFX ***************************
+
+// ********** Begin Class APlayerCharacter Function Multicast_PlayImpactSound **********************
+struct PlayerCharacter_eventMulticast_PlayImpactSound_Parms
+{
+	USoundBase* ImpactSound;
+	FVector_NetQuantize Location;
+};
+static FName NAME_APlayerCharacter_Multicast_PlayImpactSound = FName(TEXT("Multicast_PlayImpactSound"));
+void APlayerCharacter::Multicast_PlayImpactSound(USoundBase* ImpactSound, FVector_NetQuantize const& Location)
+{
+	PlayerCharacter_eventMulticast_PlayImpactSound_Parms Parms;
+	Parms.ImpactSound=ImpactSound;
+	Parms.Location=Location;
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Multicast_PlayImpactSound);
+	ProcessEvent(Func,&Parms);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Location_MetaData[] = {
+		{ "NativeConst", "" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_ImpactSound;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_Location;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::NewProp_ImpactSound = { "ImpactSound", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayImpactSound_Parms, ImpactSound), Z_Construct_UClass_USoundBase_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::NewProp_Location = { "Location", nullptr, (EPropertyFlags)0x0010000008000082, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayImpactSound_Parms, Location), Z_Construct_UScriptStruct_FVector_NetQuantize, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Location_MetaData), NewProp_Location_MetaData) }; // 1339770568
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::NewProp_ImpactSound,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::NewProp_Location,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Multicast_PlayImpactSound", Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::PropPointers), sizeof(PlayerCharacter_eventMulticast_PlayImpactSound_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00024C40, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(PlayerCharacter_eventMulticast_PlayImpactSound_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayImpactSound)
+{
+	P_GET_OBJECT(USoundBase,Z_Param_ImpactSound);
+	P_GET_STRUCT(FVector_NetQuantize,Z_Param_Location);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Multicast_PlayImpactSound_Implementation(Z_Param_ImpactSound,Z_Param_Location);
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Multicast_PlayImpactSound ************************
+
+// ********** Begin Class APlayerCharacter Function Multicast_PlayPunchMontage *********************
+struct PlayerCharacter_eventMulticast_PlayPunchMontage_Parms
+{
+	UAnimMontage* MontageToPlay;
+};
+static FName NAME_APlayerCharacter_Multicast_PlayPunchMontage = FName(TEXT("Multicast_PlayPunchMontage"));
+void APlayerCharacter::Multicast_PlayPunchMontage(UAnimMontage* MontageToPlay)
+{
+	PlayerCharacter_eventMulticast_PlayPunchMontage_Parms Parms;
+	Parms.MontageToPlay=MontageToPlay;
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Multicast_PlayPunchMontage);
+	ProcessEvent(Func,&Parms);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_MontageToPlay;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::NewProp_MontageToPlay = { "MontageToPlay", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlayPunchMontage_Parms, MontageToPlay), Z_Construct_UClass_UAnimMontage_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::NewProp_MontageToPlay,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Multicast_PlayPunchMontage", Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::PropPointers), sizeof(PlayerCharacter_eventMulticast_PlayPunchMontage_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00024CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(PlayerCharacter_eventMulticast_PlayPunchMontage_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayPunchMontage)
+{
+	P_GET_OBJECT(UAnimMontage,Z_Param_MontageToPlay);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Multicast_PlayPunchMontage_Implementation(Z_Param_MontageToPlay);
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Multicast_PlayPunchMontage ***********************
 
 // ********** Begin Class APlayerCharacter Function Multicast_PlayReloadMontage ********************
 struct PlayerCharacter_eventMulticast_PlayReloadMontage_Parms
@@ -630,6 +1002,76 @@ DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlayReloadMontage)
 	P_NATIVE_END;
 }
 // ********** End Class APlayerCharacter Function Multicast_PlayReloadMontage **********************
+
+// ********** Begin Class APlayerCharacter Function Multicast_PlaySwingSound ***********************
+struct PlayerCharacter_eventMulticast_PlaySwingSound_Parms
+{
+	USoundBase* SwingSound;
+	FVector_NetQuantize Location;
+	bool bSkipOwningClient;
+};
+static FName NAME_APlayerCharacter_Multicast_PlaySwingSound = FName(TEXT("Multicast_PlaySwingSound"));
+void APlayerCharacter::Multicast_PlaySwingSound(USoundBase* SwingSound, FVector_NetQuantize const& Location, bool bSkipOwningClient)
+{
+	PlayerCharacter_eventMulticast_PlaySwingSound_Parms Parms;
+	Parms.SwingSound=SwingSound;
+	Parms.Location=Location;
+	Parms.bSkipOwningClient=bSkipOwningClient ? true : false;
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Multicast_PlaySwingSound);
+	ProcessEvent(Func,&Parms);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Location_MetaData[] = {
+		{ "NativeConst", "" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_SwingSound;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_Location;
+	static void NewProp_bSkipOwningClient_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bSkipOwningClient;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::NewProp_SwingSound = { "SwingSound", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlaySwingSound_Parms, SwingSound), Z_Construct_UClass_USoundBase_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::NewProp_Location = { "Location", nullptr, (EPropertyFlags)0x0010000008000082, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventMulticast_PlaySwingSound_Parms, Location), Z_Construct_UScriptStruct_FVector_NetQuantize, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Location_MetaData), NewProp_Location_MetaData) }; // 1339770568
+void Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::NewProp_bSkipOwningClient_SetBit(void* Obj)
+{
+	((PlayerCharacter_eventMulticast_PlaySwingSound_Parms*)Obj)->bSkipOwningClient = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::NewProp_bSkipOwningClient = { "bSkipOwningClient", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(PlayerCharacter_eventMulticast_PlaySwingSound_Parms), &Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::NewProp_bSkipOwningClient_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::NewProp_SwingSound,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::NewProp_Location,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::NewProp_bSkipOwningClient,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Multicast_PlaySwingSound", Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::PropPointers), sizeof(PlayerCharacter_eventMulticast_PlaySwingSound_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00024C40, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(PlayerCharacter_eventMulticast_PlaySwingSound_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execMulticast_PlaySwingSound)
+{
+	P_GET_OBJECT(USoundBase,Z_Param_SwingSound);
+	P_GET_STRUCT(FVector_NetQuantize,Z_Param_Location);
+	P_GET_UBOOL(Z_Param_bSkipOwningClient);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Multicast_PlaySwingSound_Implementation(Z_Param_SwingSound,Z_Param_Location,Z_Param_bSkipOwningClient);
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Multicast_PlaySwingSound *************************
 
 // ********** Begin Class APlayerCharacter Function Multicast_PlaySwitchFireModeMontage ************
 struct PlayerCharacter_eventMulticast_PlaySwitchFireModeMontage_Parms
@@ -934,6 +1376,64 @@ DEFINE_FUNCTION(APlayerCharacter::execOnRep_ClimbWarpTarget)
 }
 // ********** End Class APlayerCharacter Function OnRep_ClimbWarpTarget ****************************
 
+// ********** Begin Class APlayerCharacter Function OnRep_IsAiming *********************************
+struct Z_Construct_UFunction_APlayerCharacter_OnRep_IsAiming_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_OnRep_IsAiming_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "OnRep_IsAiming", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00080401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_OnRep_IsAiming_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_OnRep_IsAiming_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_OnRep_IsAiming()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_OnRep_IsAiming_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execOnRep_IsAiming)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnRep_IsAiming();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function OnRep_IsAiming ***********************************
+
+// ********** Begin Class APlayerCharacter Function OnRep_IsBeingRevived ***************************
+struct Z_Construct_UFunction_APlayerCharacter_OnRep_IsBeingRevived_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_OnRep_IsBeingRevived_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "OnRep_IsBeingRevived", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00080401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_OnRep_IsBeingRevived_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_OnRep_IsBeingRevived_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_OnRep_IsBeingRevived()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_OnRep_IsBeingRevived_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execOnRep_IsBeingRevived)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnRep_IsBeingRevived();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function OnRep_IsBeingRevived *****************************
+
 // ********** Begin Class APlayerCharacter Function OnRep_IsClimbing *******************************
 struct Z_Construct_UFunction_APlayerCharacter_OnRep_IsClimbing_Statics
 {
@@ -962,6 +1462,35 @@ DEFINE_FUNCTION(APlayerCharacter::execOnRep_IsClimbing)
 	P_NATIVE_END;
 }
 // ********** End Class APlayerCharacter Function OnRep_IsClimbing *********************************
+
+// ********** Begin Class APlayerCharacter Function OnRep_IsHealing ********************************
+struct Z_Construct_UFunction_APlayerCharacter_OnRep_IsHealing_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_OnRep_IsHealing_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "OnRep_IsHealing", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00080401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_OnRep_IsHealing_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_OnRep_IsHealing_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_OnRep_IsHealing()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_OnRep_IsHealing_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execOnRep_IsHealing)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnRep_IsHealing();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function OnRep_IsHealing **********************************
 
 // ********** Begin Class APlayerCharacter Function OnRep_LifeState ********************************
 struct Z_Construct_UFunction_APlayerCharacter_OnRep_LifeState_Statics
@@ -1350,6 +1879,41 @@ DEFINE_FUNCTION(APlayerCharacter::execOnWeaponAttachmentsChangedHandler)
 }
 // ********** End Class APlayerCharacter Function OnWeaponAttachmentsChangedHandler ****************
 
+// ********** Begin Class APlayerCharacter Function Server_CancelRevive ****************************
+static FName NAME_APlayerCharacter_Server_CancelRevive = FName(TEXT("Server_CancelRevive"));
+void APlayerCharacter::Server_CancelRevive()
+{
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Server_CancelRevive);
+	ProcessEvent(Func,NULL);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Server_CancelRevive_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Server_CancelRevive_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Server_CancelRevive", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00220CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_CancelRevive_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Server_CancelRevive_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_Server_CancelRevive()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Server_CancelRevive_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execServer_CancelRevive)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Server_CancelRevive_Implementation();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Server_CancelRevive ******************************
+
 // ********** Begin Class APlayerCharacter Function Server_FinishReload ****************************
 static FName NAME_APlayerCharacter_Server_FinishReload = FName(TEXT("Server_FinishReload"));
 void APlayerCharacter::Server_FinishReload()
@@ -1476,6 +2040,41 @@ DEFINE_FUNCTION(APlayerCharacter::execServer_InitASC)
 }
 // ********** End Class APlayerCharacter Function Server_InitASC ***********************************
 
+// ********** Begin Class APlayerCharacter Function Server_PlayDryFireSound ************************
+static FName NAME_APlayerCharacter_Server_PlayDryFireSound = FName(TEXT("Server_PlayDryFireSound"));
+void APlayerCharacter::Server_PlayDryFireSound()
+{
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Server_PlayDryFireSound);
+	ProcessEvent(Func,NULL);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Server_PlayDryFireSound_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Server_PlayDryFireSound_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Server_PlayDryFireSound", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00280C40, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_PlayDryFireSound_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Server_PlayDryFireSound_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_Server_PlayDryFireSound()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Server_PlayDryFireSound_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execServer_PlayDryFireSound)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Server_PlayDryFireSound_Implementation();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Server_PlayDryFireSound **************************
+
 // ********** Begin Class APlayerCharacter Function Server_PlayGrenadeMontage **********************
 struct PlayerCharacter_eventServer_PlayGrenadeMontage_Parms
 {
@@ -1582,55 +2181,60 @@ DEFINE_FUNCTION(APlayerCharacter::execServer_PlaySwitchWeaponMontage)
 }
 // ********** End Class APlayerCharacter Function Server_PlaySwitchWeaponMontage *******************
 
-// ********** Begin Class APlayerCharacter Function Server_SetActorYaw *****************************
-struct PlayerCharacter_eventServer_SetActorYaw_Parms
+// ********** Begin Class APlayerCharacter Function Server_SetAiming *******************************
+struct PlayerCharacter_eventServer_SetAiming_Parms
 {
-	float NewYaw;
+	bool bNewAiming;
 };
-static FName NAME_APlayerCharacter_Server_SetActorYaw = FName(TEXT("Server_SetActorYaw"));
-void APlayerCharacter::Server_SetActorYaw(float NewYaw)
+static FName NAME_APlayerCharacter_Server_SetAiming = FName(TEXT("Server_SetAiming"));
+void APlayerCharacter::Server_SetAiming(bool bNewAiming)
 {
-	PlayerCharacter_eventServer_SetActorYaw_Parms Parms;
-	Parms.NewYaw=NewYaw;
-	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Server_SetActorYaw);
+	PlayerCharacter_eventServer_SetAiming_Parms Parms;
+	Parms.bNewAiming=bNewAiming ? true : false;
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Server_SetAiming);
 	ProcessEvent(Func,&Parms);
 }
-struct Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics
+struct Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
 #endif // WITH_METADATA
-	static const UECodeGen_Private::FFloatPropertyParams NewProp_NewYaw;
+	static void NewProp_bNewAiming_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bNewAiming;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static const UECodeGen_Private::FFunctionParams FuncParams;
 };
-const UECodeGen_Private::FFloatPropertyParams Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::NewProp_NewYaw = { "NewYaw", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventServer_SetActorYaw_Parms, NewYaw), METADATA_PARAMS(0, nullptr) };
-const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::PropPointers[] = {
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::NewProp_NewYaw,
+void Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::NewProp_bNewAiming_SetBit(void* Obj)
+{
+	((PlayerCharacter_eventServer_SetAiming_Parms*)Obj)->bNewAiming = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::NewProp_bNewAiming = { "bNewAiming", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(PlayerCharacter_eventServer_SetAiming_Parms), &Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::NewProp_bNewAiming_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::NewProp_bNewAiming,
 };
-static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::PropPointers) < 2048);
-const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Server_SetActorYaw", Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::PropPointers), sizeof(PlayerCharacter_eventServer_SetActorYaw_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00280C40, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::Function_MetaDataParams)},  };
-static_assert(sizeof(PlayerCharacter_eventServer_SetActorYaw_Parms) < MAX_uint16);
-UFunction* Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw()
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Server_SetAiming", Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::PropPointers), sizeof(PlayerCharacter_eventServer_SetAiming_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00280CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(PlayerCharacter_eventServer_SetAiming_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_APlayerCharacter_Server_SetAiming()
 {
 	static UFunction* ReturnFunction = nullptr;
 	if (!ReturnFunction)
 	{
-		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw_Statics::FuncParams);
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Server_SetAiming_Statics::FuncParams);
 	}
 	return ReturnFunction;
 }
-DEFINE_FUNCTION(APlayerCharacter::execServer_SetActorYaw)
+DEFINE_FUNCTION(APlayerCharacter::execServer_SetAiming)
 {
-	P_GET_PROPERTY(FFloatProperty,Z_Param_NewYaw);
+	P_GET_UBOOL(Z_Param_bNewAiming);
 	P_FINISH;
 	P_NATIVE_BEGIN;
-	P_THIS->Server_SetActorYaw_Implementation(Z_Param_NewYaw);
+	P_THIS->Server_SetAiming_Implementation(Z_Param_bNewAiming);
 	P_NATIVE_END;
 }
-// ********** End Class APlayerCharacter Function Server_SetActorYaw *******************************
+// ********** End Class APlayerCharacter Function Server_SetAiming *********************************
 
 // ********** Begin Class APlayerCharacter Function Server_SetCharacterGait ************************
 struct PlayerCharacter_eventServer_SetCharacterGait_Parms
@@ -2000,6 +2604,56 @@ DEFINE_FUNCTION(APlayerCharacter::execServer_StartReload)
 }
 // ********** End Class APlayerCharacter Function Server_StartReload *******************************
 
+// ********** Begin Class APlayerCharacter Function Server_StartRevive *****************************
+struct PlayerCharacter_eventServer_StartRevive_Parms
+{
+	APlayerCharacter* Victim;
+};
+static FName NAME_APlayerCharacter_Server_StartRevive = FName(TEXT("Server_StartRevive"));
+void APlayerCharacter::Server_StartRevive(APlayerCharacter* Victim)
+{
+	PlayerCharacter_eventServer_StartRevive_Parms Parms;
+	Parms.Victim=Victim;
+	UFunction* Func = FindFunctionChecked(NAME_APlayerCharacter_Server_StartRevive);
+	ProcessEvent(Func,&Parms);
+}
+struct Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_Victim;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::NewProp_Victim = { "Victim", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(PlayerCharacter_eventServer_StartRevive_Parms, Victim), Z_Construct_UClass_APlayerCharacter_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::NewProp_Victim,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "Server_StartRevive", Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::PropPointers), sizeof(PlayerCharacter_eventServer_StartRevive_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00220CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(PlayerCharacter_eventServer_StartRevive_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_APlayerCharacter_Server_StartRevive()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_Server_StartRevive_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execServer_StartRevive)
+{
+	P_GET_OBJECT(APlayerCharacter,Z_Param_Victim);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Server_StartRevive_Implementation(Z_Param_Victim);
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function Server_StartRevive *******************************
+
 // ********** Begin Class APlayerCharacter Function Server_ThrowGrenade ****************************
 struct PlayerCharacter_eventServer_ThrowGrenade_Parms
 {
@@ -2229,6 +2883,53 @@ DEFINE_FUNCTION(APlayerCharacter::execShouldShowCrosshairCenter)
 }
 // ********** End Class APlayerCharacter Function ShouldShowCrosshairCenter ************************
 
+// ********** Begin Class APlayerCharacter Function TryStartRevive *********************************
+struct Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics
+{
+	struct PlayerCharacter_eventTryStartRevive_Parms
+	{
+		bool ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "Category", "Revive" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static void NewProp_ReturnValue_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+void Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::NewProp_ReturnValue_SetBit(void* Obj)
+{
+	((PlayerCharacter_eventTryStartRevive_Parms*)Obj)->ReturnValue = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(PlayerCharacter_eventTryStartRevive_Parms), &Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::NewProp_ReturnValue_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::PropPointers) < 2048);
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "TryStartRevive", Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::PropPointers), sizeof(Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::PlayerCharacter_eventTryStartRevive_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x04020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::PlayerCharacter_eventTryStartRevive_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_APlayerCharacter_TryStartRevive()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_TryStartRevive_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execTryStartRevive)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->TryStartRevive();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function TryStartRevive ***********************************
+
 // ********** Begin Class APlayerCharacter *********************************************************
 void APlayerCharacter::StaticRegisterNativesAPlayerCharacter()
 {
@@ -2241,13 +2942,22 @@ void APlayerCharacter::StaticRegisterNativesAPlayerCharacter()
 		{ "AnimNotify_ReloadMagOut", &APlayerCharacter::execAnimNotify_ReloadMagOut },
 		{ "Client_FireRejected", &APlayerCharacter::execClient_FireRejected },
 		{ "Client_InitASC", &APlayerCharacter::execClient_InitASC },
+		{ "Client_ShowReviveCountdown", &APlayerCharacter::execClient_ShowReviveCountdown },
+		{ "Client_StopReviveCountdown", &APlayerCharacter::execClient_StopReviveCountdown },
 		{ "GetCrosshairSpreadDegrees", &APlayerCharacter::execGetCrosshairSpreadDegrees },
 		{ "Multicast_FireEffect", &APlayerCharacter::execMulticast_FireEffect },
+		{ "Multicast_HideCorpse", &APlayerCharacter::execMulticast_HideCorpse },
+		{ "Multicast_PlayClimbMontage", &APlayerCharacter::execMulticast_PlayClimbMontage },
 		{ "Multicast_PlayDownedMontage", &APlayerCharacter::execMulticast_PlayDownedMontage },
+		{ "Multicast_PlayDryFireSound", &APlayerCharacter::execMulticast_PlayDryFireSound },
 		{ "Multicast_PlayGrenadeMontage", &APlayerCharacter::execMulticast_PlayGrenadeMontage },
+		{ "Multicast_PlayHealMontage", &APlayerCharacter::execMulticast_PlayHealMontage },
 		{ "Multicast_PlayHitReaction", &APlayerCharacter::execMulticast_PlayHitReaction },
 		{ "Multicast_PlayImpactFX", &APlayerCharacter::execMulticast_PlayImpactFX },
+		{ "Multicast_PlayImpactSound", &APlayerCharacter::execMulticast_PlayImpactSound },
+		{ "Multicast_PlayPunchMontage", &APlayerCharacter::execMulticast_PlayPunchMontage },
 		{ "Multicast_PlayReloadMontage", &APlayerCharacter::execMulticast_PlayReloadMontage },
+		{ "Multicast_PlaySwingSound", &APlayerCharacter::execMulticast_PlaySwingSound },
 		{ "Multicast_PlaySwitchFireModeMontage", &APlayerCharacter::execMulticast_PlaySwitchFireModeMontage },
 		{ "Multicast_PlaySwitchWeaponMontage", &APlayerCharacter::execMulticast_PlaySwitchWeaponMontage },
 		{ "OnInventoryChangedHandler", &APlayerCharacter::execOnInventoryChangedHandler },
@@ -2256,7 +2966,10 @@ void APlayerCharacter::StaticRegisterNativesAPlayerCharacter()
 		{ "OnRep_CharacterHeldSlot", &APlayerCharacter::execOnRep_CharacterHeldSlot },
 		{ "OnRep_CharacterStance", &APlayerCharacter::execOnRep_CharacterStance },
 		{ "OnRep_ClimbWarpTarget", &APlayerCharacter::execOnRep_ClimbWarpTarget },
+		{ "OnRep_IsAiming", &APlayerCharacter::execOnRep_IsAiming },
+		{ "OnRep_IsBeingRevived", &APlayerCharacter::execOnRep_IsBeingRevived },
 		{ "OnRep_IsClimbing", &APlayerCharacter::execOnRep_IsClimbing },
+		{ "OnRep_IsHealing", &APlayerCharacter::execOnRep_IsHealing },
 		{ "OnRep_LifeState", &APlayerCharacter::execOnRep_LifeState },
 		{ "OnRep_ThrowMode", &APlayerCharacter::execOnRep_ThrowMode },
 		{ "OnSphereBeginOverlap", &APlayerCharacter::execOnSphereBeginOverlap },
@@ -2265,12 +2978,14 @@ void APlayerCharacter::StaticRegisterNativesAPlayerCharacter()
 		{ "OnSwitchWeaponMontageBlendOut", &APlayerCharacter::execOnSwitchWeaponMontageBlendOut },
 		{ "OnSwitchWeaponMontageEnded", &APlayerCharacter::execOnSwitchWeaponMontageEnded },
 		{ "OnWeaponAttachmentsChangedHandler", &APlayerCharacter::execOnWeaponAttachmentsChangedHandler },
+		{ "Server_CancelRevive", &APlayerCharacter::execServer_CancelRevive },
 		{ "Server_FinishReload", &APlayerCharacter::execServer_FinishReload },
 		{ "Server_Fire", &APlayerCharacter::execServer_Fire },
 		{ "Server_InitASC", &APlayerCharacter::execServer_InitASC },
+		{ "Server_PlayDryFireSound", &APlayerCharacter::execServer_PlayDryFireSound },
 		{ "Server_PlayGrenadeMontage", &APlayerCharacter::execServer_PlayGrenadeMontage },
 		{ "Server_PlaySwitchWeaponMontage", &APlayerCharacter::execServer_PlaySwitchWeaponMontage },
-		{ "Server_SetActorYaw", &APlayerCharacter::execServer_SetActorYaw },
+		{ "Server_SetAiming", &APlayerCharacter::execServer_SetAiming },
 		{ "Server_SetCharacterGait", &APlayerCharacter::execServer_SetCharacterGait },
 		{ "Server_SetCharacterHeldSlot", &APlayerCharacter::execServer_SetCharacterHeldSlot },
 		{ "Server_SetCharacterStance", &APlayerCharacter::execServer_SetCharacterStance },
@@ -2278,11 +2993,13 @@ void APlayerCharacter::StaticRegisterNativesAPlayerCharacter()
 		{ "Server_SetLeanDirection", &APlayerCharacter::execServer_SetLeanDirection },
 		{ "Server_SetThrowMode", &APlayerCharacter::execServer_SetThrowMode },
 		{ "Server_StartReload", &APlayerCharacter::execServer_StartReload },
+		{ "Server_StartRevive", &APlayerCharacter::execServer_StartRevive },
 		{ "Server_ThrowGrenade", &APlayerCharacter::execServer_ThrowGrenade },
 		{ "Server_ToggleFireMode", &APlayerCharacter::execServer_ToggleFireMode },
 		{ "ShouldEnableWeaponIK", &APlayerCharacter::execShouldEnableWeaponIK },
 		{ "ShouldShowCrosshairBars", &APlayerCharacter::execShouldShowCrosshairBars },
 		{ "ShouldShowCrosshairCenter", &APlayerCharacter::execShouldShowCrosshairCenter },
+		{ "TryStartRevive", &APlayerCharacter::execTryStartRevive },
 	};
 	FNativeFunctionRegistrar::RegisterFunctions(Class, Funcs, UE_ARRAY_COUNT(Funcs));
 }
@@ -2323,6 +3040,18 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ "IncludePath", "Character/PlayerCharacter.h" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_InitialWeaponClass_MetaData[] = {
+		{ "Category", "InitialEquipment" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_InitialAmmoClass_MetaData[] = {
+		{ "Category", "InitialEquipment" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_InitialAmmoAmount_MetaData[] = {
+		{ "Category", "InitialEquipment" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnWeaponSlotChanged_MetaData[] = {
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
@@ -2333,6 +3062,12 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bIsClimbing_MetaData[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bIsPunching_MetaData[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bIsHealing_MetaData[] = {
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IA_Crouch_MetaData[] = {
@@ -2399,6 +3134,38 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IA_MapMarker_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IA_ToggleMap_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IA_Back_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IA_ToggleLobbyMenu_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IA_AutoMove_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IA_Punch_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IA_UseHeal_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_HealMoveSpeedMultiplier_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DT_CharacterGaitSettings_MetaData[] = {
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
@@ -2440,6 +3207,18 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_BackpackWidgetClass_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_MapWidgetClass_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SystemMenuWidgetClass_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_LobbyMenuWidgetClass_MetaData[] = {
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
@@ -2495,6 +3274,10 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ScopeAimCameraSocketName_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_PickupTraceDistance_MetaData[] = {
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
@@ -2531,11 +3314,44 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SafeFallSpeed_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_FatalFallSpeed_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_BleedDamagePerSecond_MetaData[] = {
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ReviveMaxDistance_MetaData[] = {
+		{ "Category", "Revive" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ReviveHealthAfter_MetaData[] = {
+		{ "Category", "Revive" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bIsBeingRevived_MetaData[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_RevivingTarget_MetaData[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bIsReviving_MetaData[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DeathMontage_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CorpseLingerDuration_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DeathBoxMesh_MetaData[] = {
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
@@ -2611,6 +3427,9 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CurrentHeldWeaponInstance_MetaData[] = {
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CachedWeaponSlotItems_MetaData[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CurrentSwitchWeaponMontage_MetaData[] = {
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
@@ -2625,12 +3444,55 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_LastKillerPS_MetaData[] = {
 		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bIsAiming_MetaData[] = {
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ADSAlignInterpSpeed_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TurnInPlaceServerThreshold_MetaData[] = {
+		{ "Category", "TurnInPlace" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TurnInPlaceServerSpeed_MetaData[] = {
+		{ "Category", "TurnInPlace" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GrenadeLandingMarker_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TrajectoryMesh_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TrajectoryMaterial_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_LandingMarkerMaterial_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TrajectorySegments_MetaData[] = {
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/Character/PlayerCharacter.h" },
+	};
 #endif // WITH_METADATA
+	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_InitialWeaponClass;
+	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_InitialAmmoClass;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_InitialAmmoAmount;
 	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnWeaponSlotChanged;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_ClimbWarpTarget;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_ClimbTopTarget;
 	static void NewProp_bIsClimbing_SetBit(void* Obj);
 	static const UECodeGen_Private::FBoolPropertyParams NewProp_bIsClimbing;
+	static void NewProp_bIsPunching_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bIsPunching;
+	static void NewProp_bIsHealing_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bIsHealing;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_Crouch;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_Jump;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_Look;
@@ -2647,6 +3509,14 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_ToggleFireMode;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_Lean;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_Pickup;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_MapMarker;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_ToggleMap;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_Back;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_ToggleLobbyMenu;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_AutoMove;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_Punch;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_IA_UseHeal;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_HealMoveSpeedMultiplier;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_DT_CharacterGaitSettings;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_DT_TPPCameraSettings;
 	static const UECodeGen_Private::FClassPropertyParams NewProp_CharacterAnimLayerInstance_Unarmed;
@@ -2658,6 +3528,9 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	static const UECodeGen_Private::FClassPropertyParams NewProp_CharacterAnimLayerInstance_ThrowableUnderhand;
 	static const UECodeGen_Private::FClassPropertyParams NewProp_CharacterAnimLayerInstance_Downed;
 	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_BackpackWidgetClass;
+	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_MapWidgetClass;
+	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_SystemMenuWidgetClass;
+	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_LobbyMenuWidgetClass;
 	static const UECodeGen_Private::FNamePropertyParams NewProp_Primary1Socket_Character;
 	static const UECodeGen_Private::FNamePropertyParams NewProp_Primary2Socket_Character;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_CameraInterpSpeed;
@@ -2671,6 +3544,7 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_LeanInterpSpeed;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_ADSCameraInterpSpeed;
 	static const UECodeGen_Private::FNamePropertyParams NewProp_AimCameraSocketName;
+	static const UECodeGen_Private::FNamePropertyParams NewProp_ScopeAimCameraSocketName;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_PickupTraceDistance;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_HitReactMontage_Front;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_HitReactMontage_Back;
@@ -2680,8 +3554,19 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_HitReactionCooldown;
 	static const UECodeGen_Private::FClassPropertyParams NewProp_HitCameraShakeClass;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_DownedHealthPool;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_SafeFallSpeed;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_FatalFallSpeed;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_BleedDamagePerSecond;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_ReviveMaxDistance;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_ReviveHealthAfter;
+	static void NewProp_bIsBeingRevived_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bIsBeingRevived;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_RevivingTarget;
+	static void NewProp_bIsReviving_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bIsReviving;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_DeathMontage;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_CorpseLingerDuration;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_DeathBoxMesh;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_FirstPersonCamera;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_ThirdPersonCamera;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_ThirdPersonSpringArm;
@@ -2710,10 +3595,23 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_WeaponMeshComponents_Inner;
 	static const UECodeGen_Private::FArrayPropertyParams NewProp_WeaponMeshComponents;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_CurrentHeldWeaponInstance;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_CachedWeaponSlotItems_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_CachedWeaponSlotItems;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_CurrentSwitchWeaponMontage;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_InterpWeaponMesh;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_HandMagMeshComp;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_LastKillerPS;
+	static void NewProp_bIsAiming_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bIsAiming;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_ADSAlignInterpSpeed;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_TurnInPlaceServerThreshold;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_TurnInPlaceServerSpeed;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_GrenadeLandingMarker;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_TrajectoryMesh;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_TrajectoryMaterial;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_LandingMarkerMaterial;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_TrajectorySegments_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_TrajectorySegments;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
@@ -2724,13 +3622,22 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ &Z_Construct_UFunction_APlayerCharacter_AnimNotify_ReloadMagOut, "AnimNotify_ReloadMagOut" }, // 1609885066
 		{ &Z_Construct_UFunction_APlayerCharacter_Client_FireRejected, "Client_FireRejected" }, // 2964811186
 		{ &Z_Construct_UFunction_APlayerCharacter_Client_InitASC, "Client_InitASC" }, // 2279824267
+		{ &Z_Construct_UFunction_APlayerCharacter_Client_ShowReviveCountdown, "Client_ShowReviveCountdown" }, // 710536229
+		{ &Z_Construct_UFunction_APlayerCharacter_Client_StopReviveCountdown, "Client_StopReviveCountdown" }, // 909456253
 		{ &Z_Construct_UFunction_APlayerCharacter_GetCrosshairSpreadDegrees, "GetCrosshairSpreadDegrees" }, // 3560309385
 		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_FireEffect, "Multicast_FireEffect" }, // 1581871556
+		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_HideCorpse, "Multicast_HideCorpse" }, // 2317260373
+		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayClimbMontage, "Multicast_PlayClimbMontage" }, // 1102723968
 		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayDownedMontage, "Multicast_PlayDownedMontage" }, // 1666771372
+		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayDryFireSound, "Multicast_PlayDryFireSound" }, // 1130032548
 		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayGrenadeMontage, "Multicast_PlayGrenadeMontage" }, // 3231196789
+		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHealMontage, "Multicast_PlayHealMontage" }, // 1970879183
 		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayHitReaction, "Multicast_PlayHitReaction" }, // 3656792279
-		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX, "Multicast_PlayImpactFX" }, // 2981146864
+		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactFX, "Multicast_PlayImpactFX" }, // 3565281230
+		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayImpactSound, "Multicast_PlayImpactSound" }, // 1652069616
+		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayPunchMontage, "Multicast_PlayPunchMontage" }, // 3578477286
 		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlayReloadMontage, "Multicast_PlayReloadMontage" }, // 1644381473
+		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwingSound, "Multicast_PlaySwingSound" }, // 2874229259
 		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwitchFireModeMontage, "Multicast_PlaySwitchFireModeMontage" }, // 1604759407
 		{ &Z_Construct_UFunction_APlayerCharacter_Multicast_PlaySwitchWeaponMontage, "Multicast_PlaySwitchWeaponMontage" }, // 690421847
 		{ &Z_Construct_UFunction_APlayerCharacter_OnInventoryChangedHandler, "OnInventoryChangedHandler" }, // 1919368726
@@ -2739,7 +3646,10 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_CharacterHeldSlot, "OnRep_CharacterHeldSlot" }, // 3357335190
 		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_CharacterStance, "OnRep_CharacterStance" }, // 749777313
 		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_ClimbWarpTarget, "OnRep_ClimbWarpTarget" }, // 292042924
+		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_IsAiming, "OnRep_IsAiming" }, // 496657123
+		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_IsBeingRevived, "OnRep_IsBeingRevived" }, // 3729604080
 		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_IsClimbing, "OnRep_IsClimbing" }, // 1156590558
+		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_IsHealing, "OnRep_IsHealing" }, // 337941103
 		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_LifeState, "OnRep_LifeState" }, // 3845755260
 		{ &Z_Construct_UFunction_APlayerCharacter_OnRep_ThrowMode, "OnRep_ThrowMode" }, // 4060962028
 		{ &Z_Construct_UFunction_APlayerCharacter_OnSphereBeginOverlap, "OnSphereBeginOverlap" }, // 1041274535
@@ -2748,12 +3658,14 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ &Z_Construct_UFunction_APlayerCharacter_OnSwitchWeaponMontageBlendOut, "OnSwitchWeaponMontageBlendOut" }, // 2100359879
 		{ &Z_Construct_UFunction_APlayerCharacter_OnSwitchWeaponMontageEnded, "OnSwitchWeaponMontageEnded" }, // 344588829
 		{ &Z_Construct_UFunction_APlayerCharacter_OnWeaponAttachmentsChangedHandler, "OnWeaponAttachmentsChangedHandler" }, // 3523360442
+		{ &Z_Construct_UFunction_APlayerCharacter_Server_CancelRevive, "Server_CancelRevive" }, // 2121863503
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_FinishReload, "Server_FinishReload" }, // 2066950244
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_Fire, "Server_Fire" }, // 3582500429
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_InitASC, "Server_InitASC" }, // 2776463885
+		{ &Z_Construct_UFunction_APlayerCharacter_Server_PlayDryFireSound, "Server_PlayDryFireSound" }, // 1224898986
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_PlayGrenadeMontage, "Server_PlayGrenadeMontage" }, // 1554397468
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_PlaySwitchWeaponMontage, "Server_PlaySwitchWeaponMontage" }, // 4284497249
-		{ &Z_Construct_UFunction_APlayerCharacter_Server_SetActorYaw, "Server_SetActorYaw" }, // 698977668
+		{ &Z_Construct_UFunction_APlayerCharacter_Server_SetAiming, "Server_SetAiming" }, // 1474593049
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_SetCharacterGait, "Server_SetCharacterGait" }, // 3670559633
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_SetCharacterHeldSlot, "Server_SetCharacterHeldSlot" }, // 4256110442
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_SetCharacterStance, "Server_SetCharacterStance" }, // 1566470023
@@ -2761,11 +3673,13 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_SetLeanDirection, "Server_SetLeanDirection" }, // 879059938
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_SetThrowMode, "Server_SetThrowMode" }, // 46973745
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_StartReload, "Server_StartReload" }, // 2170668390
+		{ &Z_Construct_UFunction_APlayerCharacter_Server_StartRevive, "Server_StartRevive" }, // 1249287243
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_ThrowGrenade, "Server_ThrowGrenade" }, // 4287411799
 		{ &Z_Construct_UFunction_APlayerCharacter_Server_ToggleFireMode, "Server_ToggleFireMode" }, // 2193910498
 		{ &Z_Construct_UFunction_APlayerCharacter_ShouldEnableWeaponIK, "ShouldEnableWeaponIK" }, // 372424583
 		{ &Z_Construct_UFunction_APlayerCharacter_ShouldShowCrosshairBars, "ShouldShowCrosshairBars" }, // 1930751379
 		{ &Z_Construct_UFunction_APlayerCharacter_ShouldShowCrosshairCenter, "ShouldShowCrosshairCenter" }, // 4229211363
+		{ &Z_Construct_UFunction_APlayerCharacter_TryStartRevive, "TryStartRevive" }, // 4199179238
 	};
 	static_assert(UE_ARRAY_COUNT(FuncInfo) < 2048);
 	static const UECodeGen_Private::FImplementedInterfaceParams InterfaceParams[];
@@ -2774,6 +3688,9 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	};
 	static const UECodeGen_Private::FClassParams ClassParams;
 };
+const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_InitialWeaponClass = { "InitialWeaponClass", nullptr, (EPropertyFlags)0x0024080000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, InitialWeaponClass), Z_Construct_UClass_UBackpackItemDefinition_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_InitialWeaponClass_MetaData), NewProp_InitialWeaponClass_MetaData) };
+const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_InitialAmmoClass = { "InitialAmmoClass", nullptr, (EPropertyFlags)0x0024080000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, InitialAmmoClass), Z_Construct_UClass_UBackpackItemDefinition_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_InitialAmmoClass_MetaData), NewProp_InitialAmmoClass_MetaData) };
+const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_InitialAmmoAmount = { "InitialAmmoAmount", nullptr, (EPropertyFlags)0x0020080000010001, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, InitialAmmoAmount), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_InitialAmmoAmount_MetaData), NewProp_InitialAmmoAmount_MetaData) };
 const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_OnWeaponSlotChanged = { "OnWeaponSlotChanged", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, OnWeaponSlotChanged), Z_Construct_UDelegateFunction_PUBG_OnWeaponSlotChanged__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnWeaponSlotChanged_MetaData), NewProp_OnWeaponSlotChanged_MetaData) }; // 2112986602
 const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ClimbWarpTarget = { "ClimbWarpTarget", "OnRep_ClimbWarpTarget", (EPropertyFlags)0x0010000100000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ClimbWarpTarget), Z_Construct_UScriptStruct_FVector_NetQuantize, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ClimbWarpTarget_MetaData), NewProp_ClimbWarpTarget_MetaData) }; // 1339770568
 const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ClimbTopTarget = { "ClimbTopTarget", "OnRep_ClimbWarpTarget", (EPropertyFlags)0x0010000100000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ClimbTopTarget), Z_Construct_UScriptStruct_FVector_NetQuantize, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ClimbTopTarget_MetaData), NewProp_ClimbTopTarget_MetaData) }; // 1339770568
@@ -2782,6 +3699,16 @@ void Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsClimbing_SetBit(voi
 	((APlayerCharacter*)Obj)->bIsClimbing = 1;
 }
 const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsClimbing = { "bIsClimbing", "OnRep_IsClimbing", (EPropertyFlags)0x0010000100000020, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(APlayerCharacter), &Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsClimbing_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bIsClimbing_MetaData), NewProp_bIsClimbing_MetaData) };
+void Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsPunching_SetBit(void* Obj)
+{
+	((APlayerCharacter*)Obj)->bIsPunching = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsPunching = { "bIsPunching", nullptr, (EPropertyFlags)0x0010000000000020, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(APlayerCharacter), &Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsPunching_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bIsPunching_MetaData), NewProp_bIsPunching_MetaData) };
+void Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsHealing_SetBit(void* Obj)
+{
+	((APlayerCharacter*)Obj)->bIsHealing = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsHealing = { "bIsHealing", "OnRep_IsHealing", (EPropertyFlags)0x0010000100000020, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(APlayerCharacter), &Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsHealing_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bIsHealing_MetaData), NewProp_bIsHealing_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Crouch = { "IA_Crouch", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_Crouch), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_Crouch_MetaData), NewProp_IA_Crouch_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Jump = { "IA_Jump", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_Jump), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_Jump_MetaData), NewProp_IA_Jump_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Look = { "IA_Look", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_Look), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_Look_MetaData), NewProp_IA_Look_MetaData) };
@@ -2798,6 +3725,14 @@ const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharact
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_ToggleFireMode = { "IA_ToggleFireMode", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_ToggleFireMode), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_ToggleFireMode_MetaData), NewProp_IA_ToggleFireMode_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Lean = { "IA_Lean", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_Lean), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_Lean_MetaData), NewProp_IA_Lean_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Pickup = { "IA_Pickup", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_Pickup), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_Pickup_MetaData), NewProp_IA_Pickup_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_MapMarker = { "IA_MapMarker", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_MapMarker), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_MapMarker_MetaData), NewProp_IA_MapMarker_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_ToggleMap = { "IA_ToggleMap", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_ToggleMap), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_ToggleMap_MetaData), NewProp_IA_ToggleMap_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Back = { "IA_Back", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_Back), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_Back_MetaData), NewProp_IA_Back_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_ToggleLobbyMenu = { "IA_ToggleLobbyMenu", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_ToggleLobbyMenu), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_ToggleLobbyMenu_MetaData), NewProp_IA_ToggleLobbyMenu_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_AutoMove = { "IA_AutoMove", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_AutoMove), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_AutoMove_MetaData), NewProp_IA_AutoMove_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Punch = { "IA_Punch", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_Punch), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_Punch_MetaData), NewProp_IA_Punch_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_UseHeal = { "IA_UseHeal", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, IA_UseHeal), Z_Construct_UClass_UInputAction_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IA_UseHeal_MetaData), NewProp_IA_UseHeal_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HealMoveSpeedMultiplier = { "HealMoveSpeedMultiplier", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, HealMoveSpeedMultiplier), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HealMoveSpeedMultiplier_MetaData), NewProp_HealMoveSpeedMultiplier_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DT_CharacterGaitSettings = { "DT_CharacterGaitSettings", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, DT_CharacterGaitSettings), Z_Construct_UClass_UDataTable_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DT_CharacterGaitSettings_MetaData), NewProp_DT_CharacterGaitSettings_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DT_TPPCameraSettings = { "DT_TPPCameraSettings", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, DT_TPPCameraSettings), Z_Construct_UClass_UDataTable_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DT_TPPCameraSettings_MetaData), NewProp_DT_TPPCameraSettings_MetaData) };
 const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CharacterAnimLayerInstance_Unarmed = { "CharacterAnimLayerInstance_Unarmed", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, CharacterAnimLayerInstance_Unarmed), Z_Construct_UClass_UClass, Z_Construct_UClass_UAnimInstance_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CharacterAnimLayerInstance_Unarmed_MetaData), NewProp_CharacterAnimLayerInstance_Unarmed_MetaData) };
@@ -2809,6 +3744,9 @@ const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_APlayerCharacte
 const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CharacterAnimLayerInstance_ThrowableUnderhand = { "CharacterAnimLayerInstance_ThrowableUnderhand", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, CharacterAnimLayerInstance_ThrowableUnderhand), Z_Construct_UClass_UClass, Z_Construct_UClass_UAnimInstance_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CharacterAnimLayerInstance_ThrowableUnderhand_MetaData), NewProp_CharacterAnimLayerInstance_ThrowableUnderhand_MetaData) };
 const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CharacterAnimLayerInstance_Downed = { "CharacterAnimLayerInstance_Downed", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, CharacterAnimLayerInstance_Downed), Z_Construct_UClass_UClass, Z_Construct_UClass_UAnimInstance_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CharacterAnimLayerInstance_Downed_MetaData), NewProp_CharacterAnimLayerInstance_Downed_MetaData) };
 const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_BackpackWidgetClass = { "BackpackWidgetClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, BackpackWidgetClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BackpackWidgetClass_MetaData), NewProp_BackpackWidgetClass_MetaData) };
+const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_MapWidgetClass = { "MapWidgetClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, MapWidgetClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_MapWidgetClass_MetaData), NewProp_MapWidgetClass_MetaData) };
+const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_SystemMenuWidgetClass = { "SystemMenuWidgetClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, SystemMenuWidgetClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SystemMenuWidgetClass_MetaData), NewProp_SystemMenuWidgetClass_MetaData) };
+const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LobbyMenuWidgetClass = { "LobbyMenuWidgetClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, LobbyMenuWidgetClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_LobbyMenuWidgetClass_MetaData), NewProp_LobbyMenuWidgetClass_MetaData) };
 const UECodeGen_Private::FNamePropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Primary1Socket_Character = { "Primary1Socket_Character", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Name, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, Primary1Socket_Character), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Primary1Socket_Character_MetaData), NewProp_Primary1Socket_Character_MetaData) };
 const UECodeGen_Private::FNamePropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Primary2Socket_Character = { "Primary2Socket_Character", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Name, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, Primary2Socket_Character), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Primary2Socket_Character_MetaData), NewProp_Primary2Socket_Character_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CameraInterpSpeed = { "CameraInterpSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, CameraInterpSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CameraInterpSpeed_MetaData), NewProp_CameraInterpSpeed_MetaData) };
@@ -2822,6 +3760,7 @@ const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacte
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LeanInterpSpeed = { "LeanInterpSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, LeanInterpSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_LeanInterpSpeed_MetaData), NewProp_LeanInterpSpeed_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ADSCameraInterpSpeed = { "ADSCameraInterpSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ADSCameraInterpSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ADSCameraInterpSpeed_MetaData), NewProp_ADSCameraInterpSpeed_MetaData) };
 const UECodeGen_Private::FNamePropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_AimCameraSocketName = { "AimCameraSocketName", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Name, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, AimCameraSocketName), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_AimCameraSocketName_MetaData), NewProp_AimCameraSocketName_MetaData) };
+const UECodeGen_Private::FNamePropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ScopeAimCameraSocketName = { "ScopeAimCameraSocketName", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Name, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ScopeAimCameraSocketName), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ScopeAimCameraSocketName_MetaData), NewProp_ScopeAimCameraSocketName_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PickupTraceDistance = { "PickupTraceDistance", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, PickupTraceDistance), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PickupTraceDistance_MetaData), NewProp_PickupTraceDistance_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HitReactMontage_Front = { "HitReactMontage_Front", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, HitReactMontage_Front), Z_Construct_UClass_UAnimMontage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HitReactMontage_Front_MetaData), NewProp_HitReactMontage_Front_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HitReactMontage_Back = { "HitReactMontage_Back", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, HitReactMontage_Back), Z_Construct_UClass_UAnimMontage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HitReactMontage_Back_MetaData), NewProp_HitReactMontage_Back_MetaData) };
@@ -2831,8 +3770,25 @@ const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharact
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HitReactionCooldown = { "HitReactionCooldown", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, HitReactionCooldown), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HitReactionCooldown_MetaData), NewProp_HitReactionCooldown_MetaData) };
 const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HitCameraShakeClass = { "HitCameraShakeClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, HitCameraShakeClass), Z_Construct_UClass_UClass, Z_Construct_UClass_UCameraShakeBase_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HitCameraShakeClass_MetaData), NewProp_HitCameraShakeClass_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DownedHealthPool = { "DownedHealthPool", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, DownedHealthPool), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DownedHealthPool_MetaData), NewProp_DownedHealthPool_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_SafeFallSpeed = { "SafeFallSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, SafeFallSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SafeFallSpeed_MetaData), NewProp_SafeFallSpeed_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_FatalFallSpeed = { "FatalFallSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, FatalFallSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_FatalFallSpeed_MetaData), NewProp_FatalFallSpeed_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_BleedDamagePerSecond = { "BleedDamagePerSecond", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, BleedDamagePerSecond), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BleedDamagePerSecond_MetaData), NewProp_BleedDamagePerSecond_MetaData) };
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DeathMontage = { "DeathMontage", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, DeathMontage), Z_Construct_UClass_UAnimMontage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DeathMontage_MetaData), NewProp_DeathMontage_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ReviveMaxDistance = { "ReviveMaxDistance", nullptr, (EPropertyFlags)0x0010000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ReviveMaxDistance), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ReviveMaxDistance_MetaData), NewProp_ReviveMaxDistance_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ReviveHealthAfter = { "ReviveHealthAfter", nullptr, (EPropertyFlags)0x0010000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ReviveHealthAfter), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ReviveHealthAfter_MetaData), NewProp_ReviveHealthAfter_MetaData) };
+void Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsBeingRevived_SetBit(void* Obj)
+{
+	((APlayerCharacter*)Obj)->bIsBeingRevived = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsBeingRevived = { "bIsBeingRevived", "OnRep_IsBeingRevived", (EPropertyFlags)0x0020080100000020, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(APlayerCharacter), &Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsBeingRevived_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bIsBeingRevived_MetaData), NewProp_bIsBeingRevived_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_RevivingTarget = { "RevivingTarget", nullptr, (EPropertyFlags)0x0124080000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, RevivingTarget), Z_Construct_UClass_APlayerCharacter_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_RevivingTarget_MetaData), NewProp_RevivingTarget_MetaData) };
+void Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsReviving_SetBit(void* Obj)
+{
+	((APlayerCharacter*)Obj)->bIsReviving = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsReviving = { "bIsReviving", nullptr, (EPropertyFlags)0x0020080000002000, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(APlayerCharacter), &Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsReviving_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bIsReviving_MetaData), NewProp_bIsReviving_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DeathMontage = { "DeathMontage", nullptr, (EPropertyFlags)0x0114000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, DeathMontage), Z_Construct_UClass_UAnimMontage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DeathMontage_MetaData), NewProp_DeathMontage_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CorpseLingerDuration = { "CorpseLingerDuration", nullptr, (EPropertyFlags)0x0010000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, CorpseLingerDuration), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CorpseLingerDuration_MetaData), NewProp_CorpseLingerDuration_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DeathBoxMesh = { "DeathBoxMesh", nullptr, (EPropertyFlags)0x0114000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, DeathBoxMesh), Z_Construct_UClass_UStaticMesh_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DeathBoxMesh_MetaData), NewProp_DeathBoxMesh_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_FirstPersonCamera = { "FirstPersonCamera", nullptr, (EPropertyFlags)0x01440000000b0009, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, FirstPersonCamera), Z_Construct_UClass_UCameraComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_FirstPersonCamera_MetaData), NewProp_FirstPersonCamera_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ThirdPersonCamera = { "ThirdPersonCamera", nullptr, (EPropertyFlags)0x01440000000b0009, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ThirdPersonCamera), Z_Construct_UClass_UCameraComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ThirdPersonCamera_MetaData), NewProp_ThirdPersonCamera_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ThirdPersonSpringArm = { "ThirdPersonSpringArm", nullptr, (EPropertyFlags)0x01440000000b0009, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ThirdPersonSpringArm), Z_Construct_UClass_USpringArmComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ThirdPersonSpringArm_MetaData), NewProp_ThirdPersonSpringArm_MetaData) };
@@ -2861,15 +3817,36 @@ const UECodeGen_Private::FMapPropertyParams Z_Construct_UClass_APlayerCharacter_
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_WeaponMeshComponents_Inner = { "WeaponMeshComponents", nullptr, (EPropertyFlags)0x0104000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UClass_USkeletalMeshComponent_NoRegister, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_WeaponMeshComponents = { "WeaponMeshComponents", nullptr, (EPropertyFlags)0x0144008000000008, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, WeaponMeshComponents), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WeaponMeshComponents_MetaData), NewProp_WeaponMeshComponents_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CurrentHeldWeaponInstance = { "CurrentHeldWeaponInstance", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, CurrentHeldWeaponInstance), Z_Construct_UClass_UBackpackItemInstance_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CurrentHeldWeaponInstance_MetaData), NewProp_CurrentHeldWeaponInstance_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CachedWeaponSlotItems_Inner = { "CachedWeaponSlotItems", nullptr, (EPropertyFlags)0x0104000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UClass_UBackpackItemInstance_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CachedWeaponSlotItems = { "CachedWeaponSlotItems", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, CachedWeaponSlotItems), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CachedWeaponSlotItems_MetaData), NewProp_CachedWeaponSlotItems_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CurrentSwitchWeaponMontage = { "CurrentSwitchWeaponMontage", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, CurrentSwitchWeaponMontage), Z_Construct_UClass_UAnimMontage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CurrentSwitchWeaponMontage_MetaData), NewProp_CurrentSwitchWeaponMontage_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_InterpWeaponMesh = { "InterpWeaponMesh", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, InterpWeaponMesh), Z_Construct_UClass_USkeletalMeshComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_InterpWeaponMesh_MetaData), NewProp_InterpWeaponMesh_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HandMagMeshComp = { "HandMagMeshComp", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, HandMagMeshComp), Z_Construct_UClass_UStaticMeshComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HandMagMeshComp_MetaData), NewProp_HandMagMeshComp_MetaData) };
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LastKillerPS = { "LastKillerPS", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, LastKillerPS), Z_Construct_UClass_APlayerState_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_LastKillerPS_MetaData), NewProp_LastKillerPS_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LastKillerPS = { "LastKillerPS", nullptr, (EPropertyFlags)0x0144000000000020, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, LastKillerPS), Z_Construct_UClass_APlayerState_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_LastKillerPS_MetaData), NewProp_LastKillerPS_MetaData) };
+void Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsAiming_SetBit(void* Obj)
+{
+	((APlayerCharacter*)Obj)->bIsAiming = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsAiming = { "bIsAiming", "OnRep_IsAiming", (EPropertyFlags)0x0040000100000020, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(APlayerCharacter), &Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsAiming_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bIsAiming_MetaData), NewProp_bIsAiming_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ADSAlignInterpSpeed = { "ADSAlignInterpSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ADSAlignInterpSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ADSAlignInterpSpeed_MetaData), NewProp_ADSAlignInterpSpeed_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TurnInPlaceServerThreshold = { "TurnInPlaceServerThreshold", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, TurnInPlaceServerThreshold), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TurnInPlaceServerThreshold_MetaData), NewProp_TurnInPlaceServerThreshold_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TurnInPlaceServerSpeed = { "TurnInPlaceServerSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, TurnInPlaceServerSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TurnInPlaceServerSpeed_MetaData), NewProp_TurnInPlaceServerSpeed_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_GrenadeLandingMarker = { "GrenadeLandingMarker", nullptr, (EPropertyFlags)0x01440000000a0009, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, GrenadeLandingMarker), Z_Construct_UClass_UStaticMeshComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GrenadeLandingMarker_MetaData), NewProp_GrenadeLandingMarker_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TrajectoryMesh = { "TrajectoryMesh", nullptr, (EPropertyFlags)0x0144000000000001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, TrajectoryMesh), Z_Construct_UClass_UStaticMesh_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TrajectoryMesh_MetaData), NewProp_TrajectoryMesh_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TrajectoryMaterial = { "TrajectoryMaterial", nullptr, (EPropertyFlags)0x0144000000000001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, TrajectoryMaterial), Z_Construct_UClass_UMaterialInterface_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TrajectoryMaterial_MetaData), NewProp_TrajectoryMaterial_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LandingMarkerMaterial = { "LandingMarkerMaterial", nullptr, (EPropertyFlags)0x0144000000000001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, LandingMarkerMaterial), Z_Construct_UClass_UMaterialInterface_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_LandingMarkerMaterial_MetaData), NewProp_LandingMarkerMaterial_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TrajectorySegments_Inner = { "TrajectorySegments", nullptr, (EPropertyFlags)0x0104000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UClass_USplineMeshComponent_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TrajectorySegments = { "TrajectorySegments", nullptr, (EPropertyFlags)0x0144008000000008, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, TrajectorySegments), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TrajectorySegments_MetaData), NewProp_TrajectorySegments_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_APlayerCharacter_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_InitialWeaponClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_InitialAmmoClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_InitialAmmoAmount,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_OnWeaponSlotChanged,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ClimbWarpTarget,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ClimbTopTarget,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsClimbing,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsPunching,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsHealing,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Crouch,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Jump,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Look,
@@ -2886,6 +3863,14 @@ const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_APlayerCh
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_ToggleFireMode,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Lean,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Pickup,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_MapMarker,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_ToggleMap,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Back,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_ToggleLobbyMenu,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_AutoMove,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_Punch,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_IA_UseHeal,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HealMoveSpeedMultiplier,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DT_CharacterGaitSettings,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DT_TPPCameraSettings,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CharacterAnimLayerInstance_Unarmed,
@@ -2897,6 +3882,9 @@ const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_APlayerCh
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CharacterAnimLayerInstance_ThrowableUnderhand,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CharacterAnimLayerInstance_Downed,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_BackpackWidgetClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_MapWidgetClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_SystemMenuWidgetClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LobbyMenuWidgetClass,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Primary1Socket_Character,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Primary2Socket_Character,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CameraInterpSpeed,
@@ -2910,6 +3898,7 @@ const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_APlayerCh
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LeanInterpSpeed,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ADSCameraInterpSpeed,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_AimCameraSocketName,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ScopeAimCameraSocketName,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PickupTraceDistance,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HitReactMontage_Front,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HitReactMontage_Back,
@@ -2919,8 +3908,17 @@ const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_APlayerCh
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HitReactionCooldown,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HitCameraShakeClass,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DownedHealthPool,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_SafeFallSpeed,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_FatalFallSpeed,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_BleedDamagePerSecond,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ReviveMaxDistance,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ReviveHealthAfter,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsBeingRevived,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_RevivingTarget,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsReviving,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DeathMontage,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CorpseLingerDuration,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_DeathBoxMesh,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_FirstPersonCamera,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ThirdPersonCamera,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ThirdPersonSpringArm,
@@ -2949,10 +3947,22 @@ const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_APlayerCh
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_WeaponMeshComponents_Inner,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_WeaponMeshComponents,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CurrentHeldWeaponInstance,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CachedWeaponSlotItems_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CachedWeaponSlotItems,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_CurrentSwitchWeaponMontage,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_InterpWeaponMesh,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_HandMagMeshComp,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LastKillerPS,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_bIsAiming,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ADSAlignInterpSpeed,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TurnInPlaceServerThreshold,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TurnInPlaceServerSpeed,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_GrenadeLandingMarker,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TrajectoryMesh,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TrajectoryMaterial,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_LandingMarkerMaterial,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TrajectorySegments_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_TrajectorySegments,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UClass_APlayerCharacter_Statics::PropPointers) < 2048);
 UObject* (*const Z_Construct_UClass_APlayerCharacter_Statics::DependentSingletons[])() = {
@@ -2992,6 +4002,9 @@ void APlayerCharacter::ValidateGeneratedRepEnums(const TArray<struct FRepRecord>
 	static FName Name_ClimbWarpTarget(TEXT("ClimbWarpTarget"));
 	static FName Name_ClimbTopTarget(TEXT("ClimbTopTarget"));
 	static FName Name_bIsClimbing(TEXT("bIsClimbing"));
+	static FName Name_bIsPunching(TEXT("bIsPunching"));
+	static FName Name_bIsHealing(TEXT("bIsHealing"));
+	static FName Name_bIsBeingRevived(TEXT("bIsBeingRevived"));
 	static FName Name_CharacterGait(TEXT("CharacterGait"));
 	static FName Name_CharacterStance(TEXT("CharacterStance"));
 	static FName Name_CharacterHeldSlot(TEXT("CharacterHeldSlot"));
@@ -3000,10 +4013,15 @@ void APlayerCharacter::ValidateGeneratedRepEnums(const TArray<struct FRepRecord>
 	static FName Name_ControllerRotator_Yaw(TEXT("ControllerRotator_Yaw"));
 	static FName Name_ControllerRotator_Pitch(TEXT("ControllerRotator_Pitch"));
 	static FName Name_CurrentLeanDirection(TEXT("CurrentLeanDirection"));
+	static FName Name_LastKillerPS(TEXT("LastKillerPS"));
+	static FName Name_bIsAiming(TEXT("bIsAiming"));
 	const bool bIsValid = true
 		&& Name_ClimbWarpTarget == ClassReps[(int32)ENetFields_Private::ClimbWarpTarget].Property->GetFName()
 		&& Name_ClimbTopTarget == ClassReps[(int32)ENetFields_Private::ClimbTopTarget].Property->GetFName()
 		&& Name_bIsClimbing == ClassReps[(int32)ENetFields_Private::bIsClimbing].Property->GetFName()
+		&& Name_bIsPunching == ClassReps[(int32)ENetFields_Private::bIsPunching].Property->GetFName()
+		&& Name_bIsHealing == ClassReps[(int32)ENetFields_Private::bIsHealing].Property->GetFName()
+		&& Name_bIsBeingRevived == ClassReps[(int32)ENetFields_Private::bIsBeingRevived].Property->GetFName()
 		&& Name_CharacterGait == ClassReps[(int32)ENetFields_Private::CharacterGait].Property->GetFName()
 		&& Name_CharacterStance == ClassReps[(int32)ENetFields_Private::CharacterStance].Property->GetFName()
 		&& Name_CharacterHeldSlot == ClassReps[(int32)ENetFields_Private::CharacterHeldSlot].Property->GetFName()
@@ -3011,7 +4029,9 @@ void APlayerCharacter::ValidateGeneratedRepEnums(const TArray<struct FRepRecord>
 		&& Name_LifeState == ClassReps[(int32)ENetFields_Private::LifeState].Property->GetFName()
 		&& Name_ControllerRotator_Yaw == ClassReps[(int32)ENetFields_Private::ControllerRotator_Yaw].Property->GetFName()
 		&& Name_ControllerRotator_Pitch == ClassReps[(int32)ENetFields_Private::ControllerRotator_Pitch].Property->GetFName()
-		&& Name_CurrentLeanDirection == ClassReps[(int32)ENetFields_Private::CurrentLeanDirection].Property->GetFName();
+		&& Name_CurrentLeanDirection == ClassReps[(int32)ENetFields_Private::CurrentLeanDirection].Property->GetFName()
+		&& Name_LastKillerPS == ClassReps[(int32)ENetFields_Private::LastKillerPS].Property->GetFName()
+		&& Name_bIsAiming == ClassReps[(int32)ENetFields_Private::bIsAiming].Property->GetFName();
 	checkf(bIsValid, TEXT("UHT Generated Rep Indices do not match runtime populated Rep Indices for properties in APlayerCharacter"));
 }
 #endif
@@ -3023,10 +4043,10 @@ APlayerCharacter::~APlayerCharacter() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Character_PlayerCharacter_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_APlayerCharacter, APlayerCharacter::StaticClass, TEXT("APlayerCharacter"), &Z_Registration_Info_UClass_APlayerCharacter, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(APlayerCharacter), 1733018551U) },
+		{ Z_Construct_UClass_APlayerCharacter, APlayerCharacter::StaticClass, TEXT("APlayerCharacter"), &Z_Registration_Info_UClass_APlayerCharacter, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(APlayerCharacter), 180430836U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Character_PlayerCharacter_h__Script_PUBG_274583215(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Character_PlayerCharacter_h__Script_PUBG_1180802925(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Character_PlayerCharacter_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Character_PlayerCharacter_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

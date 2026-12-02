@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 #include "CommonActivatableWidget/ActivatableWidget_ThrowableDetail.h"
 
@@ -14,6 +14,7 @@
 #include "Object/BackpackItemDefinition.h"
 #include "Object/BackpackItemFragment_Preview.h"
 #include "Object/BackpackItemInstance.h"
+#include "PlayerController/GlobalPlayerController.h"
 #include "PlayerState/GlobalPlayerState.h"
 #include "UserWidget/UserWidget_DragVisual.h"
 
@@ -33,10 +34,17 @@ void UActivatableWidget_ThrowableDetail::NativeConstruct()
 void UActivatableWidget_ThrowableDetail::InitThrowableDetail()
 {
 	ClearThrowableDetail();
-	
-	CachedComp = GetBackpackComp();
+
+	UBackpackManagerComponent* NewComp = GetBackpackComp();
+	if (CachedComp && CachedComp != NewComp)
+	{
+		CachedComp->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_ThrowableDetail::OnInventoryChangedHandler);
+	}
+	CachedComp = NewComp;
 	if (CachedComp)
 	{
+
+		CachedComp->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_ThrowableDetail::OnInventoryChangedHandler);
 		CachedComp->OnInventoryChanged.AddDynamic(this, &UActivatableWidget_ThrowableDetail::OnInventoryChangedHandler);
 	}
 	OnInventoryChangedHandler();
@@ -49,7 +57,7 @@ void UActivatableWidget_ThrowableDetail::NativeDestruct()
 		PreviewActor->Destroy();
 		PreviewActor = nullptr;
 	}
-	
+
 	if (CachedComp)
 	{
 		CachedComp->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_ThrowableDetail::OnInventoryChangedHandler);
@@ -64,9 +72,9 @@ void UActivatableWidget_ThrowableDetail::OnInventoryChangedHandler()
 	{
 		int32 RealIndex = SlotIndex - 1;
 		UBackpackItemInstance* Item = CachedComp->GetWeaponSlotItem(RealIndex);
-		
+
 		if (Item == CachedItemInstance) return;
-		
+
 		CachedItemInstance = Item;
 
 		if (Item)
@@ -84,7 +92,17 @@ UBackpackManagerComponent* UActivatableWidget_ThrowableDetail::GetBackpackComp()
 {
 	if (APlayerController* PC = GetOwningPlayer())
 	{
-		if (AGlobalPlayerState* PS = PC->GetPlayerState<AGlobalPlayerState>())
+
+		AGlobalPlayerState* PS = nullptr;
+		if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(PC))
+		{
+			PS = GPC->GetViewedPlayerState();
+		}
+		else
+		{
+			PS = PC->GetPlayerState<AGlobalPlayerState>();
+		}
+		if (PS)
 		{
 			return PS->FindComponentByClass<UBackpackManagerComponent>();
 		}
@@ -98,6 +116,28 @@ FReply UActivatableWidget_ThrowableDetail::NativeOnMouseButtonDown(const FGeomet
 	{
 		return FReply::Handled().DetectDrag(TakeWidget(), EKeys::LeftMouseButton);
 	}
+
+	if (InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton)
+	{
+		UBackpackManagerComponent* Comp = CachedComp ? CachedComp.Get() : GetBackpackComp();
+		if (Comp)
+		{
+			const int32 RealIndex = SlotIndex - 1;
+			if (Comp->GetWeaponSlotItem(RealIndex))
+			{
+				if (RealIndex == 3 || RealIndex == 4)
+				{
+					Comp->Server_UnequipWeaponSlotToBackpack(RealIndex);
+				}
+				else
+				{
+					Comp->Server_DropWeaponSlot(RealIndex);
+				}
+			}
+		}
+		return FReply::Handled();
+	}
+
 	return Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
 }
 
@@ -118,7 +158,7 @@ void UActivatableWidget_ThrowableDetail::NativeOnDragDetected(const FGeometry& I
 		DragOp->DragSource = EBackpackDragSource::Equipment;
 		DragOp->SourceWeaponSlotIndex = RealIndex;
 		DragOp->SourceEquipmentSlot = EEquipmentSlot::None;
-		
+
 		if (DragVisualClass)
 		{
 			UUserWidget_DragVisual* DragWidget = CreateWidget<UUserWidget_DragVisual>(GetOwningPlayer(), DragVisualClass);
@@ -156,7 +196,7 @@ void UActivatableWidget_ThrowableDetail::SetupThrowableDetail(UBackpackItemInsta
 	}
 
 	if (Border_SlotFrame) Border_SlotFrame->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
-	
+
 	UBackpackItemFragment_Preview* PreviewFrag = Cast<UBackpackItemFragment_Preview>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(ItemInstance->Definition->GetClass(), UBackpackItemFragment_Preview::StaticClass()));
 
 	if (PreviewFrag && PreviewFrag->PreviewMesh)
@@ -165,7 +205,7 @@ void UActivatableWidget_ThrowableDetail::SetupThrowableDetail(UBackpackItemInsta
 		{
 			FActorSpawnParameters Params;
 			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-			
+
 			PreviewActor = GetWorld()->SpawnActor<AWeaponPreview>(PreviewActorClass, FVector(0, 0, -10000), FRotator::ZeroRotator, Params);
 		}
 
@@ -175,7 +215,7 @@ void UActivatableWidget_ThrowableDetail::SetupThrowableDetail(UBackpackItemInsta
 			PreviewActor->SetPreviewMesh(PreviewFrag->PreviewMesh, PreviewFrag->PreviewTransform);
 			PreviewActor->RefreshPreview();
 		}
-			
+
 		Image_Render->SetBrushFromMaterial(PreviewMaterialBase);
 	}
 
@@ -196,6 +236,6 @@ void UActivatableWidget_ThrowableDetail::ClearThrowableDetail()
 	if (Border_SlotFrame) Border_SlotFrame->SetVisibility(ESlateVisibility::Collapsed);
 	if (TextBlock_WeaponName) TextBlock_WeaponName->SetText(FText::GetEmpty());
 	if (TextBlock_Slot) TextBlock_Slot->SetText(FText::GetEmpty());
-	
-	CachedItemInstance = nullptr; 
+
+	CachedItemInstance = nullptr;
 }

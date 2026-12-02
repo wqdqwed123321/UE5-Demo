@@ -70,9 +70,6 @@ struct Z_Construct_UClass_UBackpackItemFragment_Weapon_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "Object/BackpackItemFragment_Weapon.h" },
 		{ "ModuleRelativePath", "Public/Object/BackpackItemFragment_Weapon.h" },
 	};
@@ -407,10 +404,10 @@ UBackpackItemFragment_Weapon::~UBackpackItemFragment_Weapon() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Weapon_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UBackpackItemFragment_Weapon, UBackpackItemFragment_Weapon::StaticClass, TEXT("UBackpackItemFragment_Weapon"), &Z_Registration_Info_UClass_UBackpackItemFragment_Weapon, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemFragment_Weapon), 3339749797U) },
+		{ Z_Construct_UClass_UBackpackItemFragment_Weapon, UBackpackItemFragment_Weapon::StaticClass, TEXT("UBackpackItemFragment_Weapon"), &Z_Registration_Info_UClass_UBackpackItemFragment_Weapon, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemFragment_Weapon), 264179075U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Weapon_h__Script_PUBG_451893337(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Weapon_h__Script_PUBG_2188799259(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Weapon_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Weapon_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

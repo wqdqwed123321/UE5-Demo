@@ -16,8 +16,36 @@
 
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
+// ********** Begin ScriptStruct FMapMarkerInfo ****************************************************
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_187_GENERATED_BODY \
+	friend struct Z_Construct_UScriptStruct_FMapMarkerInfo_Statics; \
+	PUBG_API static class UScriptStruct* StaticStruct();
+
+
+struct FMapMarkerInfo;
+// ********** End ScriptStruct FMapMarkerInfo ******************************************************
+
+// ********** Begin ScriptStruct FLootTableRow *****************************************************
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_202_GENERATED_BODY \
+	friend struct Z_Construct_UScriptStruct_FLootTableRow_Statics; \
+	PUBG_API static class UScriptStruct* StaticStruct(); \
+	typedef FTableRowBase Super;
+
+
+struct FLootTableRow;
+// ********** End ScriptStruct FLootTableRow *******************************************************
+
+// ********** Begin ScriptStruct FZonePhaseInfo ****************************************************
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_231_GENERATED_BODY \
+	friend struct Z_Construct_UScriptStruct_FZonePhaseInfo_Statics; \
+	PUBG_API static class UScriptStruct* StaticStruct();
+
+
+struct FZonePhaseInfo;
+// ********** End ScriptStruct FZonePhaseInfo ******************************************************
+
 // ********** Begin ScriptStruct FItemAttribute ****************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_170_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_249_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FItemAttribute_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -26,7 +54,7 @@ struct FItemAttribute;
 // ********** End ScriptStruct FItemAttribute ******************************************************
 
 // ********** Begin ScriptStruct FItemAttachment ***************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_182_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_261_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FItemAttachment_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -35,7 +63,7 @@ struct FItemAttachment;
 // ********** End ScriptStruct FItemAttachment *****************************************************
 
 // ********** Begin ScriptStruct FRecoilSettings ***************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_194_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_273_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FRecoilSettings_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -44,7 +72,7 @@ struct FRecoilSettings;
 // ********** End ScriptStruct FRecoilSettings *****************************************************
 
 // ********** Begin ScriptStruct FSpreadSettings ***************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_233_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_312_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FSpreadSettings_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -53,7 +81,7 @@ struct FSpreadSettings;
 // ********** End ScriptStruct FSpreadSettings *****************************************************
 
 // ********** Begin ScriptStruct FCharacterDirectionAnimations *************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_272_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_351_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FCharacterDirectionAnimations_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -62,7 +90,7 @@ struct FCharacterDirectionAnimations;
 // ********** End ScriptStruct FCharacterDirectionAnimations ***************************************
 
 // ********** Begin ScriptStruct FCharacterTurnAngleAnimations *************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_290_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_369_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FCharacterTurnAngleAnimations_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -71,7 +99,7 @@ struct FCharacterTurnAngleAnimations;
 // ********** End ScriptStruct FCharacterTurnAngleAnimations ***************************************
 
 // ********** Begin ScriptStruct FCharacterGaitSettings ********************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_302_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_381_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FCharacterGaitSettings_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct(); \
 	typedef FTableRowBase Super;
@@ -81,7 +109,7 @@ struct FCharacterGaitSettings;
 // ********** End ScriptStruct FCharacterGaitSettings **********************************************
 
 // ********** Begin ScriptStruct FTPPCameraSettings ************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_311_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_390_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FTPPCameraSettings_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct(); \
 	typedef FTableRowBase Super;
@@ -114,6 +142,28 @@ enum class ECharacterStance : uint8;
 template<> struct TIsUEnumClass<ECharacterStance> { enum { Value = true }; };
 template<> PUBG_API UEnum* StaticEnum<ECharacterStance>();
 // ********** End Enum ECharacterStance ************************************************************
+
+// ********** Begin Enum EInputMethod **************************************************************
+#define FOREACH_ENUM_EINPUTMETHOD(op) \
+	op(EInputMethod::Toggle) \
+	op(EInputMethod::Hold) 
+
+enum class EInputMethod : uint8;
+template<> struct TIsUEnumClass<EInputMethod> { enum { Value = true }; };
+template<> PUBG_API UEnum* StaticEnum<EInputMethod>();
+// ********** End Enum EInputMethod ****************************************************************
+
+// ********** Begin Enum EToggleableInputAction ****************************************************
+#define FOREACH_ENUM_ETOGGLEABLEINPUTACTION(op) \
+	op(EToggleableInputAction::Lean) \
+	op(EToggleableInputAction::Aim) \
+	op(EToggleableInputAction::Crouch) \
+	op(EToggleableInputAction::Sprint) 
+
+enum class EToggleableInputAction : uint8;
+template<> struct TIsUEnumClass<EToggleableInputAction> { enum { Value = true }; };
+template<> PUBG_API UEnum* StaticEnum<EToggleableInputAction>();
+// ********** End Enum EToggleableInputAction ******************************************************
 
 // ********** Begin Enum ECharacterGait ************************************************************
 #define FOREACH_ENUM_ECHARACTERGAIT(op) \
@@ -301,5 +351,16 @@ enum class EKillMessageRole : uint8;
 template<> struct TIsUEnumClass<EKillMessageRole> { enum { Value = true }; };
 template<> PUBG_API UEnum* StaticEnum<EKillMessageRole>();
 // ********** End Enum EKillMessageRole ************************************************************
+
+// ********** Begin Enum EZoneState ****************************************************************
+#define FOREACH_ENUM_EZONESTATE(op) \
+	op(EZoneState::Waiting) \
+	op(EZoneState::Shrinking) \
+	op(EZoneState::Finished) 
+
+enum class EZoneState : uint8;
+template<> struct TIsUEnumClass<EZoneState> { enum { Value = true }; };
+template<> PUBG_API UEnum* StaticEnum<EZoneState>();
+// ********** End Enum EZoneState ******************************************************************
 
 PRAGMA_ENABLE_DEPRECATION_WARNINGS

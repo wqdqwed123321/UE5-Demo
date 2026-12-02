@@ -1,15 +1,14 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
-
 #include "CommonActivatableWidget/ActivatableWidget_BackpackList.h"
 
 #include "Object/BackpackItemInstance.h"
 #include "CommonListView.h"
 #include "Actor/PickupItem.h"
+#include "Actor/DeathBox.h"
 #include "ActorComponent/BackpackManagerComponent.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "CommonUserWidget/CommonUserWidget_BackpackItem.h"
 #include "DragDropOperation/BackpackDragDropOperation.h"
+#include "PlayerController/GlobalPlayerController.h"
 #include "PlayerState/GlobalPlayerState.h"
 
 void UActivatableWidget_BackpackList::NativeDestruct()
@@ -19,9 +18,10 @@ void UActivatableWidget_BackpackList::NativeDestruct()
 		CachedManager->OnEnterPickupRange.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnPickupRangeChanged);
 		CachedManager->OnLeavePickupRange.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnPickupRangeChanged);
 		CachedManager->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnInventoryChangedCallback);
+		CachedManager->OnNearbyContainerChanged.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnContainerRangeChanged);
 		CachedManager = nullptr;
 	}
-	
+
 	Super::NativeDestruct();
 }
 
@@ -29,10 +29,15 @@ bool UActivatableWidget_BackpackList::NativeOnDragOver(const FGeometry& InGeomet
 	const FDragDropEvent& InDragDropEvent, UDragDropOperation* InOperation)
 {
 	Super::NativeOnDragOver(InGeometry, InDragDropEvent, InOperation);
-	
+
+	if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(GetOwningPlayer()))
+	{
+		if (GPC->IsSpectating()) return false;
+	}
+
 	UBackpackDragDropOperation* DragOp = Cast<UBackpackDragDropOperation>(InOperation);
 	if (!DragOp || !DragOp->Payload) return false;
-	
+
 	if (BackpackListMode == EBackpackListMode::Nearby)
 	{
 		return DragOp->DragSource == EBackpackDragSource::Backpack || DragOp->DragSource == EBackpackDragSource::Equipment;
@@ -50,6 +55,11 @@ bool UActivatableWidget_BackpackList::NativeOnDrop(const FGeometry& InGeometry, 
 {
 	bool bHandled = false;
 
+	if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(GetOwningPlayer()))
+	{
+		if (GPC->IsSpectating()) return false;
+	}
+
 	UBackpackDragDropOperation* DragOp = Cast<UBackpackDragDropOperation>(InOperation);
 	if (DragOp && CachedManager)
 	{
@@ -60,6 +70,14 @@ bool UActivatableWidget_BackpackList::NativeOnDrop(const FGeometry& InGeometry, 
 			{
 				CachedManager->Server_PickupItem(GroundItem);
 				bHandled = true;
+			}
+			else if (UBackpackItemInstance* BoxItem = Cast<UBackpackItemInstance>(DragOp->Payload))
+			{
+				if (BoxItem->OwningContainer)
+				{
+					CachedManager->Server_PickupFromBox(Cast<ADeathBox>(BoxItem->OwningContainer), BoxItem);
+					bHandled = true;
+				}
 			}
 		}
 
@@ -106,7 +124,7 @@ bool UActivatableWidget_BackpackList::NativeOnDrop(const FGeometry& InGeometry, 
 			}
 		}
 	}
-	
+
 	if (bHandled)
 	{
 		UWidgetBlueprintLibrary::SetFocusToGameViewport();
@@ -118,9 +136,9 @@ bool UActivatableWidget_BackpackList::NativeOnDrop(const FGeometry& InGeometry, 
 void UActivatableWidget_BackpackList::SetupBackpackList(const TArray<UObject*>& Items)
 {
 	if (!CommonListView_InventoryItems) return;
-	
+
 	TArray<UObject*> CurrentItems = CommonListView_InventoryItems->GetListItems();
-	
+
 	bool bIsSameArray = (CurrentItems.Num() == Items.Num());
 	if (bIsSameArray)
 	{
@@ -133,7 +151,7 @@ void UActivatableWidget_BackpackList::SetupBackpackList(const TArray<UObject*>& 
 			}
 		}
 	}
-	
+
 	if (bIsSameArray)
 	{
 		TArray<UUserWidget*> DisplayedWidgets = CommonListView_InventoryItems->GetDisplayedEntryWidgets();
@@ -156,16 +174,39 @@ void UActivatableWidget_BackpackList::InitBackpackList()
 	APlayerController* PC = GetOwningPlayer();
 	if (!PC) return;
 
-	AGlobalPlayerState* PS = PC->GetPlayerState<AGlobalPlayerState>();
+	AGlobalPlayerState* PS = nullptr;
+	if (const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(PC))
+	{
+		PS = GPC->GetViewedPlayerState();
+	}
+	else
+	{
+		PS = PC->GetPlayerState<AGlobalPlayerState>();
+	}
 	if (!PS) return;
 
-	CachedManager = PS->FindComponentByClass<UBackpackManagerComponent>();
+	UBackpackManagerComponent* NewManager = PS->FindComponentByClass<UBackpackManagerComponent>();
+	if (CachedManager && CachedManager != NewManager)
+	{
+		CachedManager->OnEnterPickupRange.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnPickupRangeChanged);
+		CachedManager->OnLeavePickupRange.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnPickupRangeChanged);
+		CachedManager->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnInventoryChangedCallback);
+		CachedManager->OnNearbyContainerChanged.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnContainerRangeChanged);
+	}
+	CachedManager = NewManager;
 	if (CachedManager)
 	{
+
+		CachedManager->OnEnterPickupRange.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnPickupRangeChanged);
+		CachedManager->OnLeavePickupRange.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnPickupRangeChanged);
+		CachedManager->OnInventoryChanged.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnInventoryChangedCallback);
+		CachedManager->OnNearbyContainerChanged.RemoveDynamic(this, &UActivatableWidget_BackpackList::OnContainerRangeChanged);
+
 		CachedManager->OnEnterPickupRange.AddDynamic(this, &UActivatableWidget_BackpackList::OnPickupRangeChanged);
 		CachedManager->OnLeavePickupRange.AddDynamic(this, &UActivatableWidget_BackpackList::OnPickupRangeChanged);
 		CachedManager->OnInventoryChanged.AddDynamic(this, &UActivatableWidget_BackpackList::OnInventoryChangedCallback);
-		
+		CachedManager->OnNearbyContainerChanged.AddDynamic(this, &UActivatableWidget_BackpackList::OnContainerRangeChanged);
+
 		RefreshList();
 	}
 }
@@ -183,6 +224,11 @@ void UActivatableWidget_BackpackList::OnInventoryChangedCallback()
 	}
 }
 
+void UActivatableWidget_BackpackList::OnContainerRangeChanged()
+{
+	RefreshList();
+}
+
 void UActivatableWidget_BackpackList::RefreshList()
 {
 	if (!CachedManager) return;
@@ -198,6 +244,14 @@ void UActivatableWidget_BackpackList::RefreshList()
 			{
 				if (IsValid(Item)) ListItems.Add(Item);
 			}
+			for (ADeathBox* Box : CachedManager->GetNearbyDeathBoxes())
+			{
+				if (!IsValid(Box)) continue;
+				for (UBackpackItemInstance* BoxItem : Box->GetContainedItems())
+				{
+					if (BoxItem && BoxItem->Definition) ListItems.Add(BoxItem);
+				}
+			}
 			break;
 		}
 	case EBackpackListMode::Inventory:
@@ -205,7 +259,7 @@ void UActivatableWidget_BackpackList::RefreshList()
 			TArray<UBackpackItemInstance*> InventoryItems = CachedManager->GetBackpackItems();
 			for (UBackpackItemInstance* Item : InventoryItems)
 			{
-				if (Item && Item->Definition) 
+				if (Item && Item->Definition)
 				{
 					ListItems.Add(Item);
 				}
@@ -213,6 +267,9 @@ void UActivatableWidget_BackpackList::RefreshList()
 			break;
 		}
 	}
-	
+
 	SetupBackpackList(ListItems);
+
+	UE_LOG(LogTemp, Warning, TEXT("PUBGNearby: RefreshList mode=%d items=%d"),
+		static_cast<int32>(BackpackListMode), ListItems.Num());
 }

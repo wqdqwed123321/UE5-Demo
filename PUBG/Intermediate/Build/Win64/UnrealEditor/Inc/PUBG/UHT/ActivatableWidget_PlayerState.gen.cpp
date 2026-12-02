@@ -18,6 +18,7 @@ PUBG_API UClass* Z_Construct_UClass_UActivatableWidget_PlayerState_NoRegister();
 PUBG_API UClass* Z_Construct_UClass_UBackpackManagerComponent_NoRegister();
 PUBG_API UClass* Z_Construct_UClass_UBaseCommonActivatableWidget();
 PUBG_API UClass* Z_Construct_UClass_UCharacterAbilitySystemComponent_NoRegister();
+PUBG_API UClass* Z_Construct_UClass_UMatchPhaseWidget_NoRegister();
 UMG_API UClass* Z_Construct_UClass_UImage_NoRegister();
 UMG_API UClass* Z_Construct_UClass_UProgressBar_NoRegister();
 UMG_API UClass* Z_Construct_UClass_USizeBox_NoRegister();
@@ -212,6 +213,41 @@ struct Z_Construct_UClass_UActivatableWidget_PlayerState_Statics
 		{ "IncludePath", "CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
 		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SizeBox_Health_MetaData[] = {
+		{ "BindWidget", "" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Image_Health_MetaData[] = {
+		{ "BindWidget", "" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SizeBox_Lung_MetaData[] = {
+		{ "BindWidget", "" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Image_Lung_MetaData[] = {
+		{ "BindWidget", "" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SizeBox_Helmet_MetaData[] = {
+		{ "BindWidget", "" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SizeBox_Armor_MetaData[] = {
+		{ "BindWidget", "" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Image_Back_MetaData[] = {
+		{ "BindWidget", "" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TextBlock_CurrentNumber_MetaData[] = {
 		{ "BindWidget", "" },
 		{ "EditInline", "true" },
@@ -359,6 +395,13 @@ struct Z_Construct_UClass_UActivatableWidget_PlayerState_Statics
 		{ "ModuleRelativePath", "Public/CommonActivatableWidget/ActivatableWidget_PlayerState.h" },
 	};
 #endif // WITH_METADATA
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_SizeBox_Health;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_Image_Health;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_SizeBox_Lung;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_Image_Lung;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_SizeBox_Helmet;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_SizeBox_Armor;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_Image_Back;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_TextBlock_CurrentNumber;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_TextBlock_BackNumber;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_Image_FireMode;
@@ -399,11 +442,19 @@ struct Z_Construct_UClass_UActivatableWidget_PlayerState_Statics
 		{ &Z_Construct_UFunction_UActivatableWidget_PlayerState_OnInventoryChanged, "OnInventoryChanged" }, // 999837120
 	};
 	static_assert(UE_ARRAY_COUNT(FuncInfo) < 2048);
+	static const UECodeGen_Private::FImplementedInterfaceParams InterfaceParams[];
 	static constexpr FCppClassTypeInfoStatic StaticCppClassTypeInfo = {
 		TCppClassTypeTraits<UActivatableWidget_PlayerState>::IsAbstract,
 	};
 	static const UECodeGen_Private::FClassParams ClassParams;
 };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_SizeBox_Health = { "SizeBox_Health", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, SizeBox_Health), Z_Construct_UClass_USizeBox_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SizeBox_Health_MetaData), NewProp_SizeBox_Health_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_Image_Health = { "Image_Health", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, Image_Health), Z_Construct_UClass_UImage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Image_Health_MetaData), NewProp_Image_Health_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_SizeBox_Lung = { "SizeBox_Lung", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, SizeBox_Lung), Z_Construct_UClass_USizeBox_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SizeBox_Lung_MetaData), NewProp_SizeBox_Lung_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_Image_Lung = { "Image_Lung", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, Image_Lung), Z_Construct_UClass_UImage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Image_Lung_MetaData), NewProp_Image_Lung_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_SizeBox_Helmet = { "SizeBox_Helmet", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, SizeBox_Helmet), Z_Construct_UClass_USizeBox_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SizeBox_Helmet_MetaData), NewProp_SizeBox_Helmet_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_SizeBox_Armor = { "SizeBox_Armor", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, SizeBox_Armor), Z_Construct_UClass_USizeBox_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SizeBox_Armor_MetaData), NewProp_SizeBox_Armor_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_Image_Back = { "Image_Back", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, Image_Back), Z_Construct_UClass_UImage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Image_Back_MetaData), NewProp_Image_Back_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_TextBlock_CurrentNumber = { "TextBlock_CurrentNumber", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, TextBlock_CurrentNumber), Z_Construct_UClass_UTextBlock_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TextBlock_CurrentNumber_MetaData), NewProp_TextBlock_CurrentNumber_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_TextBlock_BackNumber = { "TextBlock_BackNumber", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, TextBlock_BackNumber), Z_Construct_UClass_UTextBlock_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TextBlock_BackNumber_MetaData), NewProp_TextBlock_BackNumber_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_Image_FireMode = { "Image_FireMode", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, Image_FireMode), Z_Construct_UClass_UImage_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Image_FireMode_MetaData), NewProp_Image_FireMode_MetaData) };
@@ -436,6 +487,13 @@ const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_UActivatableWid
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_CachedBackpackComp = { "CachedBackpackComp", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, CachedBackpackComp), Z_Construct_UClass_UBackpackManagerComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CachedBackpackComp_MetaData), NewProp_CachedBackpackComp_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_CachedASC = { "CachedASC", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UActivatableWidget_PlayerState, CachedASC), Z_Construct_UClass_UCharacterAbilitySystemComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CachedASC_MetaData), NewProp_CachedASC_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_SizeBox_Health,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_Image_Health,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_SizeBox_Lung,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_Image_Lung,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_SizeBox_Helmet,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_SizeBox_Armor,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_Image_Back,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_TextBlock_CurrentNumber,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_TextBlock_BackNumber,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::NewProp_Image_FireMode,
@@ -474,6 +532,9 @@ UObject* (*const Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::Depe
 	(UObject* (*)())Z_Construct_UPackage__Script_PUBG,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::DependentSingletons) < 16);
+const UECodeGen_Private::FImplementedInterfaceParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::InterfaceParams[] = {
+	{ Z_Construct_UClass_UMatchPhaseWidget_NoRegister, (int32)VTABLE_OFFSET(UActivatableWidget_PlayerState, IMatchPhaseWidget), false },  // 992668553
+};
 const UECodeGen_Private::FClassParams Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::ClassParams = {
 	&UActivatableWidget_PlayerState::StaticClass,
 	nullptr,
@@ -481,11 +542,11 @@ const UECodeGen_Private::FClassParams Z_Construct_UClass_UActivatableWidget_Play
 	DependentSingletons,
 	FuncInfo,
 	Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::PropPointers,
-	nullptr,
+	InterfaceParams,
 	UE_ARRAY_COUNT(DependentSingletons),
 	UE_ARRAY_COUNT(FuncInfo),
 	UE_ARRAY_COUNT(Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::PropPointers),
-	0,
+	UE_ARRAY_COUNT(InterfaceParams),
 	0x00B010A0u,
 	METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::Class_MetaDataParams), Z_Construct_UClass_UActivatableWidget_PlayerState_Statics::Class_MetaDataParams)
 };
@@ -506,10 +567,10 @@ UActivatableWidget_PlayerState::~UActivatableWidget_PlayerState() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UActivatableWidget_PlayerState, UActivatableWidget_PlayerState::StaticClass, TEXT("UActivatableWidget_PlayerState"), &Z_Registration_Info_UClass_UActivatableWidget_PlayerState, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_PlayerState), 1650111406U) },
+		{ Z_Construct_UClass_UActivatableWidget_PlayerState, UActivatableWidget_PlayerState::StaticClass, TEXT("UActivatableWidget_PlayerState"), &Z_Registration_Info_UClass_UActivatableWidget_PlayerState, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UActivatableWidget_PlayerState), 889397633U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h__Script_PUBG_2017091175(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h__Script_PUBG_3154657759(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_ActivatableWidget_PlayerState_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

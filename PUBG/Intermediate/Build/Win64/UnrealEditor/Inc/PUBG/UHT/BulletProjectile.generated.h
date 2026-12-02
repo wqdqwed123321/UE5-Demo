@@ -21,13 +21,13 @@ class UPrimitiveComponent;
 struct FHitResult;
 
 // ********** Begin Class ABulletProjectile ********************************************************
-#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_17_RPC_WRAPPERS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_18_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execHandleHit);
 
 
 PUBG_API UClass* Z_Construct_UClass_ABulletProjectile_NoRegister();
 
-#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_17_INCLASS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_18_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesABulletProjectile(); \
 	friend struct Z_Construct_UClass_ABulletProjectile_Statics; \
@@ -38,7 +38,7 @@ public: \
 	DECLARE_SERIALIZER(ABulletProjectile)
 
 
-#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_17_ENHANCED_CONSTRUCTORS \
+#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_18_ENHANCED_CONSTRUCTORS \
 	/** Deleted move- and copy-constructors, should never be used */ \
 	ABulletProjectile(ABulletProjectile&&) = delete; \
 	ABulletProjectile(const ABulletProjectile&) = delete; \
@@ -48,13 +48,13 @@ public: \
 	NO_API virtual ~ABulletProjectile();
 
 
-#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_14_PROLOG
-#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_17_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_15_PROLOG
+#define FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_18_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_17_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_17_INCLASS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_17_ENHANCED_CONSTRUCTORS \
+	FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_18_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_18_INCLASS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_Actor_BulletProjectile_h_18_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

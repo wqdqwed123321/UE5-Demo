@@ -1,15 +1,23 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "AbilitySystemComponent/CharacterAbilitySystemComponent.h"
 
 UCharacterAbilitySystemComponent::UCharacterAbilitySystemComponent()
 {
-	
+
 }
 
 void UCharacterAbilitySystemComponent::ApplyAbilities()
 {
+	if (bAbilitiesGranted) return;
+
+	if (!IsOwnerActorAuthoritative())
+	{
+		return;
+	}
+
+	bAbilitiesGranted = true;
+
 	for (const TSubclassOf<UGameplayAbility>& Ability : Abilities)
 	{
 		if (!Ability) continue;

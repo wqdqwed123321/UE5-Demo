@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "CommonActivatableWidget/ActivatableWidget_AttachmentSlot.h"
 
 #include "Actor/PickupItem.h"
@@ -18,7 +17,7 @@
 void UActivatableWidget_AttachmentSlot::SetOwningWeapon(UBackpackItemInstance* InWeapon)
 {
 	CachedWeapon = InWeapon;
-	
+
 	if (!CachedWeapon)
 	{
 		SetupAttachmentSlot(nullptr);
@@ -27,7 +26,7 @@ void UActivatableWidget_AttachmentSlot::SetOwningWeapon(UBackpackItemInstance* I
 	}
 
 	UBackpackItemInstance* FoundItem = nullptr;
-	
+
 	for (int32 i = 0; i < CachedWeapon->ItemAttachments.Num(); ++i)
 	{
 		if (CachedWeapon->ItemAttachments[i].Slot == AttachmentSlot)
@@ -62,14 +61,14 @@ void UActivatableWidget_AttachmentSlot::SetOwningWeapon(UBackpackItemInstance* I
 	{
 		RetryCount = 0;
 	}
-	
+
 	SetupAttachmentSlot(FoundItem);
 }
 
 void UActivatableWidget_AttachmentSlot::SetupAttachmentSlot(UBackpackItemInstance* AttachmentItem)
 {
 	if (!Image_PartPicture) return;
-	
+
 	if (AttachmentItem && AttachmentItem->Definition && AttachmentItem->Definition->Icon)
 	{
 		Image_PartPicture->SetBrushFromTexture(AttachmentItem->Definition->Icon);
@@ -78,7 +77,7 @@ void UActivatableWidget_AttachmentSlot::SetupAttachmentSlot(UBackpackItemInstanc
 	else
 	{
 		Image_PartPicture->SetBrushFromTexture(nullptr);
-		Image_PartPicture->SetColorAndOpacity(FLinearColor(1.f, 1.f, 1.f, 0.f)); 
+		Image_PartPicture->SetColorAndOpacity(FLinearColor(1.f, 1.f, 1.f, 0.f));
 	}
 
 	if (ActiveTooltip)
@@ -101,13 +100,32 @@ FReply UActivatableWidget_AttachmentSlot::NativeOnMouseButtonDown(const FGeometr
 	{
 		return FReply::Handled().DetectDrag(TakeWidget(), EKeys::LeftMouseButton);
 	}
+
+	if (InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton)
+	{
+		if (CachedWeapon && CachedWeapon->GetItemAttachment(AttachmentSlot))
+		{
+			if (APlayerController* PC = GetOwningPlayer())
+			{
+				if (AGlobalPlayerState* PS = PC->GetPlayerState<AGlobalPlayerState>())
+				{
+					if (UBackpackManagerComponent* Comp = PS->FindComponentByClass<UBackpackManagerComponent>())
+					{
+						Comp->Server_UnequipAttachmentPreferBackpack(CachedWeapon, AttachmentSlot);
+					}
+				}
+			}
+		}
+		return FReply::Handled();
+	}
+
 	return Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
 }
 
 void UActivatableWidget_AttachmentSlot::NativeOnDragDetected(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent, UDragDropOperation*& OutOperation)
 {
 	Super::NativeOnDragDetected(InGeometry, InMouseEvent, OutOperation);
-	
+
 	if (!CachedWeapon) return;
 
 	UBackpackItemInstance* Item = CachedWeapon->GetItemAttachment(AttachmentSlot);
@@ -119,9 +137,9 @@ void UActivatableWidget_AttachmentSlot::NativeOnDragDetected(const FGeometry& In
 		DragOp->Payload = Item;
 		DragOp->DragSource = EBackpackDragSource::Equipment;
 		DragOp->SourceEquipmentSlot = EEquipmentSlot::None;
-		DragOp->SourceWeapon = CachedWeapon; 
-		DragOp->SourceAttachmentSlot = AttachmentSlot; 
-		
+		DragOp->SourceWeapon = CachedWeapon;
+		DragOp->SourceAttachmentSlot = AttachmentSlot;
+
 		if (DragVisualClass)
 		{
 			UUserWidget_DragVisual* DragWidget = CreateWidget<UUserWidget_DragVisual>(GetOwningPlayer(), DragVisualClass);
@@ -198,7 +216,7 @@ bool UActivatableWidget_AttachmentSlot::NativeOnDrop(const FGeometry& InGeometry
 void UActivatableWidget_AttachmentSlot::NativeConstruct()
 {
 	Super::NativeConstruct();
-	
+
 	if (TooltipClass)
 	{
 		ActiveTooltip = CreateWidget<UActivatableWidget_WeaponTooltip>(GetOwningPlayer(), TooltipClass);

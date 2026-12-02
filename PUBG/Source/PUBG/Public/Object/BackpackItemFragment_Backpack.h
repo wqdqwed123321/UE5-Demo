@@ -6,14 +6,11 @@
 #include "BackpackItemFragment.h"
 #include "BackpackItemFragment_Backpack.generated.h"
 
-/**
- * 
- */
 UCLASS()
 class PUBG_API UBackpackItemFragment_Backpack : public UBackpackItemFragment
 {
 	GENERATED_BODY()
-	
+
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float Capacity;

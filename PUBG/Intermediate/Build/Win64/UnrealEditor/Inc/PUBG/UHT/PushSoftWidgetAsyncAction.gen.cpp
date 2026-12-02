@@ -194,9 +194,6 @@ struct Z_Construct_UClass_UPushSoftWidgetAsyncAction_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "BlueprintAsyncActionBase/PushSoftWidgetAsyncAction.h" },
 		{ "ModuleRelativePath", "Public/BlueprintAsyncActionBase/PushSoftWidgetAsyncAction.h" },
 	};
@@ -264,10 +261,10 @@ UPushSoftWidgetAsyncAction::~UPushSoftWidgetAsyncAction() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_BlueprintAsyncActionBase_PushSoftWidgetAsyncAction_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UPushSoftWidgetAsyncAction, UPushSoftWidgetAsyncAction::StaticClass, TEXT("UPushSoftWidgetAsyncAction"), &Z_Registration_Info_UClass_UPushSoftWidgetAsyncAction, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UPushSoftWidgetAsyncAction), 3384311634U) },
+		{ Z_Construct_UClass_UPushSoftWidgetAsyncAction, UPushSoftWidgetAsyncAction::StaticClass, TEXT("UPushSoftWidgetAsyncAction"), &Z_Registration_Info_UClass_UPushSoftWidgetAsyncAction, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UPushSoftWidgetAsyncAction), 263554372U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_BlueprintAsyncActionBase_PushSoftWidgetAsyncAction_h__Script_PUBG_84432177(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_BlueprintAsyncActionBase_PushSoftWidgetAsyncAction_h__Script_PUBG_3149680601(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_BlueprintAsyncActionBase_PushSoftWidgetAsyncAction_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_BlueprintAsyncActionBase_PushSoftWidgetAsyncAction_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

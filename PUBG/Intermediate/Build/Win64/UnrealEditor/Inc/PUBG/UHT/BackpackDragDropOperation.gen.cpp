@@ -56,9 +56,6 @@ struct Z_Construct_UClass_UBackpackDragDropOperation_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "DragDropOperation/BackpackDragDropOperation.h" },
 		{ "ModuleRelativePath", "Public/DragDropOperation/BackpackDragDropOperation.h" },
 	};
@@ -116,10 +113,10 @@ UBackpackDragDropOperation::~UBackpackDragDropOperation() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_DragDropOperation_BackpackDragDropOperation_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UBackpackDragDropOperation, UBackpackDragDropOperation::StaticClass, TEXT("UBackpackDragDropOperation"), &Z_Registration_Info_UClass_UBackpackDragDropOperation, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackDragDropOperation), 260133599U) },
+		{ Z_Construct_UClass_UBackpackDragDropOperation, UBackpackDragDropOperation::StaticClass, TEXT("UBackpackDragDropOperation"), &Z_Registration_Info_UClass_UBackpackDragDropOperation, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackDragDropOperation), 1225930284U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_DragDropOperation_BackpackDragDropOperation_h__Script_PUBG_2428376356(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_DragDropOperation_BackpackDragDropOperation_h__Script_PUBG_605463730(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_DragDropOperation_BackpackDragDropOperation_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_DragDropOperation_BackpackDragDropOperation_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

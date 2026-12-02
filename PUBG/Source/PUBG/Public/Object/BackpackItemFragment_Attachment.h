@@ -7,14 +7,12 @@
 #include "BackpackItemFragment_Attachment.generated.h"
 
 enum class EAttachmentSlot : uint8;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UBackpackItemFragment_Attachment : public UBackpackItemFragment
 {
 	GENERATED_BODY()
-	
+
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	EAttachmentSlot TargetSlot;

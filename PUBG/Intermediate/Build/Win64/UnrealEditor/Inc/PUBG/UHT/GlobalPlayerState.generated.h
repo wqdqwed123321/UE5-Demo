@@ -17,11 +17,35 @@
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 enum class EKillFeedType : uint8;
+struct FGuid;
+
+// ********** Begin Delegate FOnPlayerReadyChanged *************************************************
+#define FID_PUBG_Source_PUBG_Public_PlayerState_GlobalPlayerState_h_17_DELEGATE \
+PUBG_API void FOnPlayerReadyChanged_DelegateWrapper(const FMulticastScriptDelegate& OnPlayerReadyChanged, bool bReady);
+
+
+// ********** End Delegate FOnPlayerReadyChanged ***************************************************
 
 // ********** Begin Class AGlobalPlayerState *******************************************************
 #define FID_PUBG_Source_PUBG_Public_PlayerState_GlobalPlayerState_h_22_RPC_WRAPPERS_NO_PURE_DECLS \
 	virtual void Multicast_KillFeed_Implementation(const FString& KillerName, const FString& VictimName, EKillFeedType FeedType); \
-	DECLARE_FUNCTION(execMulticast_KillFeed);
+	virtual void Multicast_SystemMessage_Implementation(const FString& Message); \
+	virtual void Multicast_ChatMessage_Implementation(const FString& SenderName, const FString& Message); \
+	virtual void Server_SendChatMessage_Implementation(const FString& Message); \
+	virtual void ServerSetPartyID_Implementation(FGuid const& InPartyID); \
+	virtual void ServerSetReady_Implementation(bool bNewReady); \
+	virtual void Server_ClearMapMarker_Implementation(); \
+	virtual void Server_SetMapMarker_Implementation(FVector const& InLocation); \
+	DECLARE_FUNCTION(execMulticast_KillFeed); \
+	DECLARE_FUNCTION(execOnRep_PartyID); \
+	DECLARE_FUNCTION(execOnRep_bReady); \
+	DECLARE_FUNCTION(execMulticast_SystemMessage); \
+	DECLARE_FUNCTION(execMulticast_ChatMessage); \
+	DECLARE_FUNCTION(execServer_SendChatMessage); \
+	DECLARE_FUNCTION(execServerSetPartyID); \
+	DECLARE_FUNCTION(execServerSetReady); \
+	DECLARE_FUNCTION(execServer_ClearMapMarker); \
+	DECLARE_FUNCTION(execServer_SetMapMarker);
 
 
 #define FID_PUBG_Source_PUBG_Public_PlayerState_GlobalPlayerState_h_22_CALLBACK_WRAPPERS
@@ -41,7 +65,11 @@ public: \
 	{ \
 		NETFIELD_REP_START=(uint16)((int32)Super::ENetFields_Private::NETFIELD_REP_END + (int32)1), \
 		TeamId=NETFIELD_REP_START, \
-		NETFIELD_REP_END=TeamId	}; \
+		bReady, \
+		bIsPartyLeader, \
+		PartyID, \
+		MapMarker, \
+		NETFIELD_REP_END=MapMarker	}; \
 	DECLARE_VALIDATE_GENERATED_REP_ENUMS(NO_API)
 
 

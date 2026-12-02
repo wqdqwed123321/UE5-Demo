@@ -11,7 +11,7 @@ USTRUCT(BlueprintType)
 struct FBackpackSlotData : public FFastArraySerializerItem
 {
 	GENERATED_BODY()
-	
+
 	UPROPERTY()
 	TObjectPtr<UBackpackItemInstance> ItemInstance = nullptr;
 
@@ -27,7 +27,7 @@ struct FBackpackArrayData : public FFastArraySerializer
 
 	UPROPERTY()
 	TArray<FBackpackSlotData> Entries;
-	
+
 	UPROPERTY(NotReplicated)
 	TObjectPtr<UBackpackManagerComponent> OwnerComponent = nullptr;
 

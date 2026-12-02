@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "CommonActivatableWidget/ActivatableWidget_KillFeed.h"
 
 #include "CommonListView.h"
@@ -10,7 +9,7 @@
 void UActivatableWidget_KillFeed::NativeConstruct()
 {
 	Super::NativeConstruct();
-	
+
 	if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
 	{
 		UISub->RegisterEmbeddedWidget(this);

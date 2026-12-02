@@ -116,9 +116,6 @@ struct Z_Construct_UClass_UGameCommonUserWidget_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "CommonUserWidget/GameCommonUserWidget.h" },
 		{ "ModuleRelativePath", "Public/CommonUserWidget/GameCommonUserWidget.h" },
 	};
@@ -187,10 +184,10 @@ UGameCommonUserWidget::~UGameCommonUserWidget() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UGameCommonUserWidget, UGameCommonUserWidget::StaticClass, TEXT("UGameCommonUserWidget"), &Z_Registration_Info_UClass_UGameCommonUserWidget, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UGameCommonUserWidget), 4243692927U) },
+		{ Z_Construct_UClass_UGameCommonUserWidget, UGameCommonUserWidget::StaticClass, TEXT("UGameCommonUserWidget"), &Z_Registration_Info_UClass_UGameCommonUserWidget, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UGameCommonUserWidget), 2089173775U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h__Script_PUBG_2892776140(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h__Script_PUBG_1560048760(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_CommonUserWidget_GameCommonUserWidget_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

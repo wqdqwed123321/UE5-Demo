@@ -10,24 +10,22 @@ class UOverlay;
 class UImage;
 class UCommonTextBlock;
 class APickupItem;
-/**
- * 
- */
+
 UCLASS()
 class PUBG_API UActivatableWidget_PickupPrompt : public UBaseCommonActivatableWidget
 {
 	GENERATED_BODY()
-	
+
 public:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
-	
+
 protected:
 	void RefreshPrompt();
-	
+
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UOverlay> Overlay;
-	
+
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Key;
 

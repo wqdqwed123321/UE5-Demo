@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "AnimNotify/AnimNotify_FootstepSound.h"
 
 #include "Kismet/GameplayStatics.h"
@@ -9,11 +8,11 @@ void UAnimNotify_FootstepSound::Notify(USkeletalMeshComponent* MeshComp, UAnimSe
                                        const FAnimNotifyEventReference& EventReference)
 {
 	Super::Notify(MeshComp, Animation, EventReference);
-	
+
 	if (!MeshComp || !MeshComp->GetWorld()) return;
 	AActor* Owner = MeshComp->GetOwner();
 	if (!Owner) return;
-	
+
 	const FVector Start = MeshComp->GetComponentLocation();
 	const FVector End = Start - FVector(0.f, 0.f, 200.f);
 
@@ -27,7 +26,7 @@ void UAnimNotify_FootstepSound::Notify(USkeletalMeshComponent* MeshComp, UAnimSe
 	{
 		SurfaceType = UGameplayStatics::GetSurfaceType(Hit);
 	}
-	
+
 	USoundBase* SoundToPlay = DefaultFootstepSound;
 	if (const TObjectPtr<USoundBase>* Found = FootstepSoundMap.Find(SurfaceType))
 	{

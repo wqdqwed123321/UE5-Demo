@@ -19,13 +19,13 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 class AGlobalPlayerController;
 
 // ********** Begin Class UBaseCommonActivatableWidget *********************************************
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_16_RPC_WRAPPERS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_14_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execGetOwningPlayerController);
 
 
 PUBG_API UClass* Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister();
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_16_INCLASS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_14_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUBaseCommonActivatableWidget(); \
 	friend struct Z_Construct_UClass_UBaseCommonActivatableWidget_Statics; \
@@ -36,7 +36,7 @@ public: \
 	DECLARE_SERIALIZER(UBaseCommonActivatableWidget)
 
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_16_ENHANCED_CONSTRUCTORS \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_14_ENHANCED_CONSTRUCTORS \
 	/** Standard constructor, called after all reflected properties have been initialized */ \
 	NO_API UBaseCommonActivatableWidget(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
@@ -48,13 +48,13 @@ public: \
 	NO_API virtual ~UBaseCommonActivatableWidget();
 
 
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_13_PROLOG
-#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_16_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_11_PROLOG
+#define FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_14_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_16_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_16_INCLASS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_16_ENHANCED_CONSTRUCTORS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_14_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_14_INCLASS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_CommonActivatableWidget_BaseCommonActivatableWidget_h_14_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

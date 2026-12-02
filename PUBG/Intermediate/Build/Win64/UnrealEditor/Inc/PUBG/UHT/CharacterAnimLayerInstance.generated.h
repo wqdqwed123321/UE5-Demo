@@ -19,7 +19,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 // ********** Begin Class UCharacterAnimLayerInstance **********************************************
 PUBG_API UClass* Z_Construct_UClass_UCharacterAnimLayerInstance_NoRegister();
 
-#define FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_17_INCLASS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_15_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUCharacterAnimLayerInstance(); \
 	friend struct Z_Construct_UClass_UCharacterAnimLayerInstance_Statics; \
@@ -30,7 +30,7 @@ public: \
 	DECLARE_SERIALIZER(UCharacterAnimLayerInstance)
 
 
-#define FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_17_ENHANCED_CONSTRUCTORS \
+#define FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_15_ENHANCED_CONSTRUCTORS \
 	/** Standard constructor, called after all reflected properties have been initialized */ \
 	NO_API UCharacterAnimLayerInstance(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
@@ -42,12 +42,12 @@ public: \
 	NO_API virtual ~UCharacterAnimLayerInstance();
 
 
-#define FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_14_PROLOG
-#define FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_17_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_12_PROLOG
+#define FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_15_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_17_INCLASS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_17_ENHANCED_CONSTRUCTORS \
+	FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_15_INCLASS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_AnimInstance_CharacterAnimLayerInstance_h_15_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

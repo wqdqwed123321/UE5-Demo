@@ -55,9 +55,6 @@ struct Z_Construct_UClass_UBackpackItemFragment_Durability_Statics
 {
 #if WITH_METADATA
 	static constexpr UECodeGen_Private::FMetaDataPairParam Class_MetaDataParams[] = {
-#if !UE_BUILD_SHIPPING
-		{ "Comment", "/**\n * \n */" },
-#endif
 		{ "IncludePath", "Object/BackpackItemFragment_Durability.h" },
 		{ "ModuleRelativePath", "Public/Object/BackpackItemFragment_Durability.h" },
 	};
@@ -116,10 +113,10 @@ UBackpackItemFragment_Durability::~UBackpackItemFragment_Durability() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Durability_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UBackpackItemFragment_Durability, UBackpackItemFragment_Durability::StaticClass, TEXT("UBackpackItemFragment_Durability"), &Z_Registration_Info_UClass_UBackpackItemFragment_Durability, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemFragment_Durability), 261587713U) },
+		{ Z_Construct_UClass_UBackpackItemFragment_Durability, UBackpackItemFragment_Durability::StaticClass, TEXT("UBackpackItemFragment_Durability"), &Z_Registration_Info_UClass_UBackpackItemFragment_Durability, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemFragment_Durability), 4262732543U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Durability_h__Script_PUBG_493455209(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Durability_h__Script_PUBG_375132462(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Durability_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemFragment_Durability_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);
