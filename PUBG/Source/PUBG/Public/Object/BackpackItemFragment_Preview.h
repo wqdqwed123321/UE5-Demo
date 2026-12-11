@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -14,7 +14,6 @@ class PUBG_API UBackpackItemFragment_Preview : public UBackpackItemFragment
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<USkeletalMesh> PreviewMesh;
-
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	FTransform PreviewTransform = FTransform::Identity;
 };

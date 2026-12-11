@@ -15,14 +15,19 @@ class PUBG_API UActivatableWidget_SearchingMatch : public UBaseCommonActivatable
 	GENERATED_BODY()
 
 public:
-	UActivatableWidget_SearchingMatch(const FObjectInitializer& ObjectInitializer);
+	virtual void NativeConstruct() override;
+
+	virtual void NativeOnActivated() override;
+
+	virtual void NativeOnDeactivated() override;
+
+	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
+
+	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 
 	void SetCountdownDuration(float InDuration) { CountdownDuration = InDuration; }
 
-	virtual void NativeConstruct() override;
-	virtual void NativeOnActivated() override;
-	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
-	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
+	UActivatableWidget_SearchingMatch(const FObjectInitializer& ObjectInitializer);
 
 protected:
 	UFUNCTION()
@@ -33,14 +38,10 @@ protected:
 
 private:
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UCommonTextBlock> Text_Status;
-
-	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_CancelMatch;
-
-	float SearchElapsed = 0.f;
-
 	float CountdownDuration = 0.f;
-
+	float SearchElapsed = 0.f;
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UCommonTextBlock> Text_Status;
 	bool bHandlersBound = false;
 };

@@ -22,6 +22,11 @@ void UMassCrowdCircleSpawnGenerator::Generate(UObject& QueryOwner, TConstArrayVi
 	AMassSpawner* Spawner = Cast<AMassSpawner>(OwnerActor);
 	UWorld* World = OwnerActor->GetWorld();
 	UMassCrowdSubsystem* CrowdSubsystem = World ? World->GetSubsystem<UMassCrowdSubsystem>() : nullptr;
+	int32 LevelCount = Count;
+	if (CrowdSubsystem)
+	{
+		LevelCount = CrowdSubsystem->GetLevelConfig(CrowdSubsystem->GetCurrentLevel()).Count;
+	}
 	if (Spawner && CrowdSubsystem)
 	{
 		for (const FMassSpawnedEntityType& EntityType : EntityTypes)
@@ -30,12 +35,12 @@ void UMassCrowdCircleSpawnGenerator::Generate(UObject& QueryOwner, TConstArrayVi
 			if (!EntityConfig) continue;
 
 			const FMassEntityTemplate& EntityTemplate = EntityConfig->GetOrCreateEntityTemplate(*World);
-			CrowdSubsystem->RegisterSpawner(Spawner, Count, EntityTemplate.GetTemplateID(), Radius, InnerRadius);
+			CrowdSubsystem->RegisterSpawner(Spawner, LevelCount, EntityTemplate.GetTemplateID(), Radius, InnerRadius);
 			break;
 		}
 	}
 
-	BuildResultsFromEntityTypes(Count, EntityTypes, Results);
+	BuildResultsFromEntityTypes(LevelCount, EntityTypes, Results);
 	FRandomStream RandomStream(GetRandomSelectionSeed());
 	const FVector Center = OwnerActor->GetActorLocation();
 	const float OuterRadius = FMath::Max(Radius, InnerRadius);

@@ -22,34 +22,24 @@ public:
 protected:
 	UPROPERTY(BlueprintReadOnly)
 	ECharacterGait CharacterGait;
-
 	UPROPERTY(BlueprintReadOnly)
 	ECharacterStance CharacterStance;
-
 	UPROPERTY(BlueprintReadOnly)
 	ECharacterDirection CharacterDirection;
-
 	UPROPERTY(BlueprintReadOnly)
 	FVector CharacterVelocity;
-
 	UPROPERTY(BlueprintReadOnly)
 	float CharacterDirectionAngle;
-
 	UPROPERTY(BlueprintReadOnly)
 	float CharacterLeanAngle;
-
 	UPROPERTY(BlueprintReadOnly)
 	float CharacterAO_Yaw;
-
 	UPROPERTY(BlueprintReadOnly)
 	float CharacterAO_Pitch;
-
 	UPROPERTY(BlueprintReadOnly)
 	bool bIsCharacterStanceChanged;
-
 	UPROPERTY(BlueprintReadOnly)
 	float CurrentLeanDirection;
-
 	UPROPERTY(BlueprintReadOnly)
 	float MaxFallingSpeed;
 

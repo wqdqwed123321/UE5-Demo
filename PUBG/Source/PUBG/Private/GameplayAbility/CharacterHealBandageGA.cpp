@@ -56,8 +56,6 @@ void UCharacterHealBandageGA::ActivateAbility(const FGameplayAbilitySpecHandle H
 		return;
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGHeal: Bandage GA activated on %s"), *Char->GetName());
-
 	const float UseTime = FallbackUseTime;
 
 	Char->SetHealing(true);

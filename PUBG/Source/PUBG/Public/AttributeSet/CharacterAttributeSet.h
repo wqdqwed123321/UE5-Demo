@@ -47,19 +47,14 @@ protected:
 private:
 	UPROPERTY(ReplicatedUsing = OnRep_Health)
 	FGameplayAttributeData Health;
-
 	UPROPERTY(ReplicatedUsing = OnRep_MaxHealth)
 	FGameplayAttributeData MaxHealth;
-
 	UPROPERTY(ReplicatedUsing = OnRep_BackpackCapacity)
 	FGameplayAttributeData BackpackCapacity;
-
 	UPROPERTY(ReplicatedUsing = OnRep_MaxBackpackCapacity)
 	FGameplayAttributeData MaxBackpackCapacity;
-
 	UPROPERTY(ReplicatedUsing = OnRep_DownedHealth)
 	FGameplayAttributeData DownedHealth;
-
 	UPROPERTY(ReplicatedUsing = OnRep_DownedMaxHealth)
 	FGameplayAttributeData DownedMaxHealth;
 };

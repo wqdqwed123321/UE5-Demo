@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "Actor/LootManager.h"
 
 #include "Actor/LootSpawnPoint.h"
@@ -86,8 +88,6 @@ void ALootManager::Tick(float DeltaTime)
 
 	if (SpawnCursor >= PendingPoints.Num())
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGLoot: spawn done netmode=%d spawned=%d skippedByChance=%d badRow=%d points=%d"),
-			static_cast<int32>(GetNetMode()), SpawnedCount, SkippedByChance, BadRowCount, PendingPoints.Num());
 		PendingPoints.Empty();
 		SetActorTickEnabled(false);
 	}

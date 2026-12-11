@@ -17,7 +17,6 @@ public:
 private:
 	UPROPERTY(EditAnywhere)
 	TMap<TEnumAsByte<EPhysicalSurface>, TObjectPtr<USoundBase>> FootstepSoundMap;
-
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<USoundBase> DefaultFootstepSound;
 };

@@ -25,13 +25,10 @@ protected:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UOverlay> Overlay;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Key;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_Action;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_ItemName;
 

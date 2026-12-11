@@ -20,10 +20,8 @@ USTRUCT(BlueprintType)
 struct FCharacterPreviewAttachment
 {
 	GENERATED_BODY()
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<UStaticMesh> Mesh = nullptr;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FName SocketName = NAME_None;
 };
@@ -32,13 +30,10 @@ USTRUCT(BlueprintType)
 struct FCharacterPreviewMount
 {
 	GENERATED_BODY()
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<USkeletalMesh> Mesh = nullptr;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FName SocketName = NAME_None;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<FCharacterPreviewAttachment> Attachments;
 };
@@ -76,7 +71,6 @@ public:
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Preview")
 	TObjectPtr<USkeletalMeshComponent> CharacterMeshComp;
-
 	UPROPERTY(EditDefaultsOnly, Category = "Preview")
 	FName Primary1SocketName = TEXT("Primary1_Socket");
 
@@ -86,25 +80,17 @@ protected:
 private:
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USceneComponent> RootSceneComp;
-
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USceneCaptureComponent2D> SceneCaptureComp;
-
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USpotLightComponent> KeyLight;
-
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UPointLightComponent> FillLight;
-
 	UPROPERTY()
 	TArray<TObjectPtr<USkeletalMeshComponent>> MountComponents;
-
 	UPROPERTY()
 	TArray<TObjectPtr<UStaticMeshComponent>> AttachmentComponents;
-
 	float PreviewYaw = 0.f;
-
 	float PreviewBaseYaw = 0.f;
-
 	bool bPreviewYawCached = false;
 };

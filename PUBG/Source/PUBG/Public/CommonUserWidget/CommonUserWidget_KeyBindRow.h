@@ -22,8 +22,11 @@ public:
 	UCommonUserWidget_KeyBindRow(const FObjectInitializer& ObjectInitializer);
 
 	virtual void NativeConstruct() override;
+
 	virtual FReply NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
+
 	virtual FReply NativeOnPreviewMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
+
 	virtual void NativeOnFocusLost(const FFocusEvent& InFocusEvent) override;
 
 	void SetupRow(FName InMappingName, const FText& InDisplayName);
@@ -50,23 +53,17 @@ protected:
 protected:
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> Text_Name;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UCommonButton_General> Button_PrimaryKey;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UCommonButton_General> Button_SecondaryKey;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UImage> Image_PrimaryKeyIcon;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UImage> Image_SecondaryKeyIcon;
 
 private:
 	FName MappingName;
-
 	bool bListening = false;
-
 	EPlayerMappableKeySlot ListeningSlot = EPlayerMappableKeySlot::First;
 };

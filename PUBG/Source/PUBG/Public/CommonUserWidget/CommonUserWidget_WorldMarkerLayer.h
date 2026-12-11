@@ -17,6 +17,7 @@ class PUBG_API UCommonUserWidget_WorldMarkerLayer : public UCommonUserWidget
 
 protected:
 	virtual void NativeConstruct() override;
+
 	virtual void NativeDestruct() override;
 
 private:
@@ -26,13 +27,11 @@ private:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCanvasPanel> Canvas_Markers;
-
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCommonUserWidget_WorldMarker> WorldMarkerClass;
 
 private:
 	UPROPERTY()
 	TMap<TObjectPtr<AGlobalPlayerState>, TObjectPtr<UCommonUserWidget_WorldMarker>> ActiveMarkers;
-
 	FTimerHandle RefreshTimerHandle;
 };

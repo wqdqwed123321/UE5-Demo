@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "PlayerController/GlobalPlayerController.h"
 
 #include "EnhancedInputSubsystems.h"
@@ -87,7 +89,7 @@ void AGlobalPlayerController::BeginPlay()
 	UISub->RegisterCreatedPrimaryLayoutWidget(PrimaryLayout);
 
 	const bool bInLobby = UGameplayStatics::GetCurrentLevelName(this) == TEXT("L_Lobby");
-	UISub->SetMatchHUDVisible(!bInLobby);
+	UISub->SetMatchHUDVisible(true);
 
 	if (!InitialHudClass.IsNull())
 	{
@@ -131,6 +133,11 @@ void AGlobalPlayerController::BeginPlay()
 						PendingRejoinLeaderName = LeaderName;
 						GetWorldTimerManager().SetTimer(RejoinTimer, this, &AGlobalPlayerController::TryRejoinParty, 1.0f, true, 0.2f);
 					}
+				}
+				else if (SessionSub->HasPartyToRestore())
+				{
+					SessionSub->ClearPersistentParty();
+					SessionSub->ResetPersonalPartyID();
 				}
 			}
 		}
@@ -284,11 +291,25 @@ void AGlobalPlayerController::Client_ReturnToOwnLobby_Implementation(const FStri
 						}
 					}
 
+					if (LeaderName.IsEmpty() && PartySnapshot.Num() > 1)
+					{
+						FString BestName;
+						for (const FPartyMemberSnapshot& Member : PartySnapshot)
+						{
+							if (BestName.IsEmpty() || Member.PlayerName < BestName)
+							{
+								BestName = Member.PlayerName;
+							}
+						}
+						LeaderName = BestName;
+					}
+
 					if (!LocalPartyID.IsValid() && LeaderPartyID.IsValid())
 					{
 						SessionSub->SetPersonalPartyID(LeaderPartyID);
 					}
-					SessionSub->RememberParty(LeaderName, MyPS->IsPartyLeader(), PartySnapshot);
+					const bool bAmLeaderNow = !LeaderName.IsEmpty() && LeaderName == MyPS->GetPlayerName();
+					SessionSub->RememberParty(LeaderName, bAmLeaderNow, PartySnapshot);
 					if (LeaderName.IsEmpty() && SessionSub->HasPartyToRestore())
 					{
 						LeaderName = SessionSub->GetPersistentPartyLeaderName();
@@ -299,9 +320,10 @@ void AGlobalPlayerController::Client_ReturnToOwnLobby_Implementation(const FStri
 					}
 
 					bKeepParty = PartySnapshot.Num() > 1 || SessionSub->HasPartyToRestore();
+					const bool bAmLeaderFinal = !LeaderName.IsEmpty() && LeaderName == MyPS->GetPlayerName();
 					if (bKeepParty && !LeaderName.IsEmpty())
 					{
-						SessionSub->SetPendingRejoinParty(LeaderName, MyPS->IsPartyLeader());
+						SessionSub->SetPendingRejoinParty(LeaderName, bAmLeaderFinal);
 					}
 					else
 					{
@@ -333,7 +355,28 @@ void AGlobalPlayerController::Client_ReturnToOwnLobby_Implementation(const FStri
 		UISub->SetMatchHUDVisible(true);
 	}
 
-	ClientTravel(TEXT("/Game/PUBG/Level/L_Lobby?game=/Game/PUBG/Blueprint/BP_LobbyGameMode"), TRAVEL_Absolute);
+	const FString LobbyOptions = TEXT("game=/Game/PUBG/Blueprint/BP_LobbyGameMode.BP_LobbyGameMode_C");
+	const bool bWasServer = GetNetMode() != NM_Client;
+	if (bWasServer)
+	{
+		FTimerHandle HostLobbyTravelTimer;
+		GetWorldTimerManager().SetTimer(HostLobbyTravelTimer, FTimerDelegate::CreateWeakLambda(this, [this, LobbyOptions]()
+		{
+			UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/PUBG/Level/L_Lobby")), true, LobbyOptions + TEXT("?listen"));
+		}), 1.f, false);
+	}
+	else
+	{
+		UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/PUBG/Level/L_Lobby")), true, LobbyOptions);
+	}
+}
+
+void AGlobalPlayerController::Client_ArmLobbyWaitingRoom_Implementation()
+{
+	if (UMatchSessionSubsystem* SessionSub = GetGameInstance() ? GetGameInstance()->GetSubsystem<UMatchSessionSubsystem>() : nullptr)
+	{
+		SessionSub->SetPendingWaitingRoom(true);
+	}
 }
 
 void AGlobalPlayerController::Server_RequestKickPlayer_Implementation(int32 PlayerId)
@@ -411,7 +454,12 @@ void AGlobalPlayerController::StartDeathCamSequence()
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	SpectatorCam = GetWorld()->SpawnActor<ASpectatorCameraActor>(StartLoc, StartRot, SpawnParams);
-	if (!SpectatorCam) return;
+	if (!SpectatorCam)
+	{
+		ShowDeathScreen();
+		GetWorldTimerManager().SetTimer(AutoReturnToLobbyTimer, this, &AGlobalPlayerController::AutoReturnToLobby, AutoReturnToLobbyTime, false);
+		return;
+	}
 
 	DeathCamStart = StartLoc;
 	DeathCamElapsed = 0.f;
@@ -561,13 +609,22 @@ void AGlobalPlayerController::EnterSpectating()
 		SpectatePhase = EDeathSpectatePhase::None;
 		ShowDeathScreen();
 		GetWorldTimerManager().SetTimer(AutoReturnToLobbyTimer, this, &AGlobalPlayerController::AutoReturnToLobby, AutoReturnToLobbyTime, false);
-		UE_LOG(LogTemp, Warning, TEXT("PUBGSpec: spectator camera spawn failed"));
 		return;
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGSpec: enter spectating, target=%s"), FollowTarget ? *FollowTarget->GetName() : TEXT("none(freecam)"));
-
 	SetViewTarget(SpectatorCam);
+
+	if (IsValid(FollowTarget))
+	{
+		const FVector Anchor = FollowTarget->GetActorLocation() + FVector(0.f, 0.f, SpectateCamHeight);
+		const FVector CamLoc = Anchor - GetControlRotation().Vector() * SpectateCamDistance;
+		SpectateSmoothAnchor = Anchor;
+		SpectateSmoothDistance = SpectateCamDistance;
+		bSpectateSmoothInit = true;
+		SpectatorCam->SetActorLocation(CamLoc);
+		SpectatorCam->SetActorRotation(UKismetMathLibrary::FindLookAtRotation(CamLoc, Anchor));
+	}
+
 	SetShowMouseCursor(false);
 	SetIgnoreMoveInput(true);
 	SetIgnoreLookInput(false);
@@ -603,11 +660,12 @@ void AGlobalPlayerController::AutoReturnToLobby()
 	UWorld* World = GetWorld();
 	if (!World) return;
 
+	if (World->GetMapName().Contains(TEXT("Untitled"))) return;
+
 	const APlayGameMode* PlayMode = World->GetAuthGameMode<APlayGameMode>();
 	const bool bZombieStandalone = IsZombieMode() && World->GetNetMode() == NM_Standalone;
 	if (PlayMode && !PlayMode->IsMatchEnded())
 	{
-		UE_LOG(LogTemp, Log, TEXT("PUBGSpec: skip auto return, match still running"));
 		return;
 	}
 	if (!PlayMode && !bZombieStandalone)
@@ -662,29 +720,7 @@ void AGlobalPlayerController::Server_RequestReturnToLobby_Implementation()
 
 	PlayMode->NotifyPlayerEliminated(GetPlayerState<AGlobalPlayerState>());
 
-	int32 AliveTeammates = 0;
-	if (AGlobalPlayerState* MyPS = GetPlayerState<AGlobalPlayerState>())
-	{
-		const FGenericTeamId MyTeam = MyPS->GetTeamId();
-		for (FConstPlayerControllerIterator It = World->GetPlayerControllerIterator(); It; ++It)
-		{
-			AGlobalPlayerController* Other = Cast<AGlobalPlayerController>(It->Get());
-			if (!Other || Other == this) continue;
-
-			AGlobalPlayerState* OtherPS = Other->GetPlayerState<AGlobalPlayerState>();
-			APlayerCharacter* OtherChar = Cast<APlayerCharacter>(Other->GetPawn());
-			if (!OtherPS || !OtherChar) continue;
-			if (OtherChar->GetLifeState() == ECharacterLifeState::Dead) continue;
-
-			const bool bSameTeam = MyTeam != FGenericTeamId::NoTeam && OtherPS->GetTeamId() == MyTeam;
-			if (bSameTeam)
-			{
-				++AliveTeammates;
-			}
-		}
-	}
-
-	Client_EnterMatchWaiting(AliveTeammates);
+	Client_ReturnToOwnLobby(TEXT("LeftMatch"));
 }
 
 void AGlobalPlayerController::Client_EnterMatchWaiting_Implementation(int32 AliveTeammates)
@@ -830,7 +866,6 @@ void AGlobalPlayerController::HandleRejoinFindComplete(const TArray<FSessionSear
 
 		if (!Info.bIsPool && Info.HostPlayerName.Contains(PendingRejoinLeaderName))
 		{
-			UE_LOG(LogTemp, Log, TEXT("PUBGLobby: Found leader room, rejoining %s:%d"), *Info.ConnectIP, Info.HostPort);
 			PendingRejoinLeaderName.Empty();
 			GetWorldTimerManager().ClearTimer(RejoinTimer);
 

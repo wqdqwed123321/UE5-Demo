@@ -20,6 +20,7 @@ public:
 
 public:
 	void ApplyAbilities();
+
 	void ApplyEffects();
 
 public:
@@ -32,19 +33,15 @@ public:
 public:
 	UPROPERTY(BlueprintAssignable)
 	FOnHealStartedDelegate OnHealStartedDelegate;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnHealCompletedDelegate OnHealCompletedDelegate;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnHealCancelledDelegate OnHealCancelledDelegate;
 
 private:
 	UPROPERTY(EditDefaultsOnly)
 	TArray<TSubclassOf<UGameplayAbility>> Abilities;
-
 	UPROPERTY(EditDefaultsOnly)
 	TArray<TSubclassOf<UGameplayEffect>> Effects;
-
 	bool bAbilitiesGranted = false;
 };

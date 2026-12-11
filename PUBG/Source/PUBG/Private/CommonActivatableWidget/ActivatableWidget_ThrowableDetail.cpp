@@ -123,7 +123,8 @@ FReply UActivatableWidget_ThrowableDetail::NativeOnMouseButtonDown(const FGeomet
 		if (Comp)
 		{
 			const int32 RealIndex = SlotIndex - 1;
-			if (Comp->GetWeaponSlotItem(RealIndex))
+			UBackpackItemInstance* Current = Comp->GetWeaponSlotItem(RealIndex);
+			if (Current)
 			{
 				if (RealIndex == 3 || RealIndex == 4)
 				{

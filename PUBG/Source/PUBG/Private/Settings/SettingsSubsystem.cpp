@@ -65,17 +65,14 @@ void USettingsSubsystem::EnsureMappingContextsRegistered() const
 		{
 			UserSettings->RegisterInputMappingContext(DefaultMappingContext);
 			const UEnhancedPlayerMappableKeyProfile* Profile = UserSettings->GetActiveKeyProfile();
-			UE_LOG(LogTemp, Warning, TEXT("PUBGKeybind: registered, profile rows=%d"), Profile ? Profile->GetPlayerMappingRows().Num() : -1);
 		}
 		else
 		{
-			UE_LOG(LogTemp, Warning, TEXT("PUBGKeybind: DefaultMappingContext is null"));
 		}
 		bMappingContextsRegistered = true;
 	}
 	else
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGKeybind: UserSettings null"));
 	}
 }
 
@@ -489,15 +486,12 @@ bool USettingsSubsystem::RebindMappingKey(FName MappingName, FKey NewKey, EPlaye
 
 	FGameplayTagContainer FailureReason;
 	UserSettings->MapPlayerKey(Args, FailureReason);
-	UE_LOG(LogTemp, Warning, TEXT("PUBGKeybind: rebind %s -> %s, fail=%s, conflicts=%d"),
-		*MappingName.ToString(), *NewKey.ToString(), *FailureReason.ToStringSimple(), Conflicts.Num());
 	if (!FailureReason.IsEmpty() && DefaultMappingContext)
 	{
 		bMappingContextsRegistered = false;
 		EnsureMappingContextsRegistered();
 		FailureReason.Reset();
 		UserSettings->MapPlayerKey(Args, FailureReason);
-		UE_LOG(LogTemp, Warning, TEXT("PUBGKeybind: retry rebind %s, fail=%s"), *MappingName.ToString(), *FailureReason.ToStringSimple());
 	}
 	UserSettings->ApplySettings();
 

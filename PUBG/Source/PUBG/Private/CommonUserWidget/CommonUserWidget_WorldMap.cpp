@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "CommonUserWidget/CommonUserWidget_WorldMap.h"
 
 #include "Actor/ZoneManager.h"
@@ -31,6 +33,12 @@ void UCommonUserWidget_WorldMap::ApplyMatchPhaseVisibility()
 	{
 		const AGlobalPlayerController* GPC = Cast<AGlobalPlayerController>(GetOwningPlayer());
 		bHide = bHide || (GPC && (GPC->IsSpectating() || GPC->IsZombieMode()));
+
+		if (const UWorld* World = GetWorld())
+		{
+			const FString MapName = World->GetMapName();
+			bHide = bHide || MapName.Contains(TEXT("L_Lobby")) || MapName.Contains(TEXT("Untitled"));
+		}
 	}
 
 	if (bHide)

@@ -14,11 +14,11 @@ class PUBG_API UKillFeedEntryData : public UObject
 
 public:
 	UPROPERTY(BlueprintReadOnly)
+	EKillFeedType FeedType = EKillFeedType::Eliminate;
+	UPROPERTY(BlueprintReadOnly)
 	FString KillerName;
-
 	UPROPERTY(BlueprintReadOnly)
 	FString VictimName;
-
 	UPROPERTY(BlueprintReadOnly)
-	EKillFeedType FeedType = EKillFeedType::Eliminate;
+	bool bZoneDeath = false;
 };

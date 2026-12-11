@@ -46,10 +46,6 @@ void UActivatableWidget_SettingsMenu::NativeConstruct()
 {
 	Super::NativeConstruct();
 
-	UE_LOG(LogTemp, Warning, TEXT("PUBGSettings: construct this=%p, bound=%d, leanBtn=%p, leanBtnEnabled=%d"),
-		this, bHandlersBound ? 1 : 0, Button_LeanMethod.Get(),
-		Button_LeanMethod ? (Button_LeanMethod->GetIsEnabled() ? 1 : 0) : -1);
-
 	if (UBorder* RootBorder = Cast<UBorder>(GetRootWidget()))
 	{
 		RootBorder->SetBrushColor(FLinearColor(0.008f, 0.01f, 0.016f, 0.88f));
@@ -249,6 +245,17 @@ void UActivatableWidget_SettingsMenu::TakeSnapshot()
 	Snapshot.FrameRate = Settings->GetFrameRateLimit();
 	Snapshot.Brightness = Settings->GetBrightness();
 	Snapshot.Language = ULocalizationLibrary::GetCurrentLanguage();
+
+	Snapshot.KeyMappingNames.Reset();
+	Snapshot.KeyMappingPrimaryKeys.Reset();
+	Snapshot.KeyMappingSecondaryKeys.Reset();
+	for (const FPUBGKeyBindingInfo& Info : Settings->GetAllKeyBindings())
+	{
+		Snapshot.KeyMappingNames.Add(Info.MappingName);
+		Snapshot.KeyMappingPrimaryKeys.Add(Info.PrimaryKey);
+		Snapshot.KeyMappingSecondaryKeys.Add(Info.SecondaryKey);
+	}
+
 	Snapshot.bValid = true;
 }
 
@@ -276,6 +283,72 @@ bool UActivatableWidget_SettingsMenu::HasUnsavedChanges() const
 		|| !FMath::IsNearlyEqual(Snapshot.FrameRate, Settings->GetFrameRateLimit())
 		|| !FMath::IsNearlyEqual(Snapshot.Brightness, Settings->GetBrightness())
 		|| Snapshot.Language != PendingLanguage;
+}
+
+void UActivatableWidget_SettingsMenu::RevertToSnapshot()
+{
+	if (!Snapshot.bValid)
+	{
+		return;
+	}
+
+	USettingsSubsystem* Settings = GetGameInstance() ? GetGameInstance()->GetSubsystem<USettingsSubsystem>() : nullptr;
+	if (!Settings)
+	{
+		return;
+	}
+
+	const bool bPrevRefreshing = bRefreshingControls;
+	bRefreshingControls = true;
+
+	Settings->SetInvertMouseY(Snapshot.bInvertY);
+	Settings->SetGeneralSensitivity(Snapshot.General);
+	Settings->SetVerticalSensitivityMultiplier(Snapshot.Vertical);
+	Settings->SetADSSensitivity(Snapshot.ADS);
+	Settings->SetScopeSensitivity(Snapshot.Scope);
+	Settings->SetInputMethod(EToggleableInputAction::Lean, Snapshot.LeanMethod);
+	Settings->SetInputMethod(EToggleableInputAction::Aim, Snapshot.AimMethod);
+	Settings->SetInputMethod(EToggleableInputAction::Crouch, Snapshot.CrouchMethod);
+	Settings->SetInputMethod(EToggleableInputAction::Sprint, Snapshot.SprintMethod);
+	Settings->SetGraphicsQuality(Snapshot.Quality);
+	Settings->SetScreenResolution(Snapshot.Resolution);
+	Settings->SetWindowMode(Snapshot.WindowMode);
+	Settings->SetVSyncEnabled(Snapshot.bVSync);
+	Settings->SetFrameRateLimit(Snapshot.FrameRate);
+	Settings->SetBrightness(Snapshot.Brightness);
+
+	bRefreshingControls = bPrevRefreshing;
+
+	for (int32 Index = 0; Index < Snapshot.KeyMappingNames.Num(); ++Index)
+	{
+		const FName MappingName = Snapshot.KeyMappingNames[Index];
+		if (Snapshot.KeyMappingPrimaryKeys.IsValidIndex(Index) && Snapshot.KeyMappingPrimaryKeys[Index].IsValid())
+		{
+			Settings->RebindMappingKey(MappingName, Snapshot.KeyMappingPrimaryKeys[Index], EPlayerMappableKeySlot::First);
+		}
+		if (Snapshot.KeyMappingSecondaryKeys.IsValidIndex(Index) && Snapshot.KeyMappingSecondaryKeys[Index].IsValid())
+		{
+			Settings->RebindMappingKey(MappingName, Snapshot.KeyMappingSecondaryKeys[Index], EPlayerMappableKeySlot::Second);
+		}
+	}
+
+	Settings->ApplyAndSaveGraphicsSettings();
+
+	bSettingsDirty = false;
+
+	PopulateKeyBindList();
+	RefreshGraphicsTab();
+	RefreshControlTab();
+}
+
+void UActivatableWidget_SettingsMenu::NativeOnDeactivated()
+{
+	if (HasUnsavedChanges())
+	{
+		RevertToSnapshot();
+	}
+
+	Super::NativeOnDeactivated();
 }
 
 bool UActivatableWidget_SettingsMenu::NativeOnHandleBackAction()
@@ -329,11 +402,7 @@ void UActivatableWidget_SettingsMenu::HandleUnsavedConfirmResult(EConfirmDialogR
 
 	if (Result == EConfirmDialogResult::Confirmed)
 	{
-		if (USettingsSubsystem* Settings = GetGameInstance()->GetSubsystem<USettingsSubsystem>())
-		{
-			Settings->RevertUnsavedChanges();
-		}
-		bSettingsDirty = false;
+		RevertToSnapshot();
 		DeactivateWidget();
 	}
 }
@@ -480,7 +549,6 @@ void UActivatableWidget_SettingsMenu::HandleSprintMethodClicked()
 
 void UActivatableWidget_SettingsMenu::ToggleInputMethod(EToggleableInputAction Action)
 {
-	UE_LOG(LogTemp, Warning, TEXT("PUBGSettings: ToggleInputMethod %d, this=%p"), (int32)Action, this);
 	USettingsSubsystem* Settings = GetGameInstance()->GetSubsystem<USettingsSubsystem>();
 	if (!Settings) return;
 

@@ -135,7 +135,8 @@ FReply UActivatableWidget_WeaponDetail::NativeOnMouseButtonDown(const FGeometry&
 		if (Comp)
 		{
 			const int32 RealIndex = SlotIndex - 1;
-			if (Comp->GetWeaponSlotItem(RealIndex))
+			UBackpackItemInstance* Current = Comp->GetWeaponSlotItem(RealIndex);
+			if (Current)
 			{
 				if (RealIndex == 3 || RealIndex == 4)
 				{
@@ -417,7 +418,14 @@ void UActivatableWidget_WeaponDetail::UpdateAmmoDisplay(UBackpackItemInstance* I
 
 	if (TextBlock_BackpackBulletNumber)
 	{
-		TextBlock_BackpackBulletNumber->SetText(FText::AsNumber(TotalBackpackAmmo));
+		if (GetWorld() && GetWorld()->GetMapName().Contains(TEXT("Test")))
+		{
+			TextBlock_BackpackBulletNumber->SetText(FText::FromString(TEXT("∞")));
+		}
+		else
+		{
+			TextBlock_BackpackBulletNumber->SetText(FText::AsNumber(TotalBackpackAmmo));
+		}
 	}
 }
 

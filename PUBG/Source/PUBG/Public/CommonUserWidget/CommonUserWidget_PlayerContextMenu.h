@@ -31,16 +31,11 @@ protected:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_TransferLeader;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_Kick;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_Cancel;
-
 	FString TargetPlayerName;
-
 	int32 TargetPlayerId = 0;
-
 	bool bHandlersBound = false;
 };

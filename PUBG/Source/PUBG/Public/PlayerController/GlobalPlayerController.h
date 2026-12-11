@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #pragma once
 
 #include "CoreMinimal.h"
@@ -28,60 +30,28 @@ class PUBG_API AGlobalPlayerController : public APlayerController
 	GENERATED_BODY()
 
 public:
-	void StartDeathCamSequence();
-
-	void RequestSpectate();
-	void ShowDeathScreen();
 	void CancelPartyRejoin();
 
-	APlayerCharacter* GetSpectateTarget() const
-	{
-		return SpectatePhase == EDeathSpectatePhase::Spectating ? FollowTarget : nullptr;
-	}
-
-	AGlobalPlayerState* GetViewedPlayerState() const;
-
-	bool IsSpectating() const { return GetSpectateTarget() != nullptr; }
-	bool IsZombieMode() const;
-
-	bool IsInMatchWaiting() const { return bInMatchWaiting; }
-
-	UFUNCTION(Server, Reliable)
-	void Server_RequestReturnToLobby();
-
-	virtual void Tick(float DeltaSeconds) override;
-
-protected:
-	virtual void SetupInputComponent() override;
-	virtual void BeginPlay() override;
-	virtual void OnPossess(APawn* InPawn) override;
-
-	virtual bool ShouldFlushKeysWhenViewportFocusChanges() const override;
-
-public:
-	UFUNCTION(Client, Unreliable)
-	void Client_KillMessage(const FString& KillerName, const FString& VictimName, const FString& WeaponName, bool bKnock, bool bFriendlyFire, int32 KillCount, EKillMessageRole InRole, bool bZoneDeath);
-
-	UFUNCTION(Client, Unreliable)
-	void Client_PlaySoundAtLocation(USoundBase* Sound, FVector Location);
+	UFUNCTION(Client, Reliable)
+	void Client_ArmLobbyWaitingRoom();
 
 	UFUNCTION(Client, Reliable)
-	void Client_ZombieKillMessage(const FString& WeaponName, int32 KillCount);
+	void Client_EnterMatchWaiting(int32 AliveTeammates);
+
+	UFUNCTION(Client, Unreliable)
+	void Client_KillMessage(const FString& KillerName, const FString& VictimName, const FString& WeaponName, bool bKnock, bool bFriendlyFire, int32 KillCount, EKillMessageRole InRole, bool bZoneDeath);
 
 	UFUNCTION(Client, Reliable)
 	void Client_MatchResult(bool bWinner);
 
-	UFUNCTION(Server, Reliable)
-	void Server_SetPlayerName(const FString& InPlayerName);
+	UFUNCTION(Client, Reliable)
+	void Client_MatchmakingEnded();
 
 	UFUNCTION(Client, Reliable)
 	void Client_MatchmakingStarted(float CountdownDuration);
 
-	UFUNCTION(Client, Reliable)
-	void Client_MatchmakingEnded();
-
-	UFUNCTION(Server, Reliable)
-	void Server_RequestStartMatch();
+	UFUNCTION(Client, Unreliable)
+	void Client_PlaySoundAtLocation(USoundBase* Sound, FVector Location);
 
 	UFUNCTION(Client, Reliable)
 	void Client_ReturnToOwnLobby(const FString& Reason);
@@ -90,110 +60,139 @@ public:
 	void Client_SystemMessage(const FString& Message);
 
 	UFUNCTION(Client, Reliable)
-	void Client_EnterMatchWaiting(int32 AliveTeammates);
+	void Client_TravelToAddress(const FString& ConnectString);
 
-	UFUNCTION(Server, Reliable)
-	void Server_RequestLeaveMatchWait();
+	UFUNCTION(Client, Reliable)
+	void Client_ZombieKillMessage(const FString& WeaponName, int32 KillCount);
+
+	APlayerCharacter* GetSpectateTarget() const
+	{
+		return SpectatePhase == EDeathSpectatePhase::Spectating ? FollowTarget : nullptr;
+	}
+
+	AGlobalPlayerState* GetViewedPlayerState() const;
+
+	bool IsInMatchWaiting() const { return bInMatchWaiting; }
+
+	bool IsSpectating() const { return GetSpectateTarget() != nullptr; }
+
+	bool IsZombieMode() const;
+
+	void RequestSpectate();
 
 	UFUNCTION(Server, Reliable)
 	void Server_RequestKickPlayer(int32 PlayerId);
 
 	UFUNCTION(Server, Reliable)
+	void Server_RequestLeaveMatchWait();
+
+	UFUNCTION(Server, Reliable)
+	void Server_RequestReturnToLobby();
+
+	UFUNCTION(Server, Reliable)
+	void Server_RequestStartMatch();
+
+	UFUNCTION(Server, Reliable)
 	void Server_RequestTransferLeader(int32 PlayerId);
 
-	UFUNCTION(Client, Reliable)
-	void Client_TravelToAddress(const FString& ConnectString);
+	UFUNCTION(Server, Reliable)
+	void Server_SetPlayerName(const FString& InPlayerName);
 
-private:
-	void OnEscapePressed();
-	void OnEnterPressed();
-	void OnSpectateRightClick();
-	void OnSpectateToggleBackpack();
-	void EnterSpectating();
-	void CycleSpectateTarget();
-	void AutoReturnToLobby();
-	APlayerCharacter* PickInitialSpectateTarget() const;
-	APlayerCharacter* PickRandomAlivePlayer() const;
-	TArray<APlayerCharacter*> GetAliveCharactersOfTeam(FGenericTeamId TeamId) const;
+	void ShowDeathScreen();
 
-	void TryRejoinParty();
-	UFUNCTION()
-	void HandleRejoinFindComplete(const TArray<FSessionSearchResultInfo>& Sessions, bool bSuccess);
+	void StartDeathCamSequence();
 
-private:
-	UPROPERTY(EditDefaultsOnly)
-	TObjectPtr<UInputMappingContext> IMC_Character;
+	virtual void Tick(float DeltaSeconds) override;
 
-	UPROPERTY(EditDefaultsOnly)
-	TSubclassOf<UGameCommonUserWidget> PrimaryLayoutClass;
+protected:
+	virtual void BeginPlay() override;
 
-	UPROPERTY(EditDefaultsOnly)
-	TSoftClassPtr<UBaseCommonActivatableWidget> InitialHudClass;
+	virtual void OnPossess(APawn* InPawn) override;
 
-	UPROPERTY(EditDefaultsOnly)
-	TSoftClassPtr<UBaseCommonActivatableWidget> SearchingMatchWidgetClass;
+	virtual void SetupInputComponent() override;
 
-	UPROPERTY(EditDefaultsOnly)
-	TSoftClassPtr<UBaseCommonActivatableWidget> DeathScreenClass;
+	virtual bool ShouldFlushKeysWhenViewportFocusChanges() const override;
 
 private:
 	UPROPERTY()
 	TObjectPtr<UBaseCommonActivatableWidget> ActiveSearchingWidget;
 
-private:
-	EDeathSpectatePhase SpectatePhase = EDeathSpectatePhase::None;
+	void AutoReturnToLobby();
 
-	UPROPERTY()
-	TObjectPtr<ASpectatorCameraActor> SpectatorCam;
+	UPROPERTY(EditDefaultsOnly)
+	float AutoReturnToLobbyTime = 30.f;
+	FTimerHandle AutoReturnToLobbyTimer;
+	FString CachedPlayerName;
+	FVector CorpseFocus = FVector::ZeroVector;
+
+	void CycleSpectateTarget();
+
+	UPROPERTY(EditDefaultsOnly)
+	float DeathCamDuration = 1.5f;
+	float DeathCamElapsed = 0.f;
+	UPROPERTY(EditDefaultsOnly)
+	float DeathCamRise = 300.f;
+	FVector DeathCamStart = FVector::ZeroVector;
+	UPROPERTY(EditDefaultsOnly)
+	TSoftClassPtr<UBaseCommonActivatableWidget> DeathScreenClass;
+
+	void EnterSpectating();
 
 	UPROPERTY()
 	TObjectPtr<APlayerCharacter> FollowTarget;
 
-	FVector DeathCamStart = FVector::ZeroVector;
-	FVector CorpseFocus = FVector::ZeroVector;
-	float DeathCamElapsed = 0.f;
+	TArray<APlayerCharacter*> GetAliveCharactersOfTeam(FGenericTeamId TeamId) const;
+
+	UFUNCTION()
+	void HandleRejoinFindComplete(const TArray<FSessionSearchResultInfo>& Sessions, bool bSuccess);
 
 	UPROPERTY(EditDefaultsOnly)
-	float DeathCamDuration = 1.5f;
-
+	TObjectPtr<UInputMappingContext> IMC_Character;
 	UPROPERTY(EditDefaultsOnly)
-	float DeathCamRise = 300.f;
+	TSoftClassPtr<UBaseCommonActivatableWidget> InitialHudClass;
 
-	UPROPERTY(EditDefaultsOnly)
-	float SpectateCamDistance = 300.f;
+	void OnEnterPressed();
 
-	UPROPERTY(EditDefaultsOnly)
-	float SpectateCamHeight = 60.f;
+	void OnEscapePressed();
 
-	UPROPERTY(EditDefaultsOnly)
-	float SpectateMouseSensitivity = 1.f;
+	void OnSpectateRightClick();
 
-	UPROPERTY(EditDefaultsOnly)
-	float SpectateAnchorInterpSpeed = 10.f;
-
-	UPROPERTY(EditDefaultsOnly)
-	float SpectateCamDistanceInterpSpeed = 12.f;
-
-	UPROPERTY(EditDefaultsOnly)
-	float AutoReturnToLobbyTime = 30.f;
-
-	bool bHadLivingTeammate = false;
-
-	bool bMatchEndedLocal = false;
-
-	FString CachedPlayerName;
-
-	bool bReturnToLobbyPending = false;
-	bool bInMatchWaiting = false;
-
-	FTimerHandle AutoReturnToLobbyTimer;
+	void OnSpectateToggleBackpack();
 
 	FString PendingRejoinLeaderName;
-	bool bRejoinSearchPending = false;
-	bool bRejoinDelegateBound = false;
-	FTimerHandle RejoinTimer;
 
+	APlayerCharacter* PickInitialSpectateTarget() const;
+
+	APlayerCharacter* PickRandomAlivePlayer() const;
+
+	UPROPERTY(EditDefaultsOnly)
+	TSubclassOf<UGameCommonUserWidget> PrimaryLayoutClass;
+	FTimerHandle RejoinTimer;
+	UPROPERTY(EditDefaultsOnly)
+	TSoftClassPtr<UBaseCommonActivatableWidget> SearchingMatchWidgetClass;
+	UPROPERTY(EditDefaultsOnly)
+	float SpectateAnchorInterpSpeed = 10.f;
+	UPROPERTY(EditDefaultsOnly)
+	float SpectateCamDistance = 300.f;
+	UPROPERTY(EditDefaultsOnly)
+	float SpectateCamDistanceInterpSpeed = 12.f;
+	UPROPERTY(EditDefaultsOnly)
+	float SpectateCamHeight = 60.f;
+	UPROPERTY(EditDefaultsOnly)
+	float SpectateMouseSensitivity = 1.f;
+	EDeathSpectatePhase SpectatePhase = EDeathSpectatePhase::None;
 	FVector SpectateSmoothAnchor = FVector::ZeroVector;
 	float SpectateSmoothDistance = 0.f;
+	UPROPERTY()
+	TObjectPtr<ASpectatorCameraActor> SpectatorCam;
+
+	void TryRejoinParty();
+
+	bool bHadLivingTeammate = false;
+	bool bInMatchWaiting = false;
+	bool bMatchEndedLocal = false;
+	bool bRejoinDelegateBound = false;
+	bool bRejoinSearchPending = false;
+	bool bReturnToLobbyPending = false;
 	bool bSpectateSmoothInit = false;
 };

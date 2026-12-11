@@ -17,7 +17,7 @@
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 // ********** Begin ScriptStruct FBackpackSlotData *************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGFastArray_h_13_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGFastArray_h_15_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FBackpackSlotData_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct(); \
 	typedef FFastArraySerializerItem Super;
@@ -27,7 +27,7 @@ struct FBackpackSlotData;
 // ********** End ScriptStruct FBackpackSlotData ***************************************************
 
 // ********** Begin ScriptStruct FBackpackArrayData ************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGFastArray_h_26_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGFastArray_h_29_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FBackpackArrayData_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct(); \
 	typedef FFastArraySerializer Super; \

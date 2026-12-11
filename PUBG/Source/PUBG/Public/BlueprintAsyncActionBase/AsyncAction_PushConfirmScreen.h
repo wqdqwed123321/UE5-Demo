@@ -24,10 +24,8 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FOnConfirmScreenPin OnConfirmed;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnConfirmScreenPin OnDeclined;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnConfirmScreenPin OnCancelled;
 

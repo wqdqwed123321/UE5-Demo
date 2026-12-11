@@ -18,6 +18,7 @@ class PUBG_API UActivatableWidget_KillMessage : public UBaseCommonActivatableWid
 
 protected:
 	virtual void NativeConstruct() override;
+
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 
 public:
@@ -28,23 +29,19 @@ private:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UVerticalBox> Box_MessageLines;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> Text_KillCount;
 
 private:
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCommonUserWidget_KillMessageLine> LineClass;
-
 	UPROPERTY(EditAnywhere)
 	int32 MaxLines = 5;
-
 	UPROPERTY(EditAnywhere)
 	float LineLifetime = 5.f;
 
 private:
 	FTimerHandle CountHideTimer;
-
 	int32 LastKillCount = 0;
 	float CountPulseElapsed = 0.f;
 	bool bCountPulsePlaying = false;

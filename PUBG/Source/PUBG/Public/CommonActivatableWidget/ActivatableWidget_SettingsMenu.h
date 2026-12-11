@@ -24,27 +24,58 @@ class PUBG_API UActivatableWidget_SettingsMenu : public UBaseCommonActivatableWi
 	GENERATED_BODY()
 
 public:
-	UActivatableWidget_SettingsMenu(const FObjectInitializer& ObjectInitializer);
-
-	virtual void NativeConstruct() override;
-	virtual bool NativeOnHandleBackAction() override;
 	virtual TOptional<FUIInputConfig> GetDesiredInputConfig() const override;
 
+	virtual void NativeConstruct() override;
+
+	virtual void NativeOnDeactivated() override;
+
+	virtual bool NativeOnHandleBackAction() override;
+
+	UActivatableWidget_SettingsMenu(const FObjectInitializer& ObjectInitializer);
+
 protected:
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButton_General> Button_AimMethod;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButtonBase> Button_Apply;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButtonBase> Button_Back;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButton_General> Button_CrouchMethod;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButtonBase> Button_Default;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButton_General> Button_InvertMouse;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButton_General> Button_LeanMethod;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButton_General> Button_SprintMethod;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButtonBase> Button_TabControl;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButtonBase> Button_TabGameplay;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButtonBase> Button_TabGraphics;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButtonBase> Button_TabKeybind;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButtonBase> Button_TabSound;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UCommonButton_General> Button_VSync;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UComboBoxString> ComboBox_GraphicsQuality;
+	UPROPERTY()
+	TObjectPtr<UComboBoxString> ComboBox_Language;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UComboBoxString> ComboBox_Resolution;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UComboBoxString> ComboBox_WindowMode;
 	UFUNCTION()
-	void HandleTabGraphics();
+	void HandleADSSliderChanged(float Value);
 
 	UFUNCTION()
-	void HandleTabSound();
-
-	UFUNCTION()
-	void HandleTabControl();
-
-	UFUNCTION()
-	void HandleTabKeybind();
-
-	UFUNCTION()
-	void HandleTabGameplay();
+	void HandleAimMethodClicked();
 
 	UFUNCTION()
 	void HandleApply();
@@ -53,210 +84,144 @@ protected:
 	void HandleBack();
 
 	UFUNCTION()
-	void HandleDefault();
-
-	UFUNCTION()
-	void HandleKeyBindingsChanged();
-
-	UFUNCTION()
-	void HandleUnsavedConfirmResult(EConfirmDialogResult Result);
-
-	UFUNCTION()
-	void MarkDirty();
-
-	void ShowUnsavedConfirmDialog();
-
-	void HandleUnsavedDialogClosed();
-
-	UFUNCTION()
-	void HandleInvertMouseClicked();
-
-	UFUNCTION()
-	void HandleLeanMethodClicked();
-
-	UFUNCTION()
-	void HandleAimMethodClicked();
+	void HandleBrightnessSliderChanged(float Value);
 
 	UFUNCTION()
 	void HandleCrouchMethodClicked();
 
 	UFUNCTION()
-	void HandleSprintMethodClicked();
-
-	UFUNCTION()
-	void HandleGeneralSliderChanged(float Value);
-
-	UFUNCTION()
-	void HandleVerticalSliderChanged(float Value);
-
-	UFUNCTION()
-	void HandleADSSliderChanged(float Value);
-
-	UFUNCTION()
-	void HandleScopeSliderChanged(float Value);
-
-	UFUNCTION()
-	void HandleGraphicsQualityChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
-
-	UFUNCTION()
-	void HandleResolutionChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
-
-	UFUNCTION()
-	void HandleWindowModeChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
-
-	UFUNCTION()
-	void HandleVSyncClicked();
+	void HandleDefault();
 
 	UFUNCTION()
 	void HandleFrameRateSliderChanged(float Value);
 
 	UFUNCTION()
-	void HandleBrightnessSliderChanged(float Value);
+	void HandleGeneralSliderChanged(float Value);
+
+	UFUNCTION()
+	void HandleGraphicsQualityChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
+
+	UFUNCTION()
+	void HandleInvertMouseClicked();
+
+	UFUNCTION()
+	void HandleKeyBindingsChanged();
 
 	UFUNCTION()
 	void HandleLanguageChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
 
-	void ShowTab(int32 TabIndex);
+	UFUNCTION()
+	void HandleLeanMethodClicked();
 
-	void RefreshControlTab();
+	UFUNCTION()
+	void HandleResolutionChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
 
-	void RefreshGraphicsTab();
+	UFUNCTION()
+	void HandleScopeSliderChanged(float Value);
 
-	void RefreshGameplayTab();
+	UFUNCTION()
+	void HandleSprintMethodClicked();
 
-	void SetupLanguageRow();
+	UFUNCTION()
+	void HandleTabControl();
 
-	void PopulateOptionCombos();
+	UFUNCTION()
+	void HandleTabGameplay();
 
-	void RefreshInputMethodButtons();
+	UFUNCTION()
+	void HandleTabGraphics();
 
-	void ToggleInputMethod(EToggleableInputAction Action);
+	UFUNCTION()
+	void HandleTabKeybind();
 
-	void PopulateKeyBindList();
+	UFUNCTION()
+	void HandleTabSound();
 
-	void UpdateTabHighlight();
+	UFUNCTION()
+	void HandleUnsavedConfirmResult(EConfirmDialogResult Result);
 
-	void TakeSnapshot();
+	void HandleUnsavedDialogClosed();
+
+	UFUNCTION()
+	void HandleVSyncClicked();
+
+	UFUNCTION()
+	void HandleVerticalSliderChanged(float Value);
+
+	UFUNCTION()
+	void HandleWindowModeChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
 
 	bool HasUnsavedChanges() const;
 
-protected:
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButtonBase> Button_TabGraphics;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UCommonUserWidget_KeyBindRow> KeyBindRowClass;
+	UFUNCTION()
+	void MarkDirty();
 
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButtonBase> Button_TabSound;
+	void PopulateKeyBindList();
 
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButtonBase> Button_TabControl;
+	void PopulateOptionCombos();
 
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButtonBase> Button_TabKeybind;
+	void RefreshControlTab();
 
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButtonBase> Button_TabGameplay;
+	void RefreshGameplayTab();
 
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UWidgetSwitcher> Switcher_Content;
+	void RefreshGraphicsTab();
 
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButton_General> Button_InvertMouse;
+	void RefreshInputMethodButtons();
 
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<USlider> Slider_General;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UTextBlock> Text_GeneralValue;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<USlider> Slider_Vertical;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UTextBlock> Text_VerticalValue;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<USlider> Slider_ADS;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UTextBlock> Text_ADSValue;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<USlider> Slider_Scope;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UTextBlock> Text_ScopeValue;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UComboBoxString> ComboBox_GraphicsQuality;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UComboBoxString> ComboBox_Resolution;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UComboBoxString> ComboBox_WindowMode;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButton_General> Button_VSync;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<USlider> Slider_FrameRate;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UTextBlock> Text_FrameRateValue;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<USlider> Slider_Brightness;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UTextBlock> Text_BrightnessValue;
+	void RevertToSnapshot();
 
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UScrollBox> ScrollBox_KeybindList;
 
+	void SetupLanguageRow();
+
+	void ShowTab(int32 TabIndex);
+
+	void ShowUnsavedConfirmDialog();
+
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<USlider> Slider_ADS;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<USlider> Slider_Brightness;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<USlider> Slider_FrameRate;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<USlider> Slider_General;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<USlider> Slider_Scope;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<USlider> Slider_Vertical;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UWidgetSwitcher> Switcher_Content;
+
+	void TakeSnapshot();
+
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> Text_ADSValue;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> Text_BrightnessValue;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> Text_FrameRateValue;
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> Text_GeneralValue;
 	UPROPERTY()
 	TObjectPtr<UTextBlock> Text_Language;
-
-	UPROPERTY()
-	TObjectPtr<UComboBoxString> ComboBox_Language;
-
 	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButton_General> Button_LeanMethod;
-
+	TObjectPtr<UTextBlock> Text_ScopeValue;
 	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButton_General> Button_AimMethod;
+	TObjectPtr<UTextBlock> Text_VerticalValue;
 
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButton_General> Button_CrouchMethod;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButton_General> Button_SprintMethod;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButtonBase> Button_Apply;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButtonBase> Button_Back;
-
-	UPROPERTY(meta = (BindWidgetOptional))
-	TObjectPtr<UCommonButtonBase> Button_Default;
-
-	UPROPERTY(EditAnywhere)
-	TSubclassOf<UCommonUserWidget_KeyBindRow> KeyBindRowClass;
+	void ToggleInputMethod(EToggleableInputAction Action);
 
 	UPROPERTY(EditAnywhere)
 	TSoftClassPtr<UBaseCommonActivatableWidget> UnsavedDialogClass;
 
+	void UpdateTabHighlight();
+
 private:
 	int32 CurrentTabIndex = 0;
-
-	bool bRefreshingControls = false;
-
-	bool bSettingsDirty = false;
-
-	bool bUnsavedDialogPending = false;
-
-	bool bHandlersBound = false;
-
 	struct FSettingsMenuSnapshot
 	{
 		bool bInvertY = false;
@@ -275,10 +240,15 @@ private:
 		float FrameRate = 0.f;
 		float Brightness = 0.f;
 		FString Language;
+		TArray<FName> KeyMappingNames;
+		TArray<FKey> KeyMappingPrimaryKeys;
+		TArray<FKey> KeyMappingSecondaryKeys;
 		bool bValid = false;
 	};
-
-	FSettingsMenuSnapshot Snapshot;
-
 	FString PendingLanguage;
+	FSettingsMenuSnapshot Snapshot;
+	bool bHandlersBound = false;
+	bool bRefreshingControls = false;
+	bool bSettingsDirty = false;
+	bool bUnsavedDialogPending = false;
 };

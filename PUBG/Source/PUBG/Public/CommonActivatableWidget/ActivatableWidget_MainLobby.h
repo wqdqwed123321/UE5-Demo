@@ -25,7 +25,9 @@ public:
 	UActivatableWidget_MainLobby(const FObjectInitializer& ObjectInitializer);
 
 	virtual void NativeConstruct() override;
+
 	virtual void NativeDestruct() override;
+
 	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 
 protected:
@@ -55,7 +57,6 @@ protected:
 	void ClearChatHistory();
 
 private:
-
 	UFUNCTION()
 	void HandleCreateSessionComplete(bool bSuccess);
 
@@ -82,61 +83,41 @@ private:
 	void JoinRoomByIndex(int32 SessionIndex, const FString& HostName, bool bShowWaitingRoom = true);
 
 	bool bQuickStartPending = false;
-
 	bool bJoinDialogPending = false;
-
 	int32 PendingJoinSessionIndex = INDEX_NONE;
-
 	FString PendingJoinHostName;
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_QuickStart;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_Play;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_RoomList;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_CreateRoom;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UWidgetSwitcher> Switcher_Pages;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UListView> ListView_Rooms;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_RefreshRooms;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_CreateTitle;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_RoomNameLabel;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UEditableTextBox> EditableText_RoomName;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_MaxPlayersLabel;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<USlider> Slider_MaxPlayers;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_MaxPlayersValue;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_ConfirmCreate;
-
 	UPROPERTY(EditAnywhere)
 	TSoftClassPtr<UBaseCommonActivatableWidget> WaitingRoomClass;
-
 	UPROPERTY(EditAnywhere)
 	TSoftClassPtr<UBaseCommonActivatableWidget> JoinConfirmDialogClass;
-
 	bool bHandlersBound = false;
-
 	FTimerHandle AutoRefreshTimerHandle;
 };

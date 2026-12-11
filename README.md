@@ -1,191 +1,116 @@
 # UE5-Demo
 
-**类 PUBG 第一人称射击 Demo，UE5.6 C++ 独立开发，含 GAS 战斗系统、背包数据与实例分离架构、CommonUI 界面与网络同步**
+基于 UE5.6 的 C++ 大逃杀 Demo，单人独立开发。包含从大厅开房、匹配进图、局内搜刮与交火、缩圈、倒地救援、淘汰结算到观战的完整对局链路；另有一套 MassEntity + StateTree 驱动的丧尸集群关卡模式。
+
+🎬 **演示视频**：[27 届 UE5 C++ 客户端_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV19hCHzCEMb/?spm_id_from=333.1387.homepage.video_card.click)
+
+🛠 **技术栈**：GAS｜数据/实例分离背包 + Fragment｜FastArray 增量同步｜CommonUI + WidgetStack｜EnhancedInput｜MassEntity + StateTree｜Steam Sockets / IP 直连 + 延迟补偿
 
 ---
 
-## 演示视频
+## 💻 核心功能
 
-> 上传演示视频后，把下面链接替换为真实地址。两种方式二选一：
-> - **GitHub 附件内嵌播放**（mp4 需 ≤10 MB）：在仓库 Issue 评论框拖入视频，复制生成的 `https://github.com/user-attachments/assets/...` 链接，单独贴在下方。
-> - **B站外链跳转**：把下方括号里的链接换成 B站视频地址。
+### 🎮 对局流程与机制
 
-[![UE5-Demo 实机演示](docs/demo-cover.jpg)](https://www.bilibili.com/video/BV号待替换)
+- **全链路闭环**：大厅开房 → 房间列表检索 → 组队 → 匹配池收人 → 跨地图旅行（队伍标识随 Travel 传递并合并）→ 局内 → 淘汰结算 → 返回大厅
+- **安全区机制**：多阶段缩圈（等待 / 收缩 / 间隔）+ 每秒区外伤害与视觉处理
+- **倒地与救援**：服务器计时校验距离与状态，双方显示倒计时，中断可取消
+- **淘汰观战**：优先击杀者与队友，无目标退回大厅；判胜立即下发，胜方弹「大吉大利」，其余玩家统一回大厅
+- **载具原型**：与出生点、物品点共用表驱动生成；C++ 负责刷点与网络复制，蓝图侧实现乘降交互（手感与碰撞伤害打磨中）
 
----
+### 🎒 数据驱动的背包系统
 
-## 项目概述
+- **架构分离**：`BackpackItemDefinition`（全场共享静态配置，不复制）+ `BackpackItemInstance`（运行时数据，Replicated）
+- **Fragment 扩展**：13 种 Fragment（武器 / 弹药 / 配件 / 装备 / 药品 / 投掷物等）自由组合，新增道具只需加子类，核心逻辑不动
+- **双重容量判定**：按重量与格数双重判定；支持背包内与跨槽位的拖拽、视觉跟随
+- **交互**：射线拾取，武器自动填槽，配件自动装枪，各槽位带悬停 Tooltip；战利品按概率与时间预算分帧生成，死亡生成死亡盒
 
-这是一个独立开发的类 PUBG 第一人称射击 Demo，基于 UE5.6 C++ 实现。项目对标 PUBG 核心体验，聚焦战斗手感、背包系统与游戏内 UI，采用数据与实例分离的工程化架构设计，当前在编辑器 PIE 多窗口模式下基本跑通 2–4 人角色与背包的多端同步逻辑。
+### ⚔️ 战斗与网络同步（GAS）
 
----
+- **属性与技能**：GAS 驱动（伤害 / 治疗 / 容量修正等），GameplayTag 管理技能可用性与动画层
+- **武器系统**：多槽位切枪（蒙太奇 + 动画层），全自动 / 半自动 / 点射；换弹三段动画通知（服务器校验完成时刻）；机瞄与肩射平滑插值、按发记账的后坐力回正
+- **网络表现**：枪火、弹道、命中特效走 NetMulticast；投掷物抛物线计算 + 爆炸范围判定
+- **击杀反馈**：击杀提示堆叠，右上角全场播报（击杀者 / 受害者 / 队友三视角文案），毒死提示
 
-## 核心技术栈
+### 🏃‍♂️ 角色与动画
 
-- **GAS（Gameplay Ability System）**：战斗系统核心
-- **背包数据与实例分离架构**：UObject 默认子对象 + Fragment 组合
-- **FastArray 增量同步**：背包数据网络同步
-- **CommonUI + WidgetStack**：游戏内界面系统
-- **EnhancedInput**：输入映射与按键换绑方案
-- **网络同步**：Replicated 属性 + RPC + FastArray
+- 八方向移动、走跑蹲趴、Q/E 侧身探身
+- **IK 与动态对齐**：武器 IK 绑定握把，RootYawOffset 旋转补偿；攀爬翻越通过射线检测 + MotionWarping 对齐落点
+- 动画层接口分离五套动画层（徒手 / 步枪 / 手枪 / 近战 / 投掷）
 
----
+### 🖥️ UI 与 HUD
 
-## 演示视频
+- 28 个 `ActivatableWidget` + 13 个 `CommonUserWidget`，统一 WidgetStack 管理层级与输入模式
+- 大厅全套交互（开房 / 房间列表 / 角色预览 / 准备 / 踢人）
+- 局内 HUD（血条 / 准星 / 罗盘 / 装备栏 / 弹药 / 拾取提示）
+- 大地图与标记（自身 / 队友 / 标点），队伍频道聊天（系统消息单播不重复）
 
-## 已实现功能
+### 🧟 Mass 丧尸模式（性能展示）
 
-### 1. 背包系统（数据与实例分离架构）
+- **架构**：MassEntity 承载实体，移动 / 索敌 / 攻击由 Processor 批量处理，不走 Actor Tick；StateTree 做决策（追逐 / 出拳，带阈值死区避免抖动）
+- **数据驱动**：数量 / 血量 / 速度 / 伤害 / 掉落全 DataTable 配置；关卡表驱动推进
+- **极致优化**：索敌只查附近小列表；身边避让与命中判定走空间哈希（单元格 200，固定查 3×3 邻域）；表现层用实例化 Processor + 僵尸 Actor 承担受击反馈
 
-**设计理念：**
-
-- **UBackpackItemDefinition**：静态配置数据（名称、描述、图标、类型），UObject 默认子对象，所有玩家共享，不参与网络复制
-- **UBackpackItemInstance**：运行时实例数据（数量、属性、附件），通过 Replicated 网络同步
-- **UBackpackItemFragment**：碎片组合扩展，支持武器、弹药、护甲、药品、负重等子结构
-
-**核心特性：**
-
-- 数据与实例分离：静态配置不复制，实例数据增量同步
-- Fragment 组合扩展：每种道具类型自定义 Fragment 类，核心背包逻辑无需改动
-- FastArray 增量同步：只同步变化的背包条目
-- 背包容量管理：通过 GameplayEffect 修改最大容量
-- 武器槽位系统：主武器1、主武器2、副武器、近战、投掷
-- 装备槽位系统：头盔、护甲、背包等
-- 附件系统：武器配件（瞄准镜、消音器、弹匣等）
-- 拖拽交互：背包 UI DragDrop 操作
-
-### 2. GAS 战斗系统
-
-- **AttributeSet**：血量（Health、MaxHealth）、背包容量（BackpackCapacity、MaxBackpackCapacity）
-- **GameplayEffect**：修改属性数值
-- **GameplayTag**：状态标记（如"State.Dead"、"Weapon.Rifle"）
-- 客户端预测 + 服务器校验回滚
-
-### 3. 武器系统
-
-- **多武器槽位**：主武器1、主武器2、副武器、近战、投掷
-- **开火模式**：全自动、半自动、点射（Burst）
-- **换弹系统**：换弹动画 Montage，服务器端校验
-- **武器切换**：切换动画、武器槽位管理
-- **后坐力系统**：连续开火后坐力扩散，准星扩散动画
-- **开火效果**：枪口火焰、弹道痕迹、命中特效（NetMulticast 广播）
-
-### 4. 动画系统
-
-- **八方向移动**：CharacterGait（走、跑、蹲）
-- **姿态切换**：站立、蹲、趴
-- **动画层接口（ALI）**：武器动画层分离（徒手、步枪、手枪、近战、投掷）
-- **QE 侧身探身**：按 Q/E 身体左右倾斜，掩体后探头射击
-- **武器 IK 实时绑定**：手臂动态对齐武器握把插槽，持枪时自然握枪
-- **武器动画同步**：切换武器动画、换弹动画
-- **RootYawOffset**：旋转补偿
-
-### 5. UI 系统（CommonUI）
-
-- **WidgetStack**：界面层级管理
-- **背包 UI**：物品列表、拖拽、装备栏
-- **准星系统**：准星扩散动画、中心点
-- **罗盘系统**：方位指示
-- **装备栏**：角色装备展示
-- **输入模式锁止**：背包打开时锁定角色移动，鼠标可控制 UI
-
-### 6. 网络同步
-
-- **Replicated 属性**：角色状态、背包数据
-- **RPC**：Server RPC（客户端调用服务器执行）、NetMulticast（服务器广播所有客户端）
-- **FastArray 增量同步**：背包条目增量同步
-- **PIE 多窗口验证**：2–4 人多端同步逻辑验证
-
-### 7. 输入系统（EnhancedInput）
-
-- 多键映射与上下文绑定
-- 按键换绑方案设计（DataAsset 驱动映射表）
-- 输入模式自动切换
-
-### 8. 拾取系统
-
-- Sphere 碰撞检测
-- APickupItem 拾取物 Actor
-- 委托事件广播（进入/离开拾取范围）
-- 服务器端权威拾取逻辑
+🔥 **实测数据（`stat unit` 截图）**：一万实体、3840×2160 原生 4K、RenderRes 100%、超高画质，**48.08 FPS**（Frame 20.80 ms / **Game 14.71 ms** / **GPU 19.16 ms**，Draw Calls 2346）。瓶颈在 GPU，逻辑线程仅占 15 ms。
 
 ---
 
-## 项目结构
+## 🌐 网络架构
+
+- **同步机制**：Replicated 属性 + FastArray 增量同步 + Server / Client RPC + NetMulticast 表现广播 + 旅行参数传递
+- **延迟补偿（Lag Compensation）**：`LagCompensationSubsystem` 保存 **1.2 秒**位置历史（**30 Hz** 采样），命中判定时通过 `RewindTraceHit` 回溯到开火时刻的敌方位置，实现服务端权威防作弊与手感补偿
+- **联机方案**：Steam Sockets / IP 直连，默认端口 7777，在 PIE 多窗口与打包版多进程下验证组队、淘汰与结算
+
+---
+
+## 📁 目录结构
 
 ```
 PUBG/
 ├── Source/PUBG/
 │   ├── Public/
-│   │   ├── Object/                    # 背包数据与实例
-│   │   │   ├── BackpackItemDefinition.h    # 静态配置（UObject 默认子对象）
-│   │   │   ├── BackpackItemInstance.h      # 运行时实例（网络同步）
-│   │   │   ├── BackpackItemFragment.h      # Fragment 基类
-│   │   │   ├── BackpackItemFragment_Weapon.h    # 武器碎片
-│   │   │   ├── BackpackItemFragment_Ammo.h     # 弹药碎片
-│   │   │   ├── BackpackItemFragment_Durability.h # 耐久碎片
-│   │   │   ├── BackpackItemFragment_Heal.h       # 药品碎片
-│   │   │   ├── BackpackItemFragment_Weight.h    # 负重碎片
-│   │   │   └── ...                              # 其他碎片
-│   │   ├── AttributeSystem/
-│   │   │   └── CharacterAttributeSet.h   # GAS 属性集
-│   │   ├── ActorComponent/
-│   │   │   └── BackpackManagerComponent.h # 背包管理组件
-│   │   ├── Character/
-│   │   │   └── PlayerCharacter.h          # 角色主类
-│   │   ├── AnimInstance/
-│   │   │   ├── CharacterAnimInstance.h    # 动画实例
-│   │   │   └── CharacterAnimLayerInstance.h # 动画层接口
-│   │   ├── CommonActivatableWidget/      # UI 组件
-│   │   ├── GameplayAbility/               # GAS 技能
-│   │   └── ...
+│   │   ├── Actor/                    # 拾取物、子弹、手雷、死亡盒、刷点、安全区、观战相机
+│   │   ├── ActorComponent/           # BackpackManagerComponent
+│   │   ├── AttributeSet/             # CharacterAttributeSet
+│   │   ├── AbilitySystemComponent/   # CharacterAbilitySystemComponent
+│   │   ├── Character/                # PlayerCharacter
+│   │   ├── PlayerController/         # GlobalPlayerController
+│   │   ├── PlayerState/              # GlobalPlayerState
+│   │   ├── GameMode/                 # LobbyGameMode / PlayGameMode / PUBGGameHUD
+│   │   ├── GameInstanceSubsystem/    # 房间、匹配池、会话与旅行
+│   │   ├── GameplayAbility/          # 绷带、拳击、攀爬翻越
+│   │   ├── Object/                   # 背包定义 / 实例 / 13 种 Fragment
+│   │   ├── AnimInstance/             # 动画实例与动画层接口
+│   │   ├── AnimNotify/               # 换弹三段、脚步、切枪
+│   │   ├── CommonActivatableWidget/  # 28 个界面
+│   │   ├── CommonUserWidget/         # 13 个列表项与控件
+│   │   ├── Mass/                     # 生成器、StateTree 任务、子系统、Processor
+│   │   ├── Subsystem/                # LagCompensationSubsystem
+│   │   ├── Settings/                 # 用户设置
+│   │   └── Localization/             # 本地化工具库
 │   └── PUBG.Build.cs
-├── Content/                     # 资产目录（不公开）
-└── Config/                      # 配置文件
+├── Content/                          # 资产目录（不公开）
+└── Config/                           # 工程配置、网络驱动、碰撞与输入
 ```
 
 ---
 
-## 技术亮点
+## ⚠️ 已知限制
 
-1. **数据与实例分离架构**：静态配置（UObject 默认子对象）与运行时实例分离，每种道具自定义 Fragment，核心背包逻辑无需改动
-2. **FastArray 增量同步**：背包条目只同步变化部分，网络效率高
-3. **动画层接口（ALI）**：武器动画层分离，支持多武器槽位
-4. **CommonUI + WidgetStack**：界面层级管理，输入模式自动切换
-5. **EnhancedInput 输入系统**：多键映射，按键换绑方案设计
-
----
-
-## 当前进展
-
-**已完成核心：**
-
-- 背包数据与实例分离架构已完整实现
-- 多人 PIE 测试已跑通（2–4 人角色与背包多端同步）
-
-**其他已完成：**
-
-- 角色移动、射击等核心战斗循环
-- 具备引擎侧问题排查能力，独立定位并修复同步错位、动画抽动等问题
+- `Content` 资产未公开，克隆后可以编译，但无法直接运行完整游戏
+- Mass 丧尸模式为本地关卡演示，不与联机对局混合
+- 载具为蓝图原型，驾驶手感与网络同步未完全打磨
+- 暂无专用服务器与十人以上同局验证
+- 天气与完整音效库尚未实现
 
 ---
 
-## 后续规划
+## 🚀 后续规划
 
-- **游戏性玩法扩展**：
-  - 攀爬/翻越系统（射线检测墙面、翻越障碍物）
-  - 投掷物抛物线预测（手雷、烟雾弹）
-  - 载具系统（驾驶、乘坐）
-  - 天气与环境系统（雾、雨、昼夜循环）
-  - 音效系统（枪声、脚步、环境音）
-- **系统优化**：
-  - 网络同步性能优化（减少同步数据量）
-  - 背包 UI 交互优化（拖拽手感、排序）
-  - 动画系统优化（ blending 过渡、IK 贴合）
-- **联机与部署**：
-  - 匹配流程完善
-  - 专用服务器部署
-  - 10 人同局联机演示
+- **玩法**：投掷物抛物线预测、天气与昼夜、载具手感与碰撞伤害
+- **表现**：动画混合过渡与 IK 贴合、音效库补全、僵尸行为细化
+- **联机**：专用服务器、匹配池扩容、十人同局演示
+- **工程**：同步数据量压缩、背包 UI 手感与排序、打包体积裁剪
 
 ---
 

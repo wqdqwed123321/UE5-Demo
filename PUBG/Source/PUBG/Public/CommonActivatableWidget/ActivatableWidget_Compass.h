@@ -20,10 +20,8 @@ protected:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> CompassStrip;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> CenterMarker;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> CurrentHeadingText;
 
@@ -33,7 +31,6 @@ private:
 
 	UPROPERTY(EditDefaultsOnly)
 	int32 HeadingRounding = 5;
-
 	UPROPERTY(EditDefaultsOnly)
 	float CompassYawOffset = 180.f;
 };

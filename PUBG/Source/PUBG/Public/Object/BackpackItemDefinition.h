@@ -17,22 +17,16 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintPure, meta = (DeterminesOutputType = "ItemFragmentClass"))
 	static UBackpackItemFragment* FindBackpackItemFragmentByClass(TSubclassOf<UBackpackItemDefinition> ItemDefinitionClass, TSubclassOf<UBackpackItemFragment> ItemFragmentClass);
 
-public:
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	FText ItemName;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	FText ItemDescription;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	TObjectPtr<UTexture2D> Icon;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	TObjectPtr<UStaticMesh> WorldMesh;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	EItemType ItemType = EItemType::None;
-
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Instanced)
 	TArray<TObjectPtr<UBackpackItemFragment>> Fragments;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TObjectPtr<UTexture2D> Icon;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	FText ItemDescription;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	FText ItemName;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	EItemType ItemType = EItemType::None;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TObjectPtr<UStaticMesh> WorldMesh;
 };

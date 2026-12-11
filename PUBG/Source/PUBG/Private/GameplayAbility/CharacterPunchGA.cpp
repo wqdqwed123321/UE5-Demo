@@ -44,7 +44,6 @@ bool UCharacterPunchGA::CanActivateAbility(const FGameplayAbilitySpecHandle Hand
 	const UCharacterMovementComponent* Movement = Char->GetCharacterMovement();
 	if (Movement && Movement->IsFalling() && Char->GetCharacterHeldSlot() == ECharacterHeldSlot::Unarmed)
 	{
-		UE_LOG(LogTemp, Verbose, TEXT("PUBGPunch: blocked, unarmed punch in air"));
 		return false;
 	}
 
@@ -255,27 +254,19 @@ void UCharacterPunchGA::PerformHitTrace()
 
 	if (!DamageEffectClass)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGPunch: %s 没有配 DamageEffectClass，伤害不会生效"), *Char->GetName());
 		return;
 	}
 	if (Victim->GetLifeState() != ECharacterLifeState::Alive && Victim->GetLifeState() != ECharacterLifeState::Downed)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGPunch: %s 状态=%d 不允许受击"), *Victim->GetName(), (int32)Victim->GetLifeState());
 		return;
 	}
-
 
 	UAbilitySystemComponent* SourceASC = Char->GetAbilitySystemComponent();
 	UAbilitySystemComponent* TargetASC = Victim->GetAbilitySystemComponent();
 	if (!SourceASC || !TargetASC)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGPunch: %s 打到 %s 但 ASC 缺失（Source=%d Target=%d）"),
-			*Char->GetName(), *Victim->GetName(), SourceASC != nullptr, TargetASC != nullptr);
 		return;
 	}
-
-	UE_LOG(LogTemp, Warning, TEXT("PUBGPunch: %s 打中 %s（状态=%d）伤害=%.1f"),
-		*Char->GetName(), *Victim->GetName(), (int32)Victim->GetLifeState(), PunchDamage);
 
 	FGameplayEffectContextHandle ContextHandle = SourceASC->MakeEffectContext();
 

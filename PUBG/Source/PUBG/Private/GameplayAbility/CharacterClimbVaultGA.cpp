@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "GameplayAbility/CharacterClimbVaultGA.h"
 
 #include "MotionWarpingComponent.h"
@@ -50,8 +52,6 @@ void UCharacterClimbVaultGA::ActivateAbility(const FGameplayAbilitySpecHandle Ha
 		const FVector BackDir = -Char->GetActorForwardVector();
 		Char->SetActorLocation(Char->GetActorLocation() + BackDir * BackOff, true);
 
-		UE_LOG(LogTemp, Warning, TEXT("PUBGClimb: %s 离墙太近(%.1f)，后退 %.1f 到 %.1f 再爬"),
-			*Char->GetName(), Result.WallDistance, BackOff, MinStandOff);
 	}
 
 	const float HalfH = Char->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
@@ -81,10 +81,6 @@ void UCharacterClimbVaultGA::ActivateAbility(const FGameplayAbilitySpecHandle Ha
 		Char->Multicast_PlayClimbMontage(Montage);
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("PUBGClimb: %s 触发攀爬 %s 高度=%.0f 蒙太奇=%s"),
-		*Char->GetName(),
-		Char->HasAuthority() ? TEXT("服务端") : (Char->IsLocallyControlled() ? TEXT("本地预测") : TEXT("其他")),
-		Result.ObstacleHeight, *Montage->GetName());
 
 	UAbilityTask_PlayMontageAndWait* Task = UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(this, NAME_None, Montage, 1.f, NAME_None, false);
 	Task->OnCompleted.AddDynamic(this, &UCharacterClimbVaultGA::OnMontageFinished);
@@ -107,21 +103,29 @@ void UCharacterClimbVaultGA::EndAbility(const FGameplayAbilitySpecHandle Handle,
 			}
 		}
 
-		if (UWorld* World = Char->GetWorld())
+		if (Char->HasAuthority())
 		{
-			UCapsuleComponent* Capsule = Char->GetCapsuleComponent();
-			const float HalfH = Capsule->GetScaledCapsuleHalfHeight();
-			const FVector CurLoc = Char->GetActorLocation();
-
-			FHitResult LandHit;
-			FCollisionQueryParams LandParams(SCENE_QUERY_STAT(ClimbLand), false, Char);
-			if (World->LineTraceSingleByChannel(LandHit,
-				CurLoc + FVector(0.f, 0.f, HalfH),
-				CurLoc - FVector(0.f, 0.f, HalfH + 60.f), ECC_Visibility, LandParams))
+			if (UWorld* World = Char->GetWorld())
 			{
-				FVector NewLoc = CurLoc;
-				NewLoc.Z = LandHit.ImpactPoint.Z + HalfH;
-				Char->SetActorLocation(NewLoc, false, nullptr, ETeleportType::TeleportPhysics);
+				UCapsuleComponent* Capsule = Char->GetCapsuleComponent();
+				const float HalfH = Capsule->GetScaledCapsuleHalfHeight();
+				const FVector CurLoc = Char->GetActorLocation();
+
+				FHitResult LandHit;
+				FCollisionQueryParams LandParams(SCENE_QUERY_STAT(ClimbLand), false, Char);
+				if (World->LineTraceSingleByChannel(LandHit,
+					CurLoc + FVector(0.f, 0.f, HalfH - 4.f),
+					CurLoc - FVector(0.f, 0.f, HalfH + 40.f), ECC_Visibility, LandParams))
+				{
+					FVector NewLoc = CurLoc;
+					NewLoc.Z = LandHit.ImpactPoint.Z + HalfH;
+
+					const float DeltaZ = NewLoc.Z - CurLoc.Z;
+					if (FMath::Abs(DeltaZ) > 8.f)
+					{
+						Char->SetActorLocation(NewLoc, true, nullptr, ETeleportType::None);
+					}
+				}
 			}
 		}
 

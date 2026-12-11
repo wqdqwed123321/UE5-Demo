@@ -65,32 +65,24 @@ public:
 protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	float CountdownDuration = 3.0f;
-
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	float CountdownTickInterval = 0.1f;
-
 	UPROPERTY(BlueprintReadOnly)
 	float RemainingTime = 0.f;
-
 	UPROPERTY(BlueprintReadOnly)
 	float TotalTime = 0.f;
-
 	UPROPERTY(BlueprintReadOnly)
 	int32 RemainingSeconds = 0;
-
 	UPROPERTY(BlueprintReadOnly)
 	int32 TotalSeconds = 0;
-
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	int32 CountdownSeconds = 60;
 
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> CountdownText;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UImage> ProgressCircleImage;
-
 	UPROPERTY(EditDefaultsOnly, Category = "Countdown")
 	FName ProgressParameterName = TEXT("Progress");
 

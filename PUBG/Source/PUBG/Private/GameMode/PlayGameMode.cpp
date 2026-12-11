@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "GameMode/PlayGameMode.h"
 
 #include "Actor/ZoneManager.h"
@@ -12,6 +14,12 @@
 #include "PlayerController/GlobalPlayerController.h"
 #include "Character/PlayerCharacter.h"
 #include "EngineUtils.h"
+#include "GameMode/PUBGGameHUD.h"
+
+APlayGameMode::APlayGameMode()
+{
+	HUDClass = APUBGGameHUD::StaticClass();
+}
 
 void APlayGameMode::InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage)
 {
@@ -46,7 +54,6 @@ void APlayGameMode::AssignTeam(AGlobalPlayerState* PlayerState)
 
 	if (PlayerState->GetTeamId() != FGenericTeamId::NoTeam)
 	{
-		UE_LOG(LogTemp, Log, TEXT("PUBGTeam: %s 已分配 team %d, 跳过重复分配"), *PlayerState->GetPlayerName(), (int32)PlayerState->GetTeamId().GetId());
 		return;
 	}
 
@@ -54,14 +61,13 @@ void APlayGameMode::AssignTeam(AGlobalPlayerState* PlayerState)
 	if (MapName.Contains(TEXT("Untitled")))
 	{
 		PlayerState->SetTeamId(FGenericTeamId(1));
-		UE_LOG(LogTemp, Log, TEXT("PUBGTeam: %s 测试图 -> 强制 team 1"), *PlayerState->GetPlayerName());
 		return;
 	}
 
 	FGuid PartyID = FGuid();
 	if (UMatchSessionSubsystem* SessionSub = GetGameInstance()->GetSubsystem<UMatchSessionSubsystem>())
 	{
-		PartyID = SessionSub->GetPartyIDForPlayer(PlayerState->GetPlayerName());
+		PartyID = SessionSub->GetPartyIDForPlayer(UMatchSessionSubsystem::GetPlayerKey(PlayerState));
 	}
 	if (!PartyID.IsValid())
 	{
@@ -76,7 +82,6 @@ void APlayGameMode::AssignTeam(AGlobalPlayerState* PlayerState)
 	if (const uint8* ExistingTeam = TeamByParty.Find(PartyID))
 	{
 		PlayerState->SetTeamId(FGenericTeamId(*ExistingTeam));
-		UE_LOG(LogTemp, Log, TEXT("PUBGTeam: %s PartyID=%s -> existing team %d"), *PlayerState->GetPlayerName(), *PartyID.ToString(), (int32)*ExistingTeam);
 		return;
 	}
 
@@ -84,7 +89,6 @@ void APlayGameMode::AssignTeam(AGlobalPlayerState* PlayerState)
 	NextTeamIndex++;
 	TeamByParty.Add(PartyID, NewTeam);
 	PlayerState->SetTeamId(FGenericTeamId(NewTeam));
-	UE_LOG(LogTemp, Log, TEXT("PUBGTeam: %s PartyID=%s -> new team %d"), *PlayerState->GetPlayerName(), *PartyID.ToString(), (int32)NewTeam);
 }
 
 void APlayGameMode::ReassignTeam(AGlobalPlayerState* PlayerState)
@@ -100,16 +104,11 @@ void APlayGameMode::ReassignTeam(AGlobalPlayerState* PlayerState)
 	const FGuid PartyID = PlayerState->GetPartyID();
 	if (!PartyID.IsValid()) return;
 
-	if (const uint8* ExistingTeam = TeamByParty.Find(PartyID))
+	const uint8 CurrentTeam = PlayerState->GetTeamId().GetId();
+	if (!TeamByParty.Contains(PartyID))
 	{
-		const uint8 CurrentTeam = PlayerState->GetTeamId().GetId();
-		PlayerState->SetTeamId(FGenericTeamId(*ExistingTeam));
-		UE_LOG(LogTemp, Log, TEXT("PUBGTeam: %s PartyID=%s -> merged team %d (was %d)"), *PlayerState->GetPlayerName(), *PartyID.ToString(), (int32)*ExistingTeam, (int32)CurrentTeam);
-		return;
+		TeamByParty.Add(PartyID, CurrentTeam);
 	}
-
-	TeamByParty.Add(PartyID, PlayerState->GetTeamId().GetId());
-	UE_LOG(LogTemp, Log, TEXT("PUBGTeam: %s PartyID=%s -> keep team %d"), *PlayerState->GetPlayerName(), *PartyID.ToString(), (int32)PlayerState->GetTeamId().GetId());
 }
 
 AActor* APlayGameMode::ChoosePlayerStart_Implementation(AController* Player)
@@ -165,7 +164,7 @@ void APlayGameMode::BeginPlay()
 		Oss->NotifyPoolMatchStart(GamePort);
 	}
 
-	GetWorldTimerManager().SetTimer(WinCheckTimer, this, &APlayGameMode::CheckWinCondition, 2.f, true, 10.f);
+	GetWorldTimerManager().SetTimer(WinCheckTimer, this, &APlayGameMode::CheckWinCondition, 2.f, true, 3.f);
 }
 
 void APlayGameMode::Tick(float DeltaSeconds)
@@ -198,7 +197,6 @@ APawn* APlayGameMode::SpawnDefaultPawnAtTransform_Implementation(AController* Ne
 	APawn* ResultPawn = GetWorld()->SpawnActor<APawn>(PawnClass, SpawnTransform, SpawnInfo);
 	if (!ResultPawn)
 	{
-		UE_LOG(LogGameMode, Warning, TEXT("SpawnDefaultPawnAtTransform: Couldn't spawn Pawn of type %s at %s"), *GetNameSafe(PawnClass), *SpawnTransform.ToHumanReadableString());
 	}
 	return ResultPawn;
 }
@@ -231,28 +229,50 @@ void APlayGameMode::NotifyPlayerEliminated(AGlobalPlayerState* PlayerState)
 	if (!PlayerState) return;
 
 	EliminatedPlayers.Add(PlayerState);
-	UE_LOG(LogTemp, Log, TEXT("PUBGPlay: %s 离开比赛，按淘汰处理"), *PlayerState->GetPlayerName());
 	CheckWinCondition();
+}
+
+uint16 APlayGameMode::MakeTeamKey(const AGlobalPlayerState* PS, int32 Index)
+{
+	if (!PS) return 65535;
+
+	const FGuid PartyId = PS->GetPartyID();
+	if (PartyId.IsValid())
+	{
+		return static_cast<uint16>(1000 + GetTypeHash(PartyId) % 30000);
+	}
+
+	const FGenericTeamId TeamId = PS->GetTeamId();
+	if (TeamId.GetId() != FGenericTeamId::NoTeam.GetId())
+	{
+		return TeamId.GetId();
+	}
+
+	return static_cast<uint16>(40000 + Index % 50);
 }
 
 void APlayGameMode::CheckWinCondition()
 {
 	if (bMatchEnded || !GetWorld()) return;
 
-	TMap<uint8, int32> AliveByTeam;
+	TMap<uint16, int32> AliveByTeam;
 	int32 AliveTotal = 0;
 	int32 PlayerIndex = 0;
 	for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
 	{
 		APlayerController* PC = It->Get();
 		AGlobalPlayerState* PS = PC ? PC->GetPlayerState<AGlobalPlayerState>() : nullptr;
-		APlayerCharacter* Char = PC ? Cast<APlayerCharacter>(PC->GetPawn()) : nullptr;
-		if (!PS || !Char)
+		if (!PS)
 		{
 			++PlayerIndex;
 			continue;
 		}
-		if (EliminatedPlayers.Contains(PS))
+
+		const uint16 TeamKey = APlayGameMode::MakeTeamKey(PS, PlayerIndex);
+		SeenTeamKeys.Add(TeamKey);
+
+		APlayerCharacter* Char = Cast<APlayerCharacter>(PC->GetPawn());
+		if (!Char || EliminatedPlayers.Contains(PS))
 		{
 			++PlayerIndex;
 			continue;
@@ -260,41 +280,48 @@ void APlayGameMode::CheckWinCondition()
 
 		if (Char->GetLifeState() != ECharacterLifeState::Dead)
 		{
-			uint8 TeamKey = PS->GetTeamId().GetId();
-			if (TeamKey == FGenericTeamId::NoTeam.GetId())
-			{
-				TeamKey = static_cast<uint8>(200 + PlayerIndex % 50);
-			}
-
 			AliveByTeam.FindOrAdd(TeamKey)++;
 			AliveTotal++;
 		}
 		++PlayerIndex;
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGPlay: win-check alive=%d teams=%d joined=%d/%d"), AliveTotal, AliveByTeam.Num(), NextPlayerSlot, ExpectedMatchPlayers);
 
-	if (!bAllExpectedPlayersJoined)
+	if (SeenTeamKeys.Num() < 2) return;
+
+	if (AliveByTeam.Num() > 1) return;
+
+	uint16 WinTeamId = 0;
+	if (AliveByTeam.Num() == 1)
 	{
-		if (NextPlayerSlot < ExpectedMatchPlayers) return;
-		bAllExpectedPlayersJoined = true;
+		WinTeamId = AliveByTeam.begin().Key();
+		bHasLastAliveTeam = true;
+		LastAliveTeamId = WinTeamId;
 	}
-
-	if (AliveTotal <= 0 || AliveByTeam.Num() != 1) return;
+	else if (bHasLastAliveTeam)
+	{
+		WinTeamId = LastAliveTeamId;
+	}
+	else
+	{
+		return;
+	}
 
 	bMatchEnded = true;
 	GetWorldTimerManager().ClearTimer(WinCheckTimer);
-	const uint8 WinTeamId = AliveByTeam.begin().Key();
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGPlay: match ended, team %d wins"), (int32)WinTeamId);
 
+	const bool bAllEliminated = AliveByTeam.Num() == 0;
+
+	int32 WinnerIndex = 0;
 	for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
 	{
 		AGlobalPlayerController* PC = Cast<AGlobalPlayerController>(It->Get());
-		if (!PC) continue;
-		AGlobalPlayerState* PS = PC->GetPlayerState<AGlobalPlayerState>();
-		const bool bWinner = PS && !EliminatedPlayers.Contains(PS) && PS->GetTeamId().GetId() == WinTeamId;
-		PC->Client_MatchResult(bWinner);
+		AGlobalPlayerState* PS = PC ? PC->GetPlayerState<AGlobalPlayerState>() : nullptr;
+		const bool bSameTeam = PS && APlayGameMode::MakeTeamKey(PS, WinnerIndex) == WinTeamId;
+		const bool bWinner = bSameTeam && (bAllEliminated || !EliminatedPlayers.Contains(PS));
+		if (PC) PC->Client_MatchResult(bWinner);
+		++WinnerIndex;
 	}
 
 	GetWorldTimerManager().SetTimer(ReturnLobbyTimer, this, &APlayGameMode::ReturnEveryoneToLobby, ReturnToLobbyDelay, false);
@@ -305,7 +332,12 @@ void APlayGameMode::ReturnEveryoneToLobby()
 	UWorld* World = GetWorld();
 	if (!World) return;
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGPlay: match ended, returning everyone to lobby (%s)"), *LobbyMapURL);
-	World->ServerTravel(LobbyMapURL, false);
-}
 
+	for (FConstPlayerControllerIterator It = World->GetPlayerControllerIterator(); It; ++It)
+	{
+		if (AGlobalPlayerController* PC = Cast<AGlobalPlayerController>(It->Get()))
+		{
+			PC->Client_ReturnToOwnLobby(TEXT("MatchEnded"));
+		}
+	}
+}

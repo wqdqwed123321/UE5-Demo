@@ -37,10 +37,16 @@ void UActivatableWidget_WaitingRoom::CloseMenu()
 {
 	if (AGlobalPlayerController* OwningPC = Cast<AGlobalPlayerController>(GetOwningPlayerController()))
 	{
-		OwningPC->SetInputMode(FInputModeGameAndUI());
-		OwningPC->SetShowMouseCursor(true);
+		FInputModeGameOnly InputMode;
+		OwningPC->SetInputMode(InputMode);
+		OwningPC->SetShowMouseCursor(false);
 	}
 	DeactivateWidget();
+
+	if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
+	{
+		UISub->ClearStack(PUBGGameplayTag::PUBG_UI_Stack_Menu);
+	}
 }
 
 void UActivatableWidget_WaitingRoom::NativeConstruct()
@@ -254,13 +260,15 @@ void UActivatableWidget_WaitingRoom::RefreshPlayerCards()
 
 		if (SessionSub->HasPartyToRestore())
 		{
+			const ALobbyGameMode* LobbyMode = GetWorld() ? GetWorld()->GetAuthGameMode<ALobbyGameMode>() : nullptr;
+			const bool bMatchInProgress = LobbyMode && LobbyMode->IsMatchPool();
 			for (const FPartyMemberSnapshot& Member : SessionSub->GetPersistentPartyMembers())
 			{
 				if (PresentNames.Contains(Member.PlayerName)) continue;
 
 				UCommonUserWidget_PlayerCard* Card = CreateWidget<UCommonUserWidget_PlayerCard>(GetOwningPlayer(), PlayerCardClass);
 				if (!Card) continue;
-				Card->SetupPlayerCard(Index, Member.PlayerName, false, Member.bIsLeader, -1, false, true);
+				Card->SetupPlayerCard(Index, Member.PlayerName, false, Member.bIsLeader, -1, false, bMatchInProgress);
 				WrapBox_Players->AddChild(Card);
 				++Index;
 			}

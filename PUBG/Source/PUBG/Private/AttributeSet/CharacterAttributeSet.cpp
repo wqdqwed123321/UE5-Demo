@@ -33,9 +33,6 @@ void UCharacterAttributeSet::PostGameplayEffectExecute(const struct FGameplayEff
 		if (Data.EvaluatedData.Magnitude < 0.f && GetWorld()
 			&& (GetWorld()->GetAuthGameMode<ALobbyGameMode>() || (PlayGM && PlayGM->IsMatchEnded())))
 		{
-			UE_LOG(LogTemp, Warning, TEXT("PUBGDmg: %s 命中大厅分支 mag=%.1f health %.1f -> %.1f"),
-				Char ? *Char->GetName() : TEXT("null"), Data.EvaluatedData.Magnitude, GetHealth(),
-				FMath::Clamp(GetHealth() - Data.EvaluatedData.Magnitude, 0.f, GetMaxHealth()));
 			SetHealth(FMath::Clamp(GetHealth() - Data.EvaluatedData.Magnitude, 0.f, GetMaxHealth()));
 			return;
 		}
@@ -48,10 +45,6 @@ void UCharacterAttributeSet::PostGameplayEffectExecute(const struct FGameplayEff
 			const float OldDowned = GetDownedHealth();
 			SetHealth(0.f);
 			SetDownedHealth(FMath::Clamp(OldDowned + Delta, 0.f, GetDownedMaxHealth()));
-
-			UE_LOG(LogTemp, Warning, TEXT("PUBGDmg: %s 倒地受击 mag=%.1f downed %.1f -> %.1f / %.1f"),
-				Char ? *Char->GetName() : TEXT("null"), Data.EvaluatedData.Magnitude,
-				OldDowned, GetDownedHealth(), GetDownedMaxHealth());
 
 			if (GetDownedHealth() <= 0.f)
 			{

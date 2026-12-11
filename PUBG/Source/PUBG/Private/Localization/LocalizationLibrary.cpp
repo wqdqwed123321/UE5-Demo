@@ -16,7 +16,6 @@ FString ULocalizationLibrary::GetCurrentLanguage()
 
 void ULocalizationLibrary::SetLanguage(const FString& LanguageCode)
 {
-
 	const FString NewCulture = LanguageCode.StartsWith(TEXT("en")) ? TEXT("en") : TEXT("zh-Hans");
 	FInternationalization::Get().SetCurrentCulture(NewCulture);
 	GConfig->SetString(*LanguageConfigSection, *LanguageConfigKey, *NewCulture, GGameUserSettingsIni);

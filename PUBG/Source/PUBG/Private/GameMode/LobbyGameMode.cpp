@@ -14,6 +14,12 @@
 #include "GameInstanceSubsystem/OnlineSessionSubsystem.h"
 #include "PlayerController/GlobalPlayerController.h"
 #include "PlayerState/GlobalPlayerState.h"
+#include "GameMode/PUBGGameHUD.h"
+
+ALobbyGameMode::ALobbyGameMode()
+{
+	HUDClass = APUBGGameHUD::StaticClass();
+}
 
 void ALobbyGameMode::InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage)
 {
@@ -103,7 +109,8 @@ void ALobbyGameMode::PostLogin(APlayerController* NewPlayer)
 
 void ALobbyGameMode::Logout(AController* Exiting)
 {
-	const FString ExitingName = Exiting && Exiting->GetPlayerState<AGlobalPlayerState>() ? Exiting->GetPlayerState<AGlobalPlayerState>()->GetPlayerName() : FString();
+	AGlobalPlayerState* ExitingPS = Exiting ? Exiting->GetPlayerState<AGlobalPlayerState>() : nullptr;
+	const FString ExitingName = ExitingPS ? ExitingPS->GetPlayerName() : FString();
 
 	Super::Logout(Exiting);
 
@@ -131,7 +138,6 @@ void ALobbyGameMode::BroadcastSystemMessage(const FString& Message)
 		}
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGLobby: system message %s"), *Message);
 }
 
 void ALobbyGameMode::PreLogin(const FString& Options, const FString& Address, const FUniqueNetIdRepl& UniqueId, FString& ErrorMessage)
@@ -142,7 +148,6 @@ void ALobbyGameMode::PreLogin(const FString& Options, const FString& Address, co
 	if (MaxPartySize > 0 && GetNumPlayers() >= MaxPartySize)
 	{
 		ErrorMessage = TEXT("PartyFull");
-		UE_LOG(LogTemp, Log, TEXT("PUBGLobby: reject %s - party full (%d/%d)"), *Address, GetNumPlayers(), MaxPartySize);
 	}
 }
 
@@ -195,7 +200,6 @@ void ALobbyGameMode::Tick(float DeltaSeconds)
 				SessionSub->SetExpectedMatchPlayers(FinalPlayers);
 			}
 
-			UE_LOG(LogTemp, Log, TEXT("PUBGLobby: Match travel (players=%d)"), FinalPlayers);
 			World->ServerTravel(MatchMapURL);
 		}
 		return;
@@ -237,7 +241,6 @@ void ALobbyGameMode::Tick(float DeltaSeconds)
 	{
 		bPendingMatchTravel = true;
 		MatchTravelDelay = MatchmakingTimeout;
-		UE_LOG(LogTemp, Log, TEXT("PUBGLobby: Match countdown (parties=%d, players=%d, wait=%.1fs)"), PartyCount, TotalPlayers, MatchmakingTimeout);
 	}
 }
 
@@ -251,13 +254,19 @@ void ALobbyGameMode::BeginPlay()
 	const FString CurrentMap = UGameplayStatics::GetCurrentLevelName(World, true);
 	if (!CurrentMap.Equals(TEXT("L_Lobby"), ESearchCase::IgnoreCase))
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGLobby: skip auto-listen, current map is %s"), *CurrentMap);
 		return;
 	}
 
 	if (World->GetNetMode() == NM_Standalone && World->WorldType != EWorldType::PIE)
 	{
-		World->ServerTravel(TEXT("/Game/PUBG/Level/L_Lobby?listen"));
+		UMatchSessionSubsystem* SessionSub = GetGameInstance() ? GetGameInstance()->GetSubsystem<UMatchSessionSubsystem>() : nullptr;
+		const bool bWaitingRejoin = SessionSub && SessionSub->HasPartyToRestore() && !SessionSub->IsPersistentPartyLeader();
+		static bool bLobbyListenTravelDone = false;
+		if (!bLobbyListenTravelDone && !bWaitingRejoin)
+		{
+			bLobbyListenTravelDone = true;
+			World->ServerTravel(TEXT("/Game/PUBG/Level/L_Lobby?listen"));
+		}
 	}
 }
 
@@ -338,7 +347,7 @@ void ALobbyGameMode::SnapshotParties()
 	{
 		if (const AGlobalPlayerState* GPS = Cast<AGlobalPlayerState>(PS))
 		{
-			SessionSub->RegisterPlayerParty(GPS->GetPlayerName(), GPS->GetPartyID());
+			SessionSub->RegisterPlayerParty(UMatchSessionSubsystem::GetPlayerKey(GPS), GPS->GetPartyID());
 		}
 	}
 }

@@ -200,6 +200,93 @@ void FOnNearbyContainerChanged_DelegateWrapper(const FMulticastScriptDelegate& O
 }
 // ********** End Delegate FOnNearbyContainerChanged ***********************************************
 
+// ********** Begin Class UBackpackManagerComponent Function OnRep_BackpackItems *******************
+struct Z_Construct_UFunction_UBackpackManagerComponent_OnRep_BackpackItems_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_UBackpackManagerComponent_OnRep_BackpackItems_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_UBackpackManagerComponent, nullptr, "OnRep_BackpackItems", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_UBackpackManagerComponent_OnRep_BackpackItems_Statics::Function_MetaDataParams), Z_Construct_UFunction_UBackpackManagerComponent_OnRep_BackpackItems_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_UBackpackManagerComponent_OnRep_BackpackItems()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_UBackpackManagerComponent_OnRep_BackpackItems_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(UBackpackManagerComponent::execOnRep_BackpackItems)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnRep_BackpackItems();
+	P_NATIVE_END;
+}
+// ********** End Class UBackpackManagerComponent Function OnRep_BackpackItems *********************
+
+// ********** Begin Class UBackpackManagerComponent Function OnRep_EquipmentSlots ******************
+struct Z_Construct_UFunction_UBackpackManagerComponent_OnRep_EquipmentSlots_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_UBackpackManagerComponent_OnRep_EquipmentSlots_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_UBackpackManagerComponent, nullptr, "OnRep_EquipmentSlots", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_UBackpackManagerComponent_OnRep_EquipmentSlots_Statics::Function_MetaDataParams), Z_Construct_UFunction_UBackpackManagerComponent_OnRep_EquipmentSlots_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_UBackpackManagerComponent_OnRep_EquipmentSlots()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_UBackpackManagerComponent_OnRep_EquipmentSlots_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(UBackpackManagerComponent::execOnRep_EquipmentSlots)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnRep_EquipmentSlots();
+	P_NATIVE_END;
+}
+// ********** End Class UBackpackManagerComponent Function OnRep_EquipmentSlots ********************
+
+// ********** Begin Class UBackpackManagerComponent Function OnRep_WeaponSlots *********************
+struct Z_Construct_UFunction_UBackpackManagerComponent_OnRep_WeaponSlots_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_UBackpackManagerComponent_OnRep_WeaponSlots_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_UBackpackManagerComponent, nullptr, "OnRep_WeaponSlots", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_UBackpackManagerComponent_OnRep_WeaponSlots_Statics::Function_MetaDataParams), Z_Construct_UFunction_UBackpackManagerComponent_OnRep_WeaponSlots_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_UBackpackManagerComponent_OnRep_WeaponSlots()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_UBackpackManagerComponent_OnRep_WeaponSlots_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(UBackpackManagerComponent::execOnRep_WeaponSlots)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnRep_WeaponSlots();
+	P_NATIVE_END;
+}
+// ********** End Class UBackpackManagerComponent Function OnRep_WeaponSlots ***********************
+
 // ********** Begin Class UBackpackManagerComponent Function Server_DropAttachment *****************
 struct BackpackManagerComponent_eventServer_DropAttachment_Parms
 {
@@ -1204,6 +1291,9 @@ void UBackpackManagerComponent::StaticRegisterNativesUBackpackManagerComponent()
 {
 	UClass* Class = UBackpackManagerComponent::StaticClass();
 	static const FNameNativePtrPair Funcs[] = {
+		{ "OnRep_BackpackItems", &UBackpackManagerComponent::execOnRep_BackpackItems },
+		{ "OnRep_EquipmentSlots", &UBackpackManagerComponent::execOnRep_EquipmentSlots },
+		{ "OnRep_WeaponSlots", &UBackpackManagerComponent::execOnRep_WeaponSlots },
 		{ "Server_DropAttachment", &UBackpackManagerComponent::execServer_DropAttachment },
 		{ "Server_DropEquipmentSlot", &UBackpackManagerComponent::execServer_DropEquipmentSlot },
 		{ "Server_DropItem", &UBackpackManagerComponent::execServer_DropItem },
@@ -1263,11 +1353,45 @@ struct Z_Construct_UClass_UBackpackManagerComponent_Statics
 		{ "IncludePath", "ActorComponent/BackpackManagerComponent.h" },
 		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GE_BackpackCapacity_SetByCaller_MetaData[] = {
-		{ "Category", "BackpackManagerComponent" },
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_BackpackItems_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_EquipmentSlots_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_NearbyDeathBoxes_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_NearbyPickupItems_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnEnterPickupRange_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnInventoryChanged_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnLeavePickupRange_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnNearbyContainerChanged_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnWeaponAttachmentsChanged_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_WeaponSlots_MetaData[] = {
 		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
 	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CapacitySetByCallerTag_MetaData[] = {
+		{ "Category", "BackpackManagerComponent" },
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DropItemClass_MetaData[] = {
+		{ "Category", "BackpackManagerComponent" },
+		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GE_BackpackCapacity_SetByCaller_MetaData[] = {
 		{ "Category", "BackpackManagerComponent" },
 		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
 	};
@@ -1279,61 +1403,30 @@ struct Z_Construct_UClass_UBackpackManagerComponent_Statics
 		{ "Category", "BackpackManagerComponent" },
 		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnEnterPickupRange_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnLeavePickupRange_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnInventoryChanged_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnWeaponAttachmentsChanged_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnNearbyContainerChanged_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_NearbyPickupItems_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_NearbyDeathBoxes_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_BackpackItems_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_WeaponSlots_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_EquipmentSlots_MetaData[] = {
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DropItemClass_MetaData[] = {
-		{ "Category", "BackpackManagerComponent" },
-		{ "ModuleRelativePath", "Public/ActorComponent/BackpackManagerComponent.h" },
-	};
 #endif // WITH_METADATA
-	static const UECodeGen_Private::FClassPropertyParams NewProp_GE_BackpackCapacity_SetByCaller;
-	static const UECodeGen_Private::FStructPropertyParams NewProp_CapacitySetByCallerTag;
-	static const UECodeGen_Private::FClassPropertyParams NewProp_GE_MaxBackpackCapacity_SetByCaller;
-	static const UECodeGen_Private::FStructPropertyParams NewProp_MaxCapacitySetByCallerTag;
-	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnEnterPickupRange;
-	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnLeavePickupRange;
-	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnInventoryChanged;
-	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnWeaponAttachmentsChanged;
-	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnNearbyContainerChanged;
-	static const UECodeGen_Private::FObjectPropertyParams NewProp_NearbyPickupItems_Inner;
-	static const UECodeGen_Private::FArrayPropertyParams NewProp_NearbyPickupItems;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_BackpackItems;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_EquipmentSlots;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_NearbyDeathBoxes_Inner;
 	static const UECodeGen_Private::FArrayPropertyParams NewProp_NearbyDeathBoxes;
-	static const UECodeGen_Private::FStructPropertyParams NewProp_BackpackItems;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_NearbyPickupItems_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_NearbyPickupItems;
+	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnEnterPickupRange;
+	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnInventoryChanged;
+	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnLeavePickupRange;
+	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnNearbyContainerChanged;
+	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnWeaponAttachmentsChanged;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_WeaponSlots;
-	static const UECodeGen_Private::FStructPropertyParams NewProp_EquipmentSlots;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_CapacitySetByCallerTag;
 	static const UECodeGen_Private::FClassPropertyParams NewProp_DropItemClass;
+	static const UECodeGen_Private::FClassPropertyParams NewProp_GE_BackpackCapacity_SetByCaller;
+	static const UECodeGen_Private::FClassPropertyParams NewProp_GE_MaxBackpackCapacity_SetByCaller;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_MaxCapacitySetByCallerTag;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
+		{ &Z_Construct_UFunction_UBackpackManagerComponent_OnRep_BackpackItems, "OnRep_BackpackItems" }, // 34559733
+		{ &Z_Construct_UFunction_UBackpackManagerComponent_OnRep_EquipmentSlots, "OnRep_EquipmentSlots" }, // 2794198391
+		{ &Z_Construct_UFunction_UBackpackManagerComponent_OnRep_WeaponSlots, "OnRep_WeaponSlots" }, // 534737721
 		{ &Z_Construct_UFunction_UBackpackManagerComponent_Server_DropAttachment, "Server_DropAttachment" }, // 3356569303
 		{ &Z_Construct_UFunction_UBackpackManagerComponent_Server_DropEquipmentSlot, "Server_DropEquipmentSlot" }, // 3785368969
 		{ &Z_Construct_UFunction_UBackpackManagerComponent_Server_DropItem, "Server_DropItem" }, // 150176241
@@ -1359,41 +1452,41 @@ struct Z_Construct_UClass_UBackpackManagerComponent_Statics
 	};
 	static const UECodeGen_Private::FClassParams ClassParams;
 };
-const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_GE_BackpackCapacity_SetByCaller = { "GE_BackpackCapacity_SetByCaller", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, GE_BackpackCapacity_SetByCaller), Z_Construct_UClass_UClass, Z_Construct_UClass_UGameplayEffect_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GE_BackpackCapacity_SetByCaller_MetaData), NewProp_GE_BackpackCapacity_SetByCaller_MetaData) };
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_CapacitySetByCallerTag = { "CapacitySetByCallerTag", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, CapacitySetByCallerTag), Z_Construct_UScriptStruct_FGameplayTag, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CapacitySetByCallerTag_MetaData), NewProp_CapacitySetByCallerTag_MetaData) }; // 133831994
-const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_GE_MaxBackpackCapacity_SetByCaller = { "GE_MaxBackpackCapacity_SetByCaller", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, GE_MaxBackpackCapacity_SetByCaller), Z_Construct_UClass_UClass, Z_Construct_UClass_UGameplayEffect_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GE_MaxBackpackCapacity_SetByCaller_MetaData), NewProp_GE_MaxBackpackCapacity_SetByCaller_MetaData) };
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_MaxCapacitySetByCallerTag = { "MaxCapacitySetByCallerTag", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, MaxCapacitySetByCallerTag), Z_Construct_UScriptStruct_FGameplayTag, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_MaxCapacitySetByCallerTag_MetaData), NewProp_MaxCapacitySetByCallerTag_MetaData) }; // 133831994
-const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnEnterPickupRange = { "OnEnterPickupRange", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnEnterPickupRange), Z_Construct_UDelegateFunction_PUBG_OnEnterPickupRange__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnEnterPickupRange_MetaData), NewProp_OnEnterPickupRange_MetaData) }; // 1511137708
-const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnLeavePickupRange = { "OnLeavePickupRange", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnLeavePickupRange), Z_Construct_UDelegateFunction_PUBG_OnLeavePickupRange__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnLeavePickupRange_MetaData), NewProp_OnLeavePickupRange_MetaData) }; // 248279771
-const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnInventoryChanged = { "OnInventoryChanged", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnInventoryChanged), Z_Construct_UDelegateFunction_PUBG_OnInventoryChanged__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnInventoryChanged_MetaData), NewProp_OnInventoryChanged_MetaData) }; // 144402933
-const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnWeaponAttachmentsChanged = { "OnWeaponAttachmentsChanged", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnWeaponAttachmentsChanged), Z_Construct_UDelegateFunction_PUBG_OnWeaponAttachmentsChanged__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnWeaponAttachmentsChanged_MetaData), NewProp_OnWeaponAttachmentsChanged_MetaData) }; // 2079979033
-const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnNearbyContainerChanged = { "OnNearbyContainerChanged", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnNearbyContainerChanged), Z_Construct_UDelegateFunction_PUBG_OnNearbyContainerChanged__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnNearbyContainerChanged_MetaData), NewProp_OnNearbyContainerChanged_MetaData) }; // 2911704897
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyPickupItems_Inner = { "NearbyPickupItems", nullptr, (EPropertyFlags)0x0104000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UClass_APickupItem_NoRegister, METADATA_PARAMS(0, nullptr) };
-const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyPickupItems = { "NearbyPickupItems", nullptr, (EPropertyFlags)0x0114000000000000, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, NearbyPickupItems), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_NearbyPickupItems_MetaData), NewProp_NearbyPickupItems_MetaData) };
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_BackpackItems = { "BackpackItems", "OnRep_BackpackItems", (EPropertyFlags)0x0010008100000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, BackpackItems), Z_Construct_UScriptStruct_FBackpackArrayData, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BackpackItems_MetaData), NewProp_BackpackItems_MetaData) }; // 677165392
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_EquipmentSlots = { "EquipmentSlots", "OnRep_EquipmentSlots", (EPropertyFlags)0x0010008100000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, EquipmentSlots), Z_Construct_UScriptStruct_FBackpackArrayData, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_EquipmentSlots_MetaData), NewProp_EquipmentSlots_MetaData) }; // 677165392
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyDeathBoxes_Inner = { "NearbyDeathBoxes", nullptr, (EPropertyFlags)0x0104000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UClass_ADeathBox_NoRegister, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyDeathBoxes = { "NearbyDeathBoxes", nullptr, (EPropertyFlags)0x0114000000000000, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, NearbyDeathBoxes), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_NearbyDeathBoxes_MetaData), NewProp_NearbyDeathBoxes_MetaData) };
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_BackpackItems = { "BackpackItems", nullptr, (EPropertyFlags)0x0010008000000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, BackpackItems), Z_Construct_UScriptStruct_FBackpackArrayData, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BackpackItems_MetaData), NewProp_BackpackItems_MetaData) }; // 677165392
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_WeaponSlots = { "WeaponSlots", nullptr, (EPropertyFlags)0x0010008000000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, WeaponSlots), Z_Construct_UScriptStruct_FBackpackArrayData, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WeaponSlots_MetaData), NewProp_WeaponSlots_MetaData) }; // 677165392
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_EquipmentSlots = { "EquipmentSlots", nullptr, (EPropertyFlags)0x0010008000000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, EquipmentSlots), Z_Construct_UScriptStruct_FBackpackArrayData, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_EquipmentSlots_MetaData), NewProp_EquipmentSlots_MetaData) }; // 677165392
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyPickupItems_Inner = { "NearbyPickupItems", nullptr, (EPropertyFlags)0x0104000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UClass_APickupItem_NoRegister, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyPickupItems = { "NearbyPickupItems", nullptr, (EPropertyFlags)0x0114000000000000, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, NearbyPickupItems), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_NearbyPickupItems_MetaData), NewProp_NearbyPickupItems_MetaData) };
+const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnEnterPickupRange = { "OnEnterPickupRange", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnEnterPickupRange), Z_Construct_UDelegateFunction_PUBG_OnEnterPickupRange__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnEnterPickupRange_MetaData), NewProp_OnEnterPickupRange_MetaData) }; // 1511137708
+const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnInventoryChanged = { "OnInventoryChanged", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnInventoryChanged), Z_Construct_UDelegateFunction_PUBG_OnInventoryChanged__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnInventoryChanged_MetaData), NewProp_OnInventoryChanged_MetaData) }; // 144402933
+const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnLeavePickupRange = { "OnLeavePickupRange", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnLeavePickupRange), Z_Construct_UDelegateFunction_PUBG_OnLeavePickupRange__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnLeavePickupRange_MetaData), NewProp_OnLeavePickupRange_MetaData) }; // 248279771
+const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnNearbyContainerChanged = { "OnNearbyContainerChanged", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnNearbyContainerChanged), Z_Construct_UDelegateFunction_PUBG_OnNearbyContainerChanged__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnNearbyContainerChanged_MetaData), NewProp_OnNearbyContainerChanged_MetaData) }; // 2911704897
+const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnWeaponAttachmentsChanged = { "OnWeaponAttachmentsChanged", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, OnWeaponAttachmentsChanged), Z_Construct_UDelegateFunction_PUBG_OnWeaponAttachmentsChanged__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnWeaponAttachmentsChanged_MetaData), NewProp_OnWeaponAttachmentsChanged_MetaData) }; // 2079979033
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_WeaponSlots = { "WeaponSlots", "OnRep_WeaponSlots", (EPropertyFlags)0x0010008100000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, WeaponSlots), Z_Construct_UScriptStruct_FBackpackArrayData, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WeaponSlots_MetaData), NewProp_WeaponSlots_MetaData) }; // 677165392
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_CapacitySetByCallerTag = { "CapacitySetByCallerTag", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, CapacitySetByCallerTag), Z_Construct_UScriptStruct_FGameplayTag, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CapacitySetByCallerTag_MetaData), NewProp_CapacitySetByCallerTag_MetaData) }; // 133831994
 const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_DropItemClass = { "DropItemClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, DropItemClass), Z_Construct_UClass_UClass, Z_Construct_UClass_APickupItem_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DropItemClass_MetaData), NewProp_DropItemClass_MetaData) };
+const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_GE_BackpackCapacity_SetByCaller = { "GE_BackpackCapacity_SetByCaller", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, GE_BackpackCapacity_SetByCaller), Z_Construct_UClass_UClass, Z_Construct_UClass_UGameplayEffect_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GE_BackpackCapacity_SetByCaller_MetaData), NewProp_GE_BackpackCapacity_SetByCaller_MetaData) };
+const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_GE_MaxBackpackCapacity_SetByCaller = { "GE_MaxBackpackCapacity_SetByCaller", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, GE_MaxBackpackCapacity_SetByCaller), Z_Construct_UClass_UClass, Z_Construct_UClass_UGameplayEffect_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GE_MaxBackpackCapacity_SetByCaller_MetaData), NewProp_GE_MaxBackpackCapacity_SetByCaller_MetaData) };
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_MaxCapacitySetByCallerTag = { "MaxCapacitySetByCallerTag", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackManagerComponent, MaxCapacitySetByCallerTag), Z_Construct_UScriptStruct_FGameplayTag, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_MaxCapacitySetByCallerTag_MetaData), NewProp_MaxCapacitySetByCallerTag_MetaData) }; // 133831994
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_UBackpackManagerComponent_Statics::PropPointers[] = {
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_GE_BackpackCapacity_SetByCaller,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_CapacitySetByCallerTag,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_GE_MaxBackpackCapacity_SetByCaller,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_MaxCapacitySetByCallerTag,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnEnterPickupRange,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnLeavePickupRange,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnInventoryChanged,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnWeaponAttachmentsChanged,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnNearbyContainerChanged,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyPickupItems_Inner,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyPickupItems,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_BackpackItems,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_EquipmentSlots,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyDeathBoxes_Inner,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyDeathBoxes,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_BackpackItems,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyPickupItems_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_NearbyPickupItems,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnEnterPickupRange,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnInventoryChanged,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnLeavePickupRange,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnNearbyContainerChanged,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_OnWeaponAttachmentsChanged,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_WeaponSlots,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_EquipmentSlots,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_CapacitySetByCallerTag,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_DropItemClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_GE_BackpackCapacity_SetByCaller,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_GE_MaxBackpackCapacity_SetByCaller,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackManagerComponent_Statics::NewProp_MaxCapacitySetByCallerTag,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UClass_UBackpackManagerComponent_Statics::PropPointers) < 2048);
 UObject* (*const Z_Construct_UClass_UBackpackManagerComponent_Statics::DependentSingletons[])() = {
@@ -1428,12 +1521,12 @@ UClass* Z_Construct_UClass_UBackpackManagerComponent()
 void UBackpackManagerComponent::ValidateGeneratedRepEnums(const TArray<struct FRepRecord>& ClassReps) const
 {
 	static FName Name_BackpackItems(TEXT("BackpackItems"));
-	static FName Name_WeaponSlots(TEXT("WeaponSlots"));
 	static FName Name_EquipmentSlots(TEXT("EquipmentSlots"));
+	static FName Name_WeaponSlots(TEXT("WeaponSlots"));
 	const bool bIsValid = true
 		&& Name_BackpackItems == ClassReps[(int32)ENetFields_Private::BackpackItems].Property->GetFName()
-		&& Name_WeaponSlots == ClassReps[(int32)ENetFields_Private::WeaponSlots].Property->GetFName()
-		&& Name_EquipmentSlots == ClassReps[(int32)ENetFields_Private::EquipmentSlots].Property->GetFName();
+		&& Name_EquipmentSlots == ClassReps[(int32)ENetFields_Private::EquipmentSlots].Property->GetFName()
+		&& Name_WeaponSlots == ClassReps[(int32)ENetFields_Private::WeaponSlots].Property->GetFName();
 	checkf(bIsValid, TEXT("UHT Generated Rep Indices do not match runtime populated Rep Indices for properties in UBackpackManagerComponent"));
 }
 #endif
@@ -1445,10 +1538,10 @@ UBackpackManagerComponent::~UBackpackManagerComponent() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UBackpackManagerComponent, UBackpackManagerComponent::StaticClass, TEXT("UBackpackManagerComponent"), &Z_Registration_Info_UClass_UBackpackManagerComponent, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackManagerComponent), 2593407070U) },
+		{ Z_Construct_UClass_UBackpackManagerComponent, UBackpackManagerComponent::StaticClass, TEXT("UBackpackManagerComponent"), &Z_Registration_Info_UClass_UBackpackManagerComponent, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackManagerComponent), 459250045U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h__Script_PUBG_1034306227(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h__Script_PUBG_1822102619(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_ActorComponent_BackpackManagerComponent_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

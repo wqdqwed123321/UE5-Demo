@@ -86,6 +86,41 @@ UEnum* Z_Construct_UEnum_PUBG_EDeathSpectatePhase()
 }
 // ********** End Enum EDeathSpectatePhase *********************************************************
 
+// ********** Begin Class AGlobalPlayerController Function Client_ArmLobbyWaitingRoom **************
+static FName NAME_AGlobalPlayerController_Client_ArmLobbyWaitingRoom = FName(TEXT("Client_ArmLobbyWaitingRoom"));
+void AGlobalPlayerController::Client_ArmLobbyWaitingRoom()
+{
+	UFunction* Func = FindFunctionChecked(NAME_AGlobalPlayerController_Client_ArmLobbyWaitingRoom);
+	ProcessEvent(Func,NULL);
+}
+struct Z_Construct_UFunction_AGlobalPlayerController_Client_ArmLobbyWaitingRoom_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_AGlobalPlayerController_Client_ArmLobbyWaitingRoom_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_AGlobalPlayerController, nullptr, "Client_ArmLobbyWaitingRoom", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x01020CC0, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_AGlobalPlayerController_Client_ArmLobbyWaitingRoom_Statics::Function_MetaDataParams), Z_Construct_UFunction_AGlobalPlayerController_Client_ArmLobbyWaitingRoom_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_AGlobalPlayerController_Client_ArmLobbyWaitingRoom()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_AGlobalPlayerController_Client_ArmLobbyWaitingRoom_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(AGlobalPlayerController::execClient_ArmLobbyWaitingRoom)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Client_ArmLobbyWaitingRoom_Implementation();
+	P_NATIVE_END;
+}
+// ********** End Class AGlobalPlayerController Function Client_ArmLobbyWaitingRoom ****************
+
 // ********** Begin Class AGlobalPlayerController Function Client_EnterMatchWaiting ****************
 struct GlobalPlayerController_eventClient_EnterMatchWaiting_Parms
 {
@@ -990,6 +1025,7 @@ void AGlobalPlayerController::StaticRegisterNativesAGlobalPlayerController()
 {
 	UClass* Class = AGlobalPlayerController::StaticClass();
 	static const FNameNativePtrPair Funcs[] = {
+		{ "Client_ArmLobbyWaitingRoom", &AGlobalPlayerController::execClient_ArmLobbyWaitingRoom },
 		{ "Client_EnterMatchWaiting", &AGlobalPlayerController::execClient_EnterMatchWaiting },
 		{ "Client_KillMessage", &AGlobalPlayerController::execClient_KillMessage },
 		{ "Client_MatchmakingEnded", &AGlobalPlayerController::execClient_MatchmakingEnded },
@@ -1047,34 +1083,12 @@ struct Z_Construct_UClass_AGlobalPlayerController_Statics
 		{ "IncludePath", "PlayerController/GlobalPlayerController.h" },
 		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IMC_Character_MetaData[] = {
-		{ "Category", "GlobalPlayerController" },
-		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_PrimaryLayoutClass_MetaData[] = {
-		{ "Category", "GlobalPlayerController" },
-		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_InitialHudClass_MetaData[] = {
-		{ "Category", "GlobalPlayerController" },
-		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SearchingMatchWidgetClass_MetaData[] = {
-		{ "Category", "GlobalPlayerController" },
-		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DeathScreenClass_MetaData[] = {
-		{ "Category", "GlobalPlayerController" },
-		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
-	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ActiveSearchingWidget_MetaData[] = {
 		{ "EditInline", "true" },
 		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SpectatorCam_MetaData[] = {
-		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_FollowTarget_MetaData[] = {
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_AutoReturnToLobbyTime_MetaData[] = {
+		{ "Category", "GlobalPlayerController" },
 		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
 	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DeathCamDuration_MetaData[] = {
@@ -1085,7 +1099,38 @@ struct Z_Construct_UClass_AGlobalPlayerController_Statics
 		{ "Category", "GlobalPlayerController" },
 		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DeathScreenClass_MetaData[] = {
+		{ "Category", "GlobalPlayerController" },
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_FollowTarget_MetaData[] = {
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_IMC_Character_MetaData[] = {
+		{ "Category", "GlobalPlayerController" },
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_InitialHudClass_MetaData[] = {
+		{ "Category", "GlobalPlayerController" },
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_PrimaryLayoutClass_MetaData[] = {
+		{ "Category", "GlobalPlayerController" },
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SearchingMatchWidgetClass_MetaData[] = {
+		{ "Category", "GlobalPlayerController" },
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SpectateAnchorInterpSpeed_MetaData[] = {
+		{ "Category", "GlobalPlayerController" },
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SpectateCamDistance_MetaData[] = {
+		{ "Category", "GlobalPlayerController" },
+		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SpectateCamDistanceInterpSpeed_MetaData[] = {
 		{ "Category", "GlobalPlayerController" },
 		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
 	};
@@ -1097,38 +1142,30 @@ struct Z_Construct_UClass_AGlobalPlayerController_Statics
 		{ "Category", "GlobalPlayerController" },
 		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SpectateAnchorInterpSpeed_MetaData[] = {
-		{ "Category", "GlobalPlayerController" },
-		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SpectateCamDistanceInterpSpeed_MetaData[] = {
-		{ "Category", "GlobalPlayerController" },
-		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_AutoReturnToLobbyTime_MetaData[] = {
-		{ "Category", "GlobalPlayerController" },
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SpectatorCam_MetaData[] = {
 		{ "ModuleRelativePath", "Public/PlayerController/GlobalPlayerController.h" },
 	};
 #endif // WITH_METADATA
-	static const UECodeGen_Private::FObjectPropertyParams NewProp_IMC_Character;
-	static const UECodeGen_Private::FClassPropertyParams NewProp_PrimaryLayoutClass;
-	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_InitialHudClass;
-	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_SearchingMatchWidgetClass;
-	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_DeathScreenClass;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_ActiveSearchingWidget;
-	static const UECodeGen_Private::FObjectPropertyParams NewProp_SpectatorCam;
-	static const UECodeGen_Private::FObjectPropertyParams NewProp_FollowTarget;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_AutoReturnToLobbyTime;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_DeathCamDuration;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_DeathCamRise;
+	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_DeathScreenClass;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_FollowTarget;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_IMC_Character;
+	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_InitialHudClass;
+	static const UECodeGen_Private::FClassPropertyParams NewProp_PrimaryLayoutClass;
+	static const UECodeGen_Private::FSoftClassPropertyParams NewProp_SearchingMatchWidgetClass;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_SpectateAnchorInterpSpeed;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_SpectateCamDistance;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_SpectateCamDistanceInterpSpeed;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_SpectateCamHeight;
 	static const UECodeGen_Private::FFloatPropertyParams NewProp_SpectateMouseSensitivity;
-	static const UECodeGen_Private::FFloatPropertyParams NewProp_SpectateAnchorInterpSpeed;
-	static const UECodeGen_Private::FFloatPropertyParams NewProp_SpectateCamDistanceInterpSpeed;
-	static const UECodeGen_Private::FFloatPropertyParams NewProp_AutoReturnToLobbyTime;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_SpectatorCam;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
+		{ &Z_Construct_UFunction_AGlobalPlayerController_Client_ArmLobbyWaitingRoom, "Client_ArmLobbyWaitingRoom" }, // 3118502973
 		{ &Z_Construct_UFunction_AGlobalPlayerController_Client_EnterMatchWaiting, "Client_EnterMatchWaiting" }, // 1600209503
 		{ &Z_Construct_UFunction_AGlobalPlayerController_Client_KillMessage, "Client_KillMessage" }, // 90922906
 		{ &Z_Construct_UFunction_AGlobalPlayerController_Client_MatchmakingEnded, "Client_MatchmakingEnded" }, // 4270375984
@@ -1153,39 +1190,39 @@ struct Z_Construct_UClass_AGlobalPlayerController_Statics
 	};
 	static const UECodeGen_Private::FClassParams ClassParams;
 };
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_IMC_Character = { "IMC_Character", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, IMC_Character), Z_Construct_UClass_UInputMappingContext_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IMC_Character_MetaData), NewProp_IMC_Character_MetaData) };
-const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_PrimaryLayoutClass = { "PrimaryLayoutClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, PrimaryLayoutClass), Z_Construct_UClass_UClass, Z_Construct_UClass_UGameCommonUserWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PrimaryLayoutClass_MetaData), NewProp_PrimaryLayoutClass_MetaData) };
-const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_InitialHudClass = { "InitialHudClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, InitialHudClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_InitialHudClass_MetaData), NewProp_InitialHudClass_MetaData) };
-const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SearchingMatchWidgetClass = { "SearchingMatchWidgetClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SearchingMatchWidgetClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SearchingMatchWidgetClass_MetaData), NewProp_SearchingMatchWidgetClass_MetaData) };
-const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_DeathScreenClass = { "DeathScreenClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, DeathScreenClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DeathScreenClass_MetaData), NewProp_DeathScreenClass_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_ActiveSearchingWidget = { "ActiveSearchingWidget", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, ActiveSearchingWidget), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ActiveSearchingWidget_MetaData), NewProp_ActiveSearchingWidget_MetaData) };
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectatorCam = { "SpectatorCam", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectatorCam), Z_Construct_UClass_ASpectatorCameraActor_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectatorCam_MetaData), NewProp_SpectatorCam_MetaData) };
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_FollowTarget = { "FollowTarget", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, FollowTarget), Z_Construct_UClass_APlayerCharacter_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_FollowTarget_MetaData), NewProp_FollowTarget_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_AutoReturnToLobbyTime = { "AutoReturnToLobbyTime", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, AutoReturnToLobbyTime), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_AutoReturnToLobbyTime_MetaData), NewProp_AutoReturnToLobbyTime_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_DeathCamDuration = { "DeathCamDuration", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, DeathCamDuration), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DeathCamDuration_MetaData), NewProp_DeathCamDuration_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_DeathCamRise = { "DeathCamRise", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, DeathCamRise), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DeathCamRise_MetaData), NewProp_DeathCamRise_MetaData) };
+const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_DeathScreenClass = { "DeathScreenClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, DeathScreenClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DeathScreenClass_MetaData), NewProp_DeathScreenClass_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_FollowTarget = { "FollowTarget", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, FollowTarget), Z_Construct_UClass_APlayerCharacter_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_FollowTarget_MetaData), NewProp_FollowTarget_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_IMC_Character = { "IMC_Character", nullptr, (EPropertyFlags)0x0144000000010001, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, IMC_Character), Z_Construct_UClass_UInputMappingContext_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_IMC_Character_MetaData), NewProp_IMC_Character_MetaData) };
+const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_InitialHudClass = { "InitialHudClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, InitialHudClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_InitialHudClass_MetaData), NewProp_InitialHudClass_MetaData) };
+const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_PrimaryLayoutClass = { "PrimaryLayoutClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, PrimaryLayoutClass), Z_Construct_UClass_UClass, Z_Construct_UClass_UGameCommonUserWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PrimaryLayoutClass_MetaData), NewProp_PrimaryLayoutClass_MetaData) };
+const UECodeGen_Private::FSoftClassPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SearchingMatchWidgetClass = { "SearchingMatchWidgetClass", nullptr, (EPropertyFlags)0x0044000000010001, UECodeGen_Private::EPropertyGenFlags::SoftClass, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SearchingMatchWidgetClass), Z_Construct_UClass_UBaseCommonActivatableWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SearchingMatchWidgetClass_MetaData), NewProp_SearchingMatchWidgetClass_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateAnchorInterpSpeed = { "SpectateAnchorInterpSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectateAnchorInterpSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectateAnchorInterpSpeed_MetaData), NewProp_SpectateAnchorInterpSpeed_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateCamDistance = { "SpectateCamDistance", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectateCamDistance), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectateCamDistance_MetaData), NewProp_SpectateCamDistance_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateCamDistanceInterpSpeed = { "SpectateCamDistanceInterpSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectateCamDistanceInterpSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectateCamDistanceInterpSpeed_MetaData), NewProp_SpectateCamDistanceInterpSpeed_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateCamHeight = { "SpectateCamHeight", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectateCamHeight), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectateCamHeight_MetaData), NewProp_SpectateCamHeight_MetaData) };
 const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateMouseSensitivity = { "SpectateMouseSensitivity", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectateMouseSensitivity), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectateMouseSensitivity_MetaData), NewProp_SpectateMouseSensitivity_MetaData) };
-const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateAnchorInterpSpeed = { "SpectateAnchorInterpSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectateAnchorInterpSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectateAnchorInterpSpeed_MetaData), NewProp_SpectateAnchorInterpSpeed_MetaData) };
-const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateCamDistanceInterpSpeed = { "SpectateCamDistanceInterpSpeed", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectateCamDistanceInterpSpeed), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectateCamDistanceInterpSpeed_MetaData), NewProp_SpectateCamDistanceInterpSpeed_MetaData) };
-const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_AutoReturnToLobbyTime = { "AutoReturnToLobbyTime", nullptr, (EPropertyFlags)0x0040000000010001, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, AutoReturnToLobbyTime), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_AutoReturnToLobbyTime_MetaData), NewProp_AutoReturnToLobbyTime_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectatorCam = { "SpectatorCam", nullptr, (EPropertyFlags)0x0144000000000000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerController, SpectatorCam), Z_Construct_UClass_ASpectatorCameraActor_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpectatorCam_MetaData), NewProp_SpectatorCam_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_AGlobalPlayerController_Statics::PropPointers[] = {
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_IMC_Character,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_PrimaryLayoutClass,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_InitialHudClass,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SearchingMatchWidgetClass,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_DeathScreenClass,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_ActiveSearchingWidget,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectatorCam,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_FollowTarget,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_AutoReturnToLobbyTime,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_DeathCamDuration,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_DeathCamRise,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_DeathScreenClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_FollowTarget,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_IMC_Character,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_InitialHudClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_PrimaryLayoutClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SearchingMatchWidgetClass,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateAnchorInterpSpeed,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateCamDistance,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateCamDistanceInterpSpeed,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateCamHeight,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateMouseSensitivity,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateAnchorInterpSpeed,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectateCamDistanceInterpSpeed,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_AutoReturnToLobbyTime,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerController_Statics::NewProp_SpectatorCam,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UClass_AGlobalPlayerController_Statics::PropPointers) < 2048);
 UObject* (*const Z_Construct_UClass_AGlobalPlayerController_Statics::DependentSingletons[])() = {
@@ -1228,10 +1265,10 @@ struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerController_Global
 		{ EDeathSpectatePhase_StaticEnum, TEXT("EDeathSpectatePhase"), &Z_Registration_Info_UEnum_EDeathSpectatePhase, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 3484021724U) },
 	};
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_AGlobalPlayerController, AGlobalPlayerController::StaticClass, TEXT("AGlobalPlayerController"), &Z_Registration_Info_UClass_AGlobalPlayerController, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(AGlobalPlayerController), 3980169445U) },
+		{ Z_Construct_UClass_AGlobalPlayerController, AGlobalPlayerController::StaticClass, TEXT("AGlobalPlayerController"), &Z_Registration_Info_UClass_AGlobalPlayerController, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(AGlobalPlayerController), 2121214442U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerController_GlobalPlayerController_h__Script_PUBG_2161013373(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerController_GlobalPlayerController_h__Script_PUBG_3833260084(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerController_GlobalPlayerController_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerController_GlobalPlayerController_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerController_GlobalPlayerController_h__Script_PUBG_Statics::EnumInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerController_GlobalPlayerController_h__Script_PUBG_Statics::EnumInfo));

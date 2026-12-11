@@ -16,6 +16,7 @@ class PUBG_API UCommonUserWidget_KillMessageLine : public UCommonUserWidget
 
 public:
 	void SetupLine(const FString& KillerName, const FString& VictimName, const FString& WeaponName, bool bKnock, bool bFriendlyFire, EKillMessageRole Role, bool bZombieKill = false, bool bZoneDeath = false);
+
 	void PlayExitAnimation();
 
 protected:
@@ -24,16 +25,12 @@ protected:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> Text_Killer;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> Text_Weapon;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> Text_Action;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> Text_Victim;
-
 	float EntryAnimElapsed = 0.f;
 	float ExitAnimElapsed = 0.f;
 	bool bEntryAnimPlaying = false;

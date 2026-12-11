@@ -9,6 +9,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Character/PlayerCharacter.h"
 #include "Mass/MassCrowdSubsystem.h"
+#include "UObject/ConstructorHelpers.h"
 
 ABulletProjectile::ABulletProjectile()
 {
@@ -35,6 +36,13 @@ ABulletProjectile::ABulletProjectile()
 
 	bReplicates = true;
 	InitialLifeSpan = 10.f;
+
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> BulletHoleMat(
+		TEXT("/Game/Assets/Others/Materials/M_BulletHole"));
+	if (BulletHoleMat.Succeeded())
+	{
+		BulletHoleDecalMaterial = BulletHoleMat.Object;
+	}
 }
 
 void ABulletProjectile::BeginPlay()
@@ -72,8 +80,15 @@ void ABulletProjectile::Tick(float DeltaTime)
 		{
 			if (PlayerChar)
 			{
-				PlayerChar->Multicast_PlayImpactFX(HitLocation, -Segment.GetSafeNormal(),
-					FleshImpactFX ? FleshImpactFX : DefaultImpactFX, nullptr, BulletHoleDecalSize, BulletHoleDecalLifeSpan);
+				if (PlayerChar->HasBloodImpactFX())
+				{
+					PlayerChar->Multicast_PlayBloodImpact(HitLocation, -Segment.GetSafeNormal(), 1.f);
+				}
+				else
+				{
+					PlayerChar->Multicast_PlayImpactFX(HitLocation, -Segment.GetSafeNormal(),
+						FleshImpactFX ? FleshImpactFX : DefaultImpactFX, nullptr, BulletHoleDecalSize, BulletHoleDecalLifeSpan);
+				}
 			}
 
 			SetActorTickEnabled(false);
@@ -130,10 +145,32 @@ void ABulletProjectile::HandleHit(UPrimitiveComponent* HitComponent, AActor* Oth
 			if (*FoundFX) ImpactFX = *FoundFX;
 		}
 
-		PlayerChar->Multicast_PlayImpactFX(Hit.ImpactPoint, Hit.ImpactNormal, ImpactFX,
-			bHitPawn ? nullptr : BulletHoleDecalMaterial, BulletHoleDecalSize, BulletHoleDecalLifeSpan);
+		if (bHitPawn && PlayerChar->HasBloodImpactFX())
+		{
+			const bool bHeadshot = Hit.BoneName == FName("head");
+			PlayerChar->Multicast_PlayBloodImpact(Hit.ImpactPoint, Hit.ImpactNormal, bHeadshot ? 1.5f : 1.f);
+		}
+		else
+		{
+			PlayerChar->Multicast_PlayImpactFX(Hit.ImpactPoint, Hit.ImpactNormal, ImpactFX,
+				bHitPawn ? nullptr : BulletHoleDecalMaterial, BulletHoleDecalSize, BulletHoleDecalLifeSpan);
+		}
 	}
 
+	if (!bVisualOnly)
+	{
+		ApplyDamageToTarget(OtherActor, Hit);
+	}
+
+	SetActorTickEnabled(false);
+	SetLifeSpan(0.5f);
+	CollisionComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	ProjectileMovement->StopMovementImmediately();
+	SetActorHiddenInGame(true);
+}
+
+void ABulletProjectile::ApplyDamageToTarget(AActor* OtherActor, const FHitResult& Hit)
+{
 	if (IsValid(OtherActor) && OtherActor != GetOwner() && OtherActor->IsA(APawn::StaticClass()))
 	{
 		const float DistanceCm = FVector::Dist(StartLocation, Hit.ImpactPoint);
@@ -178,12 +215,6 @@ void ABulletProjectile::HandleHit(UPrimitiveComponent* HitComponent, AActor* Oth
 			VictimChar->Multicast_PlayHitReaction(SourceLoc);
 		}
 	}
-
-	SetActorTickEnabled(false);
-	SetLifeSpan(0.5f);
-	CollisionComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	ProjectileMovement->StopMovementImmediately();
-	SetActorHiddenInGame(true);
 }
 
 float ABulletProjectile::CalcDamage(float DistanceCm, FName BoneName) const

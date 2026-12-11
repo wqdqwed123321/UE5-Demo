@@ -24,6 +24,7 @@ public class PUBG : ModuleRules
 			"SlateCore",
 			"Slate",
 			"Niagara",
+			"ProceduralMeshComponent",
 			"PhysicsCore",
 			"AIModule",
 			"MassEntity",

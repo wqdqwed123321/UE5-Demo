@@ -17,7 +17,6 @@ public:
 protected:
 	UPROPERTY(EditAnywhere, Category = "Circle Spawn", meta = (ClampMin = 0.0f))
 	float Radius = 2000.f;
-
 	UPROPERTY(EditAnywhere, Category = "Circle Spawn", meta = (ClampMin = 0.0f))
 	float InnerRadius = 0.f;
 };

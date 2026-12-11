@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #pragma once
 
 #include "CoreMinimal.h"
@@ -24,6 +26,7 @@ public:
 	void SetBoxMesh(UStaticMesh* InMesh);
 
 	void AddItem(UBackpackItemInstance* Item);
+
 	bool RemoveItem(UBackpackItemInstance* Item);
 
 	const TArray<TObjectPtr<UBackpackItemInstance>>& GetContainedItems() const { return ContainedItems; }
@@ -40,13 +43,10 @@ protected:
 
 	UPROPERTY(VisibleDefaultsOnly)
 	TObjectPtr<UStaticMeshComponent> BoxMeshComponent;
-
 	UPROPERTY(VisibleDefaultsOnly)
 	TObjectPtr<USphereComponent> RangeSphere;
-
 	UPROPERTY(ReplicatedUsing = OnRep_BoxMesh)
 	TObjectPtr<UStaticMesh> BoxMesh;
-
 	UPROPERTY(ReplicatedUsing = OnRep_ContainedItems)
 	TArray<TObjectPtr<UBackpackItemInstance>> ContainedItems;
 };

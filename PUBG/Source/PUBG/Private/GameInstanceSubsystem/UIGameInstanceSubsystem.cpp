@@ -23,14 +23,9 @@ bool UUIGameInstanceSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 
 UUIGameInstanceSubsystem* UUIGameInstanceSubsystem::Get(const UObject* WorldContextObject)
 {
-	if (GEngine)
-	{
-		UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::Assert);
+	UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::Assert);
 
-		return UGameInstance::GetSubsystem<UUIGameInstanceSubsystem>(World->GetGameInstance());
-	}
-
-	return nullptr;
+	return UGameInstance::GetSubsystem<UUIGameInstanceSubsystem>(World->GetGameInstance());
 }
 
 void UUIGameInstanceSubsystem::RegisterCreatedPrimaryLayoutWidget(UGameCommonUserWidget* InCreatedWidget)
@@ -86,6 +81,20 @@ UBaseCommonActivatableWidget* UUIGameInstanceSubsystem::GetTopWidgetInStack(cons
 	UCommonActivatableWidgetContainerBase* Stack = CreatedPrimaryLayout->FindWidgetStackByTag(StackTag);
 	if (!Stack) return nullptr;
 	return Cast<UBaseCommonActivatableWidget>(Stack->GetActiveWidget());
+}
+
+void UUIGameInstanceSubsystem::ClearStack(const FGameplayTag& StackTag)
+{
+	if (!CreatedPrimaryLayout) return;
+	UCommonActivatableWidgetContainerBase* Stack = CreatedPrimaryLayout->FindWidgetStackByTag(StackTag);
+	if (!Stack) return;
+
+	for (int32 Guard = 0; Guard < 32; ++Guard)
+	{
+		UCommonActivatableWidget* ActiveWidget = Stack->GetActiveWidget();
+		if (!ActiveWidget) break;
+		ActiveWidget->DeactivateWidget();
+	}
 }
 
 void UUIGameInstanceSubsystem::RegisterEmbeddedWidget(UCommonUserWidget* InWidget)

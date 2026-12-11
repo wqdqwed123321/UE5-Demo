@@ -22,9 +22,13 @@ public:
 	UActivatableWidget_WaitingRoom(const FObjectInitializer& ObjectInitializer);
 
 	virtual void NativeConstruct() override;
+
 	virtual void NativeOnActivated() override;
+
 	virtual void NativeDestruct() override;
+
 	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
+
 	virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 
 protected:
@@ -48,35 +52,24 @@ private:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_RoomTitle;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_LeaveRoom;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_Chat> Widget_Chat;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UWrapBox> WrapBox_Players;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_StartGame;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonButton_General> Button_Ready;
-
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCommonUserWidget_PlayerCard> PlayerCardClass;
-
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCommonUserWidget_PlayerContextMenu> PlayerContextMenuClass;
-
 	UPROPERTY(EditAnywhere)
 	TSoftClassPtr<UBaseCommonActivatableWidget> MainLobbyClass;
-
 	FTimerHandle RefreshTimerHandle;
-
 	UPROPERTY()
 	TObjectPtr<UCommonUserWidget_PlayerContextMenu> ActiveContextMenu;
-
 	bool bHandlersBound = false;
 };

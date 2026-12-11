@@ -46,7 +46,6 @@ UPushSoftWidgetAsyncAction* UPushSoftWidgetAsyncAction::PushSoftWidget(const UOb
 {
 	if (InSoftWidgetClass.IsNull()) return nullptr;
 
-	if (GEngine)
 	{
 		if (UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull))
 		{

@@ -92,7 +92,8 @@ FReply UActivatableWidget_EquipmentSlot::NativeOnMouseButtonDown(const FGeometry
 	if (InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton)
 	{
 		UBackpackManagerComponent* Comp = CachedComp ? CachedComp.Get() : GetBackpackComp();
-		if (Comp && Comp->GetEquipmentItem(EquipmentSlot))
+		UBackpackItemInstance* CurrentItem = Comp ? Comp->GetEquipmentItem(EquipmentSlot) : nullptr;
+		if (Comp && CurrentItem)
 		{
 			Comp->Server_DropEquipmentSlot(EquipmentSlot);
 		}

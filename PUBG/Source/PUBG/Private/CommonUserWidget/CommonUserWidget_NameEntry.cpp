@@ -5,6 +5,7 @@
 #include "CommonButtonBase/CommonButton_General.h"
 #include "Components/EditableTextBox.h"
 #include "Components/TextBlock.h"
+#include "Framework/Application/SlateApplication.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerState.h"
 #include "Kismet/GameplayStatics.h"
@@ -44,11 +45,54 @@ void UCommonUserWidget_NameEntry::ShowIfNeeded(APlayerController* PC)
 	UCommonUserWidget_NameEntry* Widget = CreateWidget<UCommonUserWidget_NameEntry>(PC, WidgetClass);
 	if (!Widget) return;
 	Widget->AddToViewport(100);
+	Widget->FocusNameBox();
+}
+
+void UCommonUserWidget_NameEntry::FocusNameBox()
+{
+	APlayerController* PC = GetOwningPlayer();
+	if (!PC || !EditableTextBox_Name)
+	{
+		return;
+	}
+
+	FInputModeUIOnly InputMode;
+	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+	InputMode.SetWidgetToFocus(EditableTextBox_Name->TakeWidget());
 
 	PC->SetShowMouseCursor(true);
-	FInputModeUIOnly InputMode;
-	InputMode.SetWidgetToFocus(Widget->TakeWidget());
 	PC->SetInputMode(InputMode);
+	EditableTextBox_Name->SetKeyboardFocus();
+}
+
+void UCommonUserWidget_NameEntry::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
+{
+	Super::NativeTick(MyGeometry, InDeltaTime);
+
+	APlayerController* PC = GetOwningPlayer();
+	if (!PC || !EditableTextBox_Name)
+	{
+		return;
+	}
+
+	FSlateApplication& SlateApp = FSlateApplication::Get();
+
+	if (SlateApp.GetPressedMouseButtons().Num() > 0)
+	{
+		return;
+	}
+
+	if (PC->ShouldShowMouseCursor() && SlateApp.GetKeyboardFocusedWidget().IsValid())
+	{
+		return;
+	}
+
+	if (EditableTextBox_Name->HasKeyboardFocus() && PC->ShouldShowMouseCursor())
+	{
+		return;
+	}
+
+	FocusNameBox();
 }
 
 void UCommonUserWidget_NameEntry::NativeConstruct()

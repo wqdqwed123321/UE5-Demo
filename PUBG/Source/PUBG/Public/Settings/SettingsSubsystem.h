@@ -20,22 +20,16 @@ USTRUCT(BlueprintType)
 struct FPUBGKeyBindingInfo
 {
 	GENERATED_BODY()
-
 	UPROPERTY(BlueprintReadOnly)
 	FName MappingName;
-
 	UPROPERTY(BlueprintReadOnly)
 	FText DisplayName;
-
 	UPROPERTY(BlueprintReadOnly)
 	FText DisplayCategory;
-
 	UPROPERTY(BlueprintReadOnly)
 	TObjectPtr<UInputAction> Action;
-
 	UPROPERTY(BlueprintReadOnly)
 	FKey PrimaryKey;
-
 	UPROPERTY(BlueprintReadOnly)
 	FKey SecondaryKey;
 };
@@ -163,10 +157,8 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FOnSettingsChanged OnSensitivityChanged;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnSettingsChanged OnGraphicsChanged;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnSettingsChanged OnKeyBindingsChanged;
 
@@ -182,6 +174,5 @@ protected:
 private:
 	UPROPERTY()
 	TObjectPtr<UInputMappingContext> DefaultMappingContext;
-
 	mutable bool bMappingContextsRegistered = false;
 };

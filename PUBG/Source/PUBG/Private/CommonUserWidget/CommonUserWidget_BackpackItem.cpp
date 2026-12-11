@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "CommonUserWidget/CommonUserWidget_BackpackItem.h"
 
 #include "Actor/PickupItem.h"
@@ -50,12 +52,13 @@ void UCommonUserWidget_BackpackItem::RefreshItemUI()
 
 	if (TextBlock_Number && CurrentDef)
 	{
-		TextBlock_Number->SetText(FText::AsNumber(CurrentQuantity));
-
 		UBackpackItemFragment* StackFrag = UBackpackItemDefinition::FindBackpackItemFragmentByClass(CurrentDef->GetClass(), UBackpackItemFragment_Stackable::StaticClass());
 		if (StackFrag != nullptr)
 		{
 			TextBlock_Number->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+			const bool bUnlimitedAmmo = CurrentDef->ItemType == EItemType::Ammo
+				&& GetWorld() && GetWorld()->GetMapName().Contains(TEXT("Test"));
+			TextBlock_Number->SetText(bUnlimitedAmmo ? FText::FromString(TEXT("∞")) : FText::AsNumber(CurrentQuantity));
 		}
 		else
 		{

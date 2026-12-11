@@ -232,7 +232,6 @@ void UActivatableWidget_CharacterEquipment::RefreshCharacterPreview()
 	}
 	else
 	{
-		UE_LOG(LogTemp, Warning, TEXT("CharacterPreview: viewed character is null (PS/Pawn 未就绪)"));
 	}
 
 	PreviewActor->SetRenderTarget(RenderTargetAsset);
@@ -300,8 +299,6 @@ void UActivatableWidget_CharacterEquipment::RefreshCharacterPreview()
 
 			if (FinalSocket == NAME_None)
 			{
-				UE_LOG(LogTemp, Warning, TEXT("[CharacterPreview] 武器槽 %d 找不到可用 socket（角色配置=%s / 物品配置=%s），这件武器不会出现在预览里"),
-					i, *DesiredSocket.ToString(), *MountFrag->AttachSocketName.ToString());
 				continue;
 			}
 

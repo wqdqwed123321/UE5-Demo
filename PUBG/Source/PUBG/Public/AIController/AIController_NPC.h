@@ -10,5 +10,4 @@ UCLASS()
 class PUBG_API AAIController_NPC : public AAIController
 {
 	GENERATED_BODY()
-
 };

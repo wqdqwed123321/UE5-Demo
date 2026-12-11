@@ -31,11 +31,15 @@ public:
 
 protected:
 	virtual void NativeDestruct() override;
+
 	virtual void NativeOnDeactivated() override;
+
 	virtual void NativeOnActivated() override;
 
 	virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
+
 	virtual FReply NativeOnMouseButtonUp(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
+
 	virtual FReply NativeOnMouseMove(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 
 	UFUNCTION()
@@ -48,66 +52,49 @@ private:
 	void UpdateShieldUI();
 
 	void SetupCharacterPreview();
+
 	void RefreshCharacterPreview();
+
 	void RefreshCharacterPreviewDeferred();
 
 	APlayerCharacter* GetViewedCharacter() const;
 
 	UPROPERTY()
 	TObjectPtr<UBackpackManagerComponent> CachedComp;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Helmet;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Back;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Armor;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Head;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Glasses;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Mask;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Shirt;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Jacket;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Glove;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Legs;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UActivatableWidget_EquipmentSlot> WB_BodyEquipmentItem_Shoes;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UBorder> Border_HelmetShield;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> TextBlock_HelmetShield;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UBorder> Border_ArmorShield;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> TextBlock_ArmorShield;
-
-
 	UPROPERTY(EditDefaultsOnly, Category = "Preview")
 	TSubclassOf<ACharacterPreview> PreviewActorClass;
-
 	UPROPERTY(EditDefaultsOnly, Category = "Preview")
 	TObjectPtr<UTextureRenderTarget2D> RenderTargetAsset;
-
 	UPROPERTY(EditDefaultsOnly, Category = "Preview")
 	FName PreviewPrimary1Socket = TEXT("Primary1_Socket");
 
@@ -116,15 +103,11 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<ACharacterPreview> PreviewActor;
-
 	FTimerHandle PreviewRefreshTimer;
-
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UImage> Image_VisCharacter;
-
 	UPROPERTY(EditDefaultsOnly, Category = "Preview")
 	float PreviewDragDegreesPerPixel = -0.6f;
-
 	bool bPreviewDragging = false;
 
 	void DestroyCharacterPreview();

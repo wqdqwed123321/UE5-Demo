@@ -86,12 +86,10 @@ void ACharacterPreview::SetPreviewMesh(USkeletalMesh* NewMesh)
 
 	if (!NewMesh)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("CharacterPreview: body mesh is null, keep BP default mesh"));
 		return;
 	}
 
 	CharacterMeshComp->SetSkeletalMesh(NewMesh);
-	UE_LOG(LogTemp, Log, TEXT("CharacterPreview: body mesh = %s"), *NewMesh->GetPathName());
 }
 
 void ACharacterPreview::ApplyMounts(const TArray<FCharacterPreviewMount>& Mounts)

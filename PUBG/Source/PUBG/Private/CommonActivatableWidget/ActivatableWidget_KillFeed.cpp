@@ -16,12 +16,13 @@ void UActivatableWidget_KillFeed::NativeConstruct()
 	}
 }
 
-void UActivatableWidget_KillFeed::AddKill(const FString& KillerName, const FString& VictimName, EKillFeedType FeedType)
+void UActivatableWidget_KillFeed::AddKill(const FString& KillerName, const FString& VictimName, EKillFeedType FeedType, bool bZoneDeath)
 {
 	UKillFeedEntryData* Data = NewObject<UKillFeedEntryData>(this);
 	Data->KillerName = KillerName;
 	Data->VictimName = VictimName;
 	Data->FeedType = FeedType;
+	Data->bZoneDeath = bZoneDeath;
 
 	FeedItems.Insert(Data, 0);
 	while (FeedItems.Num() > MaxEntries)

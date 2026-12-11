@@ -17,7 +17,7 @@
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 // ********** Begin ScriptStruct FMapMarkerInfo ****************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_187_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_189_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FMapMarkerInfo_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -26,7 +26,7 @@ struct FMapMarkerInfo;
 // ********** End ScriptStruct FMapMarkerInfo ******************************************************
 
 // ********** Begin ScriptStruct FLootTableRow *****************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_202_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_201_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FLootTableRow_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct(); \
 	typedef FTableRowBase Super;
@@ -36,7 +36,7 @@ struct FLootTableRow;
 // ********** End ScriptStruct FLootTableRow *******************************************************
 
 // ********** Begin ScriptStruct FZonePhaseInfo ****************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_231_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_225_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FZonePhaseInfo_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -45,7 +45,7 @@ struct FZonePhaseInfo;
 // ********** End ScriptStruct FZonePhaseInfo ******************************************************
 
 // ********** Begin ScriptStruct FItemAttribute ****************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_249_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_239_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FItemAttribute_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -54,7 +54,7 @@ struct FItemAttribute;
 // ********** End ScriptStruct FItemAttribute ******************************************************
 
 // ********** Begin ScriptStruct FItemAttachment ***************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_261_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_249_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FItemAttachment_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -63,7 +63,7 @@ struct FItemAttachment;
 // ********** End ScriptStruct FItemAttachment *****************************************************
 
 // ********** Begin ScriptStruct FRecoilSettings ***************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_273_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_259_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FRecoilSettings_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -72,7 +72,7 @@ struct FRecoilSettings;
 // ********** End ScriptStruct FRecoilSettings *****************************************************
 
 // ********** Begin ScriptStruct FSpreadSettings ***************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_312_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_287_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FSpreadSettings_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -81,7 +81,7 @@ struct FSpreadSettings;
 // ********** End ScriptStruct FSpreadSettings *****************************************************
 
 // ********** Begin ScriptStruct FCharacterDirectionAnimations *************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_351_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_315_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FCharacterDirectionAnimations_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -90,7 +90,7 @@ struct FCharacterDirectionAnimations;
 // ********** End ScriptStruct FCharacterDirectionAnimations ***************************************
 
 // ********** Begin ScriptStruct FCharacterTurnAngleAnimations *************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_369_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_329_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FCharacterTurnAngleAnimations_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct();
 
@@ -99,7 +99,7 @@ struct FCharacterTurnAngleAnimations;
 // ********** End ScriptStruct FCharacterTurnAngleAnimations ***************************************
 
 // ********** Begin ScriptStruct FCharacterGaitSettings ********************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_381_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_339_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FCharacterGaitSettings_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct(); \
 	typedef FTableRowBase Super;
@@ -109,7 +109,7 @@ struct FCharacterGaitSettings;
 // ********** End ScriptStruct FCharacterGaitSettings **********************************************
 
 // ********** Begin ScriptStruct FTPPCameraSettings ************************************************
-#define FID_PUBG_Source_PUBG_Public_PUBGType_h_390_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_PUBGType_h_347_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FTPPCameraSettings_Statics; \
 	PUBG_API static class UScriptStruct* StaticStruct(); \
 	typedef FTableRowBase Super;

@@ -15,4 +15,3 @@ UPUBGMassVisualizationProcessor::UPUBGMassVisualizationProcessor()
 	bAutoRegisterWithProcessingPhases = true;
 	ExecutionFlags = static_cast<uint8>(EProcessorExecutionFlags::Client | EProcessorExecutionFlags::Standalone);
 }
-

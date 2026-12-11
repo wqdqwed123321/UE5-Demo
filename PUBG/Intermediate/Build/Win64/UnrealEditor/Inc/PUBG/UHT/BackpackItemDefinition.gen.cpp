@@ -125,26 +125,6 @@ struct Z_Construct_UClass_UBackpackItemDefinition_Statics
 		{ "IsBlueprintBase", "true" },
 		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ItemName_MetaData[] = {
-		{ "Category", "BackpackItemDefinition" },
-		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ItemDescription_MetaData[] = {
-		{ "Category", "BackpackItemDefinition" },
-		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Icon_MetaData[] = {
-		{ "Category", "BackpackItemDefinition" },
-		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_WorldMesh_MetaData[] = {
-		{ "Category", "BackpackItemDefinition" },
-		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ItemType_MetaData[] = {
-		{ "Category", "BackpackItemDefinition" },
-		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
-	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Fragments_Inner_MetaData[] = {
 		{ "Category", "BackpackItemDefinition" },
 		{ "EditInline", "true" },
@@ -155,15 +135,35 @@ struct Z_Construct_UClass_UBackpackItemDefinition_Statics
 		{ "EditInline", "true" },
 		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Icon_MetaData[] = {
+		{ "Category", "BackpackItemDefinition" },
+		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ItemDescription_MetaData[] = {
+		{ "Category", "BackpackItemDefinition" },
+		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ItemName_MetaData[] = {
+		{ "Category", "BackpackItemDefinition" },
+		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ItemType_MetaData[] = {
+		{ "Category", "BackpackItemDefinition" },
+		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_WorldMesh_MetaData[] = {
+		{ "Category", "BackpackItemDefinition" },
+		{ "ModuleRelativePath", "Public/Object/BackpackItemDefinition.h" },
+	};
 #endif // WITH_METADATA
-	static const UECodeGen_Private::FTextPropertyParams NewProp_ItemName;
-	static const UECodeGen_Private::FTextPropertyParams NewProp_ItemDescription;
-	static const UECodeGen_Private::FObjectPropertyParams NewProp_Icon;
-	static const UECodeGen_Private::FObjectPropertyParams NewProp_WorldMesh;
-	static const UECodeGen_Private::FBytePropertyParams NewProp_ItemType_Underlying;
-	static const UECodeGen_Private::FEnumPropertyParams NewProp_ItemType;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_Fragments_Inner;
 	static const UECodeGen_Private::FArrayPropertyParams NewProp_Fragments;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_Icon;
+	static const UECodeGen_Private::FTextPropertyParams NewProp_ItemDescription;
+	static const UECodeGen_Private::FTextPropertyParams NewProp_ItemName;
+	static const UECodeGen_Private::FBytePropertyParams NewProp_ItemType_Underlying;
+	static const UECodeGen_Private::FEnumPropertyParams NewProp_ItemType;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_WorldMesh;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
@@ -175,23 +175,23 @@ struct Z_Construct_UClass_UBackpackItemDefinition_Statics
 	};
 	static const UECodeGen_Private::FClassParams ClassParams;
 };
-const UECodeGen_Private::FTextPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemName = { "ItemName", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Text, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, ItemName), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemName_MetaData), NewProp_ItemName_MetaData) };
-const UECodeGen_Private::FTextPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemDescription = { "ItemDescription", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Text, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, ItemDescription), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemDescription_MetaData), NewProp_ItemDescription_MetaData) };
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_Icon = { "Icon", nullptr, (EPropertyFlags)0x0114000000010015, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, Icon), Z_Construct_UClass_UTexture2D_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Icon_MetaData), NewProp_Icon_MetaData) };
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_WorldMesh = { "WorldMesh", nullptr, (EPropertyFlags)0x0114000000010015, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, WorldMesh), Z_Construct_UClass_UStaticMesh_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WorldMesh_MetaData), NewProp_WorldMesh_MetaData) };
-const UECodeGen_Private::FBytePropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemType_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
-const UECodeGen_Private::FEnumPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemType = { "ItemType", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Enum, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, ItemType), Z_Construct_UEnum_PUBG_EItemType, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemType_MetaData), NewProp_ItemType_MetaData) }; // 3672737843
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_Fragments_Inner = { "Fragments", nullptr, (EPropertyFlags)0x0106000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UClass_UBackpackItemFragment_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Fragments_Inner_MetaData), NewProp_Fragments_Inner_MetaData) };
 const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_Fragments = { "Fragments", nullptr, (EPropertyFlags)0x011400800001001d, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, Fragments), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Fragments_MetaData), NewProp_Fragments_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_Icon = { "Icon", nullptr, (EPropertyFlags)0x0114000000010015, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, Icon), Z_Construct_UClass_UTexture2D_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Icon_MetaData), NewProp_Icon_MetaData) };
+const UECodeGen_Private::FTextPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemDescription = { "ItemDescription", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Text, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, ItemDescription), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemDescription_MetaData), NewProp_ItemDescription_MetaData) };
+const UECodeGen_Private::FTextPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemName = { "ItemName", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Text, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, ItemName), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemName_MetaData), NewProp_ItemName_MetaData) };
+const UECodeGen_Private::FBytePropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemType_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FEnumPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemType = { "ItemType", nullptr, (EPropertyFlags)0x0010000000010015, UECodeGen_Private::EPropertyGenFlags::Enum, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, ItemType), Z_Construct_UEnum_PUBG_EItemType, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ItemType_MetaData), NewProp_ItemType_MetaData) }; // 3672737843
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_WorldMesh = { "WorldMesh", nullptr, (EPropertyFlags)0x0114000000010015, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UBackpackItemDefinition, WorldMesh), Z_Construct_UClass_UStaticMesh_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WorldMesh_MetaData), NewProp_WorldMesh_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_UBackpackItemDefinition_Statics::PropPointers[] = {
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemName,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemDescription,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_Icon,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_WorldMesh,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemType_Underlying,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemType,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_Fragments_Inner,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_Fragments,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_Icon,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemDescription,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemName,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemType_Underlying,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_ItemType,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UBackpackItemDefinition_Statics::NewProp_WorldMesh,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UClass_UBackpackItemDefinition_Statics::PropPointers) < 2048);
 UObject* (*const Z_Construct_UClass_UBackpackItemDefinition_Statics::DependentSingletons[])() = {
@@ -231,10 +231,10 @@ UBackpackItemDefinition::~UBackpackItemDefinition() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemDefinition_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UBackpackItemDefinition, UBackpackItemDefinition::StaticClass, TEXT("UBackpackItemDefinition"), &Z_Registration_Info_UClass_UBackpackItemDefinition, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemDefinition), 655628008U) },
+		{ Z_Construct_UClass_UBackpackItemDefinition, UBackpackItemDefinition::StaticClass, TEXT("UBackpackItemDefinition"), &Z_Registration_Info_UClass_UBackpackItemDefinition, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UBackpackItemDefinition), 2543414149U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemDefinition_h__Script_PUBG_987102459(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemDefinition_h__Script_PUBG_1032621073(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemDefinition_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_Object_BackpackItemDefinition_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

@@ -47,7 +47,6 @@ void UOnlineSessionSubsystem::Deinitialize()
 
 UOnlineSessionSubsystem* UOnlineSessionSubsystem::Get(const UObject* WorldContextObject)
 {
-	if (GEngine)
 	{
 		if (UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull))
 		{
@@ -79,12 +78,9 @@ void UOnlineSessionSubsystem::FindGameSessions(bool bLanOnly)
 		CloseSocket(SearchSocket);
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Find sessions start"));
-
 	ISocketSubsystem* SocketSub = ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM);
 	if (!SocketSub)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGLAN: Find failed - no socket subsystem"));
 		OnFindSessionsComplete.Broadcast(TArray<FSessionSearchResultInfo>(), false);
 		return;
 	}
@@ -93,7 +89,6 @@ void UOnlineSessionSubsystem::FindGameSessions(bool bLanOnly)
 	SearchSocket = SocketSub->CreateSocket(NAME_DGram, TEXT("PUBG_LAN_Search"), FNetworkProtocolTypes::IPv4);
 	if (!SearchSocket)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGLAN: Find failed - create socket failed"));
 		OnFindSessionsComplete.Broadcast(TArray<FSessionSearchResultInfo>(), false);
 		return;
 	}
@@ -106,7 +101,6 @@ void UOnlineSessionSubsystem::FindGameSessions(bool bLanOnly)
 	BindAddr->SetPort(0);
 	if (!SearchSocket->Bind(*BindAddr))
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGLAN: Find failed - bind failed"));
 		CloseSocket(SearchSocket);
 		OnFindSessionsComplete.Broadcast(TArray<FSessionSearchResultInfo>(), false);
 		return;
@@ -134,7 +128,6 @@ void UOnlineSessionSubsystem::JoinGameSession(int32 SessionIndex)
 
 	if (Result.Info.MaxPlayers > 0 && Result.Info.CurrentPlayers >= Result.Info.MaxPlayers)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGLAN: join refused, party full (%d/%d)"), Result.Info.CurrentPlayers, Result.Info.MaxPlayers);
 		OnJoinSessionComplete.Broadcast(false, TEXT("PartyFull"));
 		return;
 	}
@@ -144,7 +137,6 @@ void UOnlineSessionSubsystem::JoinGameSession(int32 SessionIndex)
 	if (APlayerController* PC = GetGameInstance()->GetFirstLocalPlayerController())
 	{
 		const FString ConnectString = FString::Printf(TEXT("%s:%d"), *ConnectIP, Result.Port);
-		UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Join session %s"), *ConnectString);
 		PC->ClientTravel(ConnectString, TRAVEL_Absolute);
 		OnJoinSessionComplete.Broadcast(true, TEXT(""));
 		return;
@@ -214,7 +206,6 @@ void UOnlineSessionSubsystem::EnsureListenSocket()
 	BindAddr->SetPort(DiscoveryPort);
 	if (!AdvertiseSocket->Bind(*BindAddr))
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PUBGLAN: Listen socket bind 15013 FAILED (another process holds it without reuse?)"));
 		CloseSocket(AdvertiseSocket);
 		return;
 	}
@@ -243,8 +234,6 @@ void UOnlineSessionSubsystem::BeginDedicatedHosting(UWorld* World)
 	AdMaxPlayers = FMath::Max(AdMaxPlayers, 1);
 	StartAdvertising();
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGDS: dedicated server started advertising (port %d, maxplayers %d)"),
-		ListenPortOverride, AdMaxPlayers);
 }
 
 void UOnlineSessionSubsystem::StartAdvertising()
@@ -258,14 +247,12 @@ void UOnlineSessionSubsystem::StartAdvertising()
 	bAdvertising = true;
 	AdSessionGuid = FGuid::NewGuid().ToString();
 	EnsureTicker();
-	UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Start advertising (%s, pool=%d)"), *AdHostName, bAdPool ? 1 : 0);
 }
 
 void UOnlineSessionSubsystem::SetAdvertisePoolMode(bool bPool, int32 MaxPlayers)
 {
 	bAdPool = bPool;
 	AdMaxPlayers = MaxPlayers;
-	UE_LOG(LogTemp, Log, TEXT("PUBGLAN: SetAdvertisePoolMode pool=%d advertising=%d"), bPool ? 1 : 0, bAdvertising ? 1 : 0);
 	if (!bAdvertising)
 	{
 		AdHostName = PlayerName.IsEmpty() ? TEXT("Player") : PlayerName;
@@ -277,7 +264,6 @@ void UOnlineSessionSubsystem::StopAdvertising()
 {
 	if (bAdvertising)
 	{
-		UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Stop advertising"));
 	}
 	bAdvertising = false;
 	ShutdownListenSocketIfIdle();
@@ -360,8 +346,6 @@ bool UOnlineSessionSubsystem::TickDiscovery(float DeltaSeconds)
 				continue;
 			}
 
-			UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Host received query from %s"), *FromAddr->ToString(false));
-
 			int32 Port = ListenPortOverride;
 			int32 Players = 1;
 			if (UWorld* World = GetGameInstance()->GetWorld())
@@ -398,7 +382,6 @@ bool UOnlineSessionSubsystem::TickDiscovery(float DeltaSeconds)
 			FTCHARToUTF8 PayloadUtf8(*Payload);
 			int32 Sent = 0;
 			AdvertiseSocket->SendTo(reinterpret_cast<const uint8*>(PayloadUtf8.Get()), PayloadUtf8.Length(), Sent, *FromAddr);
-			UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Host replied '%s' to %s (sent=%d)"), *Payload, *FromAddr->ToString(false), Sent);
 		}
 	}
 
@@ -483,9 +466,6 @@ bool UOnlineSessionSubsystem::TickDiscovery(float DeltaSeconds)
 				}
 			}
 			DiscoveryResults.Add(Result);
-			UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Client discovered room '%s' %d/%d addr=%s:%d pool=%d"),
-				*Result.Info.HostPlayerName, Result.Info.CurrentPlayers, Result.Info.MaxPlayers,
-				*Result.ReplySourceIP, Result.Port, Result.Info.bIsPool ? 1 : 0);
 		}
 
 		if (SearchElapsed >= SearchDurationSeconds)
@@ -505,7 +485,6 @@ bool UOnlineSessionSubsystem::TickDiscovery(float DeltaSeconds)
 		}
 		if (PoolPongSilence >= 12.0f)
 		{
-			UE_LOG(LogTemp, Warning, TEXT("PUBGLAN: Pool host lost, becoming pool host myself"));
 			bWaitingInPool = false;
 			ShutdownListenSocketIfIdle();
 			if (UWorld* World = GetGameInstance()->GetWorld())
@@ -525,7 +504,6 @@ bool UOnlineSessionSubsystem::TickDiscovery(float DeltaSeconds)
 		{
 			if (Now - It.Value().LastHeardSeconds > 12.0)
 			{
-				UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Pool waiter %s timed out (%.1fs silence), removed"), *It.Key(), Now - It.Value().LastHeardSeconds);
 				It.RemoveCurrent();
 			}
 		}
@@ -586,7 +564,6 @@ void UOnlineSessionSubsystem::FinishSearch()
 		Infos.Add(Info);
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Find sessions finished, %d result(s)"), Infos.Num());
 	OnFindSessionsComplete.Broadcast(Infos, true);
 }
 
@@ -854,7 +831,6 @@ void UOnlineSessionSubsystem::HandlePoolMessage(const FString& Msg, const FStrin
 		{
 			return;
 		}
-		UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Another pool host %s wins, demoting myself to waiter"), *TheirKey);
 		DemotePoolToWaiter(FromIP, TheirPort);
 		return;
 	}
@@ -888,8 +864,6 @@ void UOnlineSessionSubsystem::HandlePoolMessage(const FString& Msg, const FStrin
 		if (!LocalIPs.Contains(PoolIP))
 		{
 
-			UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Pool %s names foreign pool IP %s, accepting by port match (local IPs: %s)"),
-				*Verb, *PoolIP, *FString::Join(LocalIPs, TEXT(";")));
 		}
 
 		const FString& PartyID = Parts[2];
@@ -901,7 +875,6 @@ void UOnlineSessionSubsystem::HandlePoolMessage(const FString& Msg, const FStrin
 			Waiter.NumPlayers = FMath::Max(1, FCString::Atoi(*Parts[3]));
 			if (bNewWaiter)
 			{
-				UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Pool waiter joined, party=%s players=%d (total waiters=%d)"), *PartyID, Waiter.NumPlayers, PoolWaiters.Num());
 			}
 		}
 		Waiter.LastHeardSeconds = FPlatformTime::Seconds();
@@ -980,7 +953,6 @@ void UOnlineSessionSubsystem::JoinMatchPool(const FString& PoolIP, int32 PoolGam
 	EnsureTicker();
 
 	SendPoolBroadcast(FString::Printf(TEXT("PUBGM|JOIN|%s|%d|%s|%d"), *MyPoolPartyID, MyPoolPartyPlayers, *PoolHostIP, PoolHostGamePort));
-	UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Joined match pool %s:%d as party %s (%d players)"), *PoolHostIP, PoolGamePort, *MyPoolPartyID, MyPoolPartyPlayers);
 }
 
 void UOnlineSessionSubsystem::LeaveMatchPool()
@@ -992,7 +964,6 @@ void UOnlineSessionSubsystem::LeaveMatchPool()
 	SendPoolBroadcast(FString::Printf(TEXT("PUBGM|LEAVE|%s|%s|%d"), *MyPoolPartyID, *PoolHostIP, PoolHostGamePort));
 	bWaitingInPool = false;
 	ShutdownListenSocketIfIdle();
-	UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Left match pool"));
 }
 
 void UOnlineSessionSubsystem::StartPoolHosting()
@@ -1072,14 +1043,12 @@ void UOnlineSessionSubsystem::NotifyPoolMatchStart(int32 GamePort)
 	PoolStartResendElapsed = 0.25f;
 	PoolStartGamePort = GamePort;
 	bHostingPool = false;
-	UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Pool match start, notifying %d waiter parties"), PoolWaiters.Num());
 }
 
 void UOnlineSessionSubsystem::TravelToMatchAsWaiter(const FString& FromIP, const FString& CandidateIPs, int32 Port)
 {
 	const FString ConnectIP = PickConnectIP(FromIP, CandidateIPs);
 	const FString ConnectString = FString::Printf(TEXT("%s:%d"), *ConnectIP, Port);
-	UE_LOG(LogTemp, Log, TEXT("PUBGLAN: Pool match started, traveling to %s"), *ConnectString);
 
 	UWorld* World = GetGameInstance()->GetWorld();
 	if (!World)

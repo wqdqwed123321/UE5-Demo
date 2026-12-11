@@ -83,9 +83,11 @@ void UMassCrowdMovementProcessor::Execute(FMassEntityManager& EntityManager, FMa
 			if (!Agent.bStatsInitialized)
 			{
 				Agent.bStatsInitialized = true;
+				const FMassCrowdLevelConfig& LevelCfg = CrowdSubsystem ? CrowdSubsystem->GetLevelConfig(CrowdSubsystem->GetCurrentLevel()) : UMassCrowdSubsystem::GetDefaultLevelConfig(1);
 				const float Variant = FMath::FRand();
-				Agent.Health = FMath::Lerp(20.f, 80.f, Variant);
-				Agent.MoveSpeed = FMath::Lerp(420.f, 40.f, Variant);
+				Agent.Health = FMath::Lerp(LevelCfg.HealthMin, LevelCfg.HealthMax, Variant);
+				Agent.MoveSpeed = FMath::Lerp(LevelCfg.MoveSpeedMax, LevelCfg.MoveSpeedMin, Variant);
+				Agent.AttackDamage = LevelCfg.AttackDamage;
 			}
 
 			const FVector Location = Transform.GetTranslation();

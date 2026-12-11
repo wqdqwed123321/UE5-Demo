@@ -9,7 +9,6 @@ UPUBGGameUserSettings* UPUBGGameUserSettings::GetPUBGGameUserSettings()
 
 void UPUBGGameUserSettings::ApplyBrightness()
 {
-	if (GEngine)
 	{
 		GEngine->DisplayGamma = 1.2f + BrightnessSlider * 0.02f;
 	}

@@ -12,14 +12,14 @@ class PUBG_API ALobbyGameMode : public AGameMode
 	GENERATED_BODY()
 
 public:
-	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
-	virtual void PostLogin(APlayerController* NewPlayer) override;
-	virtual void Logout(AController* Exiting) override;
-	virtual void PreLogin(const FString& Options, const FString& Address, const FUniqueNetIdRepl& UniqueId, FString& ErrorMessage) override;
-	virtual void BeginPlay() override;
-	virtual void Tick(float DeltaSeconds) override;
+	ALobbyGameMode();
 
-	void RespawnFromVoid(APawn* Pawn);
+	virtual void BeginPlay() override;
+
+	UFUNCTION(BlueprintCallable)
+	bool CanStartMatch() const;
+
+	void DemoteFromPoolHost() { bMatchPool = false; bPendingMatchTravel = false; }
 
 	UFUNCTION(BlueprintCallable)
 	int32 GetReadyPlayerCount() const;
@@ -27,59 +27,61 @@ public:
 	UFUNCTION(BlueprintCallable)
 	int32 GetTotalPlayerCount() const;
 
-	UFUNCTION(BlueprintCallable)
-	bool CanStartMatch() const;
-
-	UFUNCTION(BlueprintCallable)
-	bool TryStartMatch();
-
-	void StartMatchmaking();
-
-	void StopMatchmaking();
-
-	void DemoteFromPoolHost() { bMatchPool = false; bPendingMatchTravel = false; }
+	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
 
 	bool IsMatchPool() const { return bMatchPool; }
 
 	UFUNCTION(BlueprintCallable)
 	bool KickPlayerById(int32 PlayerId);
 
-	void TransferPartyLeader(int32 PlayerId);
+	virtual void Logout(AController* Exiting) override;
+
+	UPROPERTY(EditAnywhere)
+	float MatchmakingTimeout = 5.f;
+	UPROPERTY(EditAnywhere)
+	int32 MaxPartySize = 3;
+	UPROPERTY(EditAnywhere)
+	int32 MinPartiesToStart = 2;
+	UPROPERTY(EditAnywhere)
+	int32 MinPlayersToStart = 1;
+
+	virtual void PostLogin(APlayerController* NewPlayer) override;
+
+	virtual void PreLogin(const FString& Options, const FString& Address, const FUniqueNetIdRepl& UniqueId, FString& ErrorMessage) override;
 
 	UPROPERTY(EditAnywhere)
 	float RespawnBelowZ = -500.f;
 
+	void RespawnFromVoid(APawn* Pawn);
+
 	UPROPERTY(EditAnywhere)
 	float RespawnHeightOffset = 100.f;
+
+	void StartMatchmaking();
+
+	void StopMatchmaking();
 
 	UPROPERTY(EditAnywhere)
 	FString MatchMapURL = TEXT("/Game/BattleField_Desert/Maps/Map_Desert?listen");
 
-	UPROPERTY(EditAnywhere)
-	int32 MinPlayersToStart = 1;
+	virtual void Tick(float DeltaSeconds) override;
 
-	UPROPERTY(EditAnywhere)
-	int32 MaxPartySize = 3;
+	void TransferPartyLeader(int32 PlayerId);
 
-	UPROPERTY(EditAnywhere)
-	float MatchmakingTimeout = 5.f;
-
-	UPROPERTY(EditAnywhere)
-	int32 MinPartiesToStart = 2;
+	UFUNCTION(BlueprintCallable)
+	bool TryStartMatch();
 
 private:
-	void SnapshotParties();
+	TSet<FString> AnnouncedJoinNames;
 
 	void BroadcastSystemMessage(const FString& Message);
 
-	TSet<FString> AnnouncedJoinNames;
-
+	double LastTickRealSeconds = 0.0;
+	float MatchTravelDelay = 0.f;
 	FGuid RoomID;
 
+	void SnapshotParties();
+
 	bool bMatchPool = false;
-
 	bool bPendingMatchTravel = false;
-	float MatchTravelDelay = 0.f;
-
-	double LastTickRealSeconds = 0.0;
 };

@@ -50,7 +50,6 @@ FReply UCommonUserWidget_KeyBindRow::NativeOnPreviewKeyDown(const FGeometry& InG
 		}
 		if (PressedKey.IsValid() && !PressedKey.IsModifierKey())
 		{
-			UE_LOG(LogTemp, Warning, TEXT("PUBGKeybind: captured %s for %s"), *PressedKey.ToString(), *MappingName.ToString());
 			if (USettingsSubsystem* Settings = GetGameInstance()->GetSubsystem<USettingsSubsystem>())
 			{
 				Settings->RebindMappingKey(MappingName, PressedKey, ListeningSlot);
@@ -113,7 +112,6 @@ void UCommonUserWidget_KeyBindRow::BeginListening(EPlayerMappableKeySlot InSlot)
 {
 	bListening = true;
 	ListeningSlot = InSlot;
-	UE_LOG(LogTemp, Warning, TEXT("PUBGKeybind: begin listening %s"), *MappingName.ToString());
 
 	const FText ListeningText = NSLOCTEXT("PUBG.KeyBind", "Listening", "...");
 	if (UCommonButton_General* Btn = (InSlot == EPlayerMappableKeySlot::First) ? Button_PrimaryKey : Button_SecondaryKey)

@@ -12,56 +12,62 @@ class PUBG_API APlayGameMode : public AGameMode
 	GENERATED_BODY()
 
 public:
-	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
-	virtual void PostLogin(APlayerController* NewPlayer) override;
-	virtual void BeginPlay() override;
-	virtual void Tick(float DeltaSeconds) override;
-	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
-
-	virtual APawn* SpawnDefaultPawnAtTransform_Implementation(AController* NewPlayer, const FTransform& SpawnTransform) override;
-
-	void RespawnFromVoid(APawn* Pawn);
+	APlayGameMode();
 
 	void AssignTeam(class AGlobalPlayerState* PlayerState);
 
-	void ReassignTeam(class AGlobalPlayerState* PlayerState);
+	virtual void BeginPlay() override;
 
-	void NotifyPlayerEliminated(class AGlobalPlayerState* PlayerState);
+	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
+
+	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
 
 	bool IsMatchEnded() const { return bMatchEnded; }
+
+	static uint16 MakeTeamKey(const class AGlobalPlayerState* PS, int32 Index);
+
+	void NotifyPlayerEliminated(class AGlobalPlayerState* PlayerState);
 
 	UPROPERTY(EditAnywhere)
 	int32 NumTeams = 25;
 
+	virtual void PostLogin(APlayerController* NewPlayer) override;
+
+	void ReassignTeam(class AGlobalPlayerState* PlayerState);
+
 	UPROPERTY(EditAnywhere)
 	float RespawnBelowZ = -50000.f;
 
-	UPROPERTY(EditAnywhere)
-	float RespawnHeightOffset = 100.f;
+	void RespawnFromVoid(APawn* Pawn);
 
 	UPROPERTY(EditAnywhere)
+	float RespawnHeightOffset = 100.f;
+	UPROPERTY(EditAnywhere)
 	float ReturnToLobbyDelay = 8.f;
+
+	virtual APawn* SpawnDefaultPawnAtTransform_Implementation(AController* NewPlayer, const FTransform& SpawnTransform) override;
 
 	UPROPERTY(EditAnywhere)
 	FString LobbyMapURL = TEXT("/Game/PUBG/Level/L_Lobby?game=/Game/PUBG/Blueprint/BP_LobbyGameMode");
 
+	virtual void Tick(float DeltaSeconds) override;
+
 private:
 	void CheckWinCondition();
 
-	void ReturnEveryoneToLobby();
-
-	int32 NextPlayerSlot = 0;
-	int32 ExpectedMatchPlayers = 0;
-	bool bAllExpectedPlayersJoined = false;
-	bool bMatchEnded = false;
-	FTimerHandle WinCheckTimer;
-	FTimerHandle ReturnLobbyTimer;
-
-	TMap<FGuid, uint8> TeamByParty;
-
 	TSet<TWeakObjectPtr<AGlobalPlayerState>> EliminatedPlayers;
-
+	int32 ExpectedMatchPlayers = 0;
+	uint16 LastAliveTeamId = 65535;
+	int32 NextPlayerSlot = 0;
 	int32 NextTeamIndex = 0;
 
+	void ReturnEveryoneToLobby();
+
+	FTimerHandle ReturnLobbyTimer;
+	TSet<uint16> SeenTeamKeys;
+	TMap<FGuid, uint8> TeamByParty;
 	TArray<TObjectPtr<AActor>> UsedPlayerStarts;
+	FTimerHandle WinCheckTimer;
+	bool bHasLastAliveTeam = false;
+	bool bMatchEnded = false;
 };

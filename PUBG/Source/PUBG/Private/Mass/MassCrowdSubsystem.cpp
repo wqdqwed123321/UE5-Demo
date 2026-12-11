@@ -7,6 +7,7 @@
 #include "AttributeSet/CharacterAttributeSet.h"
 #include "Character/PlayerCharacter.h"
 #include "Engine/DataTable.h"
+#include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameMode/PlayGameMode.h"
@@ -31,10 +32,13 @@ void UMassCrowdSubsystem::Tick(float DeltaTime)
 	if (!World) return;
 
 	RefreshPlayers();
+	CheckLevelProgress();
 	ReplenishTime -= DeltaTime;
 	if (ReplenishTime > 0.f) return;
 	ReplenishTime = 1.f;
-	ReplenishAgents();
+
+	{
+	}
 }
 
 void UMassCrowdSubsystem::RefreshPlayers()
@@ -172,6 +176,94 @@ void UMassCrowdSubsystem::RemoveAgent(FMassEntityHandle Entity)
 	}
 }
 
+namespace
+{
+	const FMassCrowdLevelConfig GLevelConfigs[UMassCrowdSubsystem::MaxLevels] =
+	{
+		{ 50,    5.f,   20.f,  40.f, 380.f, 1.f },
+		{ 70,    10.f,  30.f,  40.f, 375.f, 2.f },
+		{ 100,   15.f,  40.f,  40.f, 370.f, 3.f },
+		{ 130,   20.f,  50.f,  40.f, 365.f, 4.f },
+		{ 170,   25.f,  60.f,  40.f, 360.f, 5.f },
+		{ 220,   30.f,  70.f,  40.f, 355.f, 6.f },
+		{ 280,   35.f,  80.f,  40.f, 350.f, 7.f },
+		{ 350,   40.f,  90.f,  40.f, 345.f, 8.f },
+		{ 430,   45.f, 100.f,  40.f, 340.f, 9.f },
+		{ 520,   50.f, 110.f,  40.f, 335.f, 10.f },
+		{ 620,   55.f, 120.f,  40.f, 330.f, 11.f },
+		{ 740,   60.f, 130.f,  40.f, 325.f, 12.f },
+		{ 880,   65.f, 140.f,  40.f, 320.f, 13.f },
+		{ 1030,  70.f, 150.f,  40.f, 315.f, 14.f },
+		{ 1200,  75.f, 165.f,  40.f, 310.f, 15.f },
+		{ 1400,  80.f, 180.f,  40.f, 305.f, 16.f },
+		{ 1620,  85.f, 195.f,  40.f, 300.f, 17.f },
+		{ 1870,  90.f, 210.f,  40.f, 295.f, 18.f },
+		{ 2150,  95.f, 225.f,  40.f, 290.f, 19.f },
+		{ 2450, 100.f, 240.f,  40.f, 285.f, 20.f },
+		{ 2800, 105.f, 255.f,  40.f, 275.f, 21.f },
+		{ 3200, 110.f, 270.f,  40.f, 265.f, 22.f },
+		{ 3650, 115.f, 285.f,  40.f, 255.f, 23.f },
+		{ 4150, 120.f, 300.f,  40.f, 245.f, 24.f },
+		{ 4700, 125.f, 320.f,  40.f, 235.f, 25.f },
+		{ 5300, 130.f, 340.f,  40.f, 225.f, 26.f },
+		{ 6000, 135.f, 360.f,  40.f, 215.f, 27.f },
+		{ 6800, 140.f, 400.f,  40.f, 205.f, 28.f },
+		{ 8200, 145.f, 500.f,  40.f, 180.f, 29.f },
+		{ 10000, 150.f, 600.f, 40.f, 150.f, 30.f },
+	};
+}
+
+const FMassCrowdLevelConfig& UMassCrowdSubsystem::GetDefaultLevelConfig(int32 LevelIndex)
+{
+	const int32 Index = FMath::Clamp(LevelIndex, 1, MaxLevels) - 1;
+	return GLevelConfigs[Index];
+}
+
+const FMassCrowdLevelConfig& UMassCrowdSubsystem::GetLevelConfig(int32 LevelIndex)
+{
+	if (!LevelTable)
+	{
+		LevelTable = LoadObject<UDataTable>(nullptr, TEXT("/Game/PUBG/DataTable/DT_MassLevel.DT_MassLevel"));
+	}
+
+	if (LevelTable)
+	{
+		const FName RowName(*FString::FromInt(FMath::Clamp(LevelIndex, 1, MaxLevels)));
+		if (const FMassCrowdLevelConfig* Row = LevelTable->FindRow<FMassCrowdLevelConfig>(RowName, TEXT("MassLevel"), false))
+		{
+			return *Row;
+		}
+	}
+
+	return GetDefaultLevelConfig(LevelIndex);
+}
+
+void UMassCrowdSubsystem::StartLevel(int32 LevelIndex)
+{
+	CurrentLevel = FMath::Clamp(LevelIndex, 1, MaxLevels);
+	TargetCount = GetLevelConfig(CurrentLevel).Count;
+	LevelStartTime = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+	NextLevelTime = -1.0;
+	ReplenishTime = 0.5f;
+	ReplenishAgents();
+}
+
+void UMassCrowdSubsystem::CheckLevelProgress()
+{
+	UWorld* World = GetWorld();
+	if (!World || World->GetNetMode() == NM_Client) return;
+	if (TargetCount <= 0 || AgentLocations.Num() > 0 || CurrentLevel >= MaxLevels)
+	{
+		NextLevelTime = -1.0;
+		return;
+	}
+
+	const double Now = World->GetTimeSeconds();
+	if (Now - LevelStartTime < 2.0) return;
+	if (NextLevelTime < 0.0) NextLevelTime = Now + 2.0;
+	if (Now >= NextLevelTime) StartLevel(CurrentLevel + 1);
+}
+
 void UMassCrowdSubsystem::RegisterSpawner(AMassSpawner* Spawner, int32 InTargetCount, FMassEntityTemplateID InTemplateID, float InOuterRadius, float InInnerRadius)
 {
 	if (!Spawner || InTargetCount <= 0 || !InTemplateID.IsValid()) return;
@@ -182,6 +274,8 @@ void UMassCrowdSubsystem::RegisterSpawner(AMassSpawner* Spawner, int32 InTargetC
 	SpawnOuterRadius = FMath::Max(InOuterRadius, InInnerRadius);
 	SpawnInnerRadius = FMath::Max(0.f, FMath::Min(InInnerRadius, SpawnOuterRadius));
 	ReplenishTime = 2.f;
+	LevelStartTime = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+	NextLevelTime = -1.0;
 }
 
 void UMassCrowdSubsystem::ReplenishAgents()
@@ -387,16 +481,10 @@ void UMassCrowdSubsystem::SpawnDeathLoot(const FVector& Location)
 	{
 		const FLootTableRow* Row = reinterpret_cast<const FLootTableRow*>(Pair.Value);
 		if (!Row || !Row->ItemDefinition || Row->Weight <= 0.f) continue;
+		if (Row->Category == EItemType::Ammo) continue;
 
-		float Weight = Row->Weight;
-		if (Row->Category == EItemType::Ammo)
-		{
-			UBackpackItemFragment_Ammo* AmmoFragment = Cast<UBackpackItemFragment_Ammo>(
-				UBackpackItemDefinition::FindBackpackItemFragmentByClass(Row->ItemDefinition, UBackpackItemFragment_Ammo::StaticClass()));
-			if (!AmmoFragment || AmmoFragment->AmmoType != EAmmoType::Ammo_762) continue;
-			Weight *= 8.f;
-		}
-		else if (Row->Category != EItemType::Attachment && Row->Category != EItemType::Equipment && Row->Category != EItemType::Throwable)
+		const float Weight = Row->Weight;
+		if (Row->Category != EItemType::Attachment && Row->Category != EItemType::Equipment && Row->Category != EItemType::Throwable)
 		{
 			continue;
 		}

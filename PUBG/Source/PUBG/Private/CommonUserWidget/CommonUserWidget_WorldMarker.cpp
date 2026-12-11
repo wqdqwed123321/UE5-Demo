@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "CommonUserWidget/CommonUserWidget_WorldMarker.h"
 
 #include "Blueprint/WidgetLayoutLibrary.h"

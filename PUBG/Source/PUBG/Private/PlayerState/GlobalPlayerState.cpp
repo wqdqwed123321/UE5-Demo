@@ -76,6 +76,13 @@ void AGlobalPlayerState::OnRep_PartyID()
 
 void AGlobalPlayerState::ServerSetPartyID_Implementation(const FGuid& InPartyID)
 {
+	if (!InPartyID.IsValid()) return;
+
+	if (PartyID.IsValid() && PartyID != InPartyID)
+	{
+		return;
+	}
+
 	PartyID = InPartyID;
 
 	if (APlayGameMode* PlayMode = GetWorld() ? GetWorld()->GetAuthGameMode<APlayGameMode>() : nullptr)
@@ -138,13 +145,13 @@ void AGlobalPlayerState::OnRep_bReady()
 }
 
 void AGlobalPlayerState::Multicast_KillFeed_Implementation(const FString& KillerName, const FString& VictimName,
-	EKillFeedType FeedType)
+	EKillFeedType FeedType, bool bZoneDeath)
 {
 	if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
 	{
 		if (UActivatableWidget_KillFeed* KillFeed = UISub->GetEmbeddedWidget<UActivatableWidget_KillFeed>())
 		{
-			KillFeed->AddKill(KillerName, VictimName, FeedType);
+			KillFeed->AddKill(KillerName, VictimName, FeedType, bZoneDeath);
 		}
 	}
 }

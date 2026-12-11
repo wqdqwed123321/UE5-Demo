@@ -21,10 +21,8 @@ public:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Picture;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UBorder> Border_Frame;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UBorder> Border_Border;
 };

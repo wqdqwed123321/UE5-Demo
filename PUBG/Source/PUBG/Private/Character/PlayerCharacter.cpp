@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "Character/PlayerCharacter.h"
 
 #include "EnhancedInputComponent.h"
@@ -33,6 +35,7 @@
 #include "GameInstanceSubsystem/OnlineSessionSubsystem.h"
 #include "GameInstanceSubsystem/MatchSessionSubsystem.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInterface.h"
 #include "Net/UnrealNetwork.h"
 #include "Object/BackpackItemDefinition.h"
 #include "Object/BackpackItemFragment_Ammo.h"
@@ -47,6 +50,16 @@
 #include "Object/BackpackItemFragment_Attachment.h"
 #include "Object/BackpackItemFragment_Throwable.h"
 #include "PlayerController/GlobalPlayerController.h"
+#include "Subsystem/LagCompensationSubsystem.h"
+#include "DrawDebugHelpers.h"
+#include "HAL/IConsoleManager.h"
+
+static float GLagCompTestRewindSeconds = 0.f;
+static FAutoConsoleVariableRef CVarLagCompTestRewindSeconds(
+	TEXT("PUBG.LagComp.TestRewind"),
+	GLagCompTestRewindSeconds,
+	TEXT(">0 时用固定回退秒数替代 ping 计算，仅用于本地测试"),
+	ECVF_Cheat);
 
 void APlayerCharacter::FellOutOfWorld(const UDamageType& DmgType)
 {
@@ -69,8 +82,6 @@ void APlayerCharacter::HandleHealthZero()
 	}
 
 	const bool bHasTeammate = HasLivingTeammate();
-	UE_LOG(LogTemp, Log, TEXT("PUBGDown: %s 血量归零，存活队友=%s -> %s"),
-		*GetName(), bHasTeammate ? TEXT("有") : TEXT("无"), bHasTeammate ? TEXT("倒地") : TEXT("直接淘汰"));
 
 	if (bHasTeammate) EnterDowned();
 	else EnterDead();
@@ -347,7 +358,6 @@ void APlayerCharacter::Server_StartRevive_Implementation(APlayerCharacter* Victi
 
 	GetWorldTimerManager().SetTimer(ReviveTimerHandle, this, &APlayerCharacter::ReviveTick, 0.1f, true, 0.f);
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGRevive: %s 开始救 %s，需要 %.1f 秒"), *GetName(), *Victim->GetName(), ReviveDurationSeconds);
 }
 
 void APlayerCharacter::Server_CancelRevive_Implementation()
@@ -370,7 +380,6 @@ void APlayerCharacter::ReviveTick()
 		|| LifeState != ECharacterLifeState::Alive
 		|| FVector::Dist(GetActorLocation(), RevivingTarget->GetActorLocation()) > ReviveMaxDistance * 1.1f)
 	{
-		UE_LOG(LogTemp, Log, TEXT("PUBGRevive: 救援中断 %s"), *GetName());
 		CancelReviveInternal(true);
 		return;
 	}
@@ -392,7 +401,6 @@ void APlayerCharacter::ReviveTick()
 		Victim->bIsBeingRevived = false;
 		Victim->ForceNetUpdate();
 
-		UE_LOG(LogTemp, Log, TEXT("PUBGRevive: %s 救起了 %s，血量 %.0f"), *GetName(), *Victim->GetName(), ReviveHealthAfter);
 	}
 }
 
@@ -464,7 +472,6 @@ void APlayerCharacter::OnRep_IsBeingRevived()
 {
 	if (bIsBeingRevived && IsLocallyControlled())
 	{
-		UE_LOG(LogTemp, Log, TEXT("PUBGRevive: 本地倒地角色正在被救援，掉血已暂停"));
 	}
 }
 
@@ -509,14 +516,19 @@ void APlayerCharacter::BroadcastKillFeed(EKillFeedType FeedType)
 	const FString KillerName = bZombieDeath ? NSLOCTEXT("PUBG", "Kill_Zombie", "丧尸").ToString() : KillerPS->GetPlayerName();
 	const FString VictimName = VictimPS->GetPlayerName();
 
-	VictimPS->Multicast_KillFeed(KillerName, VictimName, FeedType);
-
 	const bool bKnock = (FeedType == EKillFeedType::Knock);
 	const bool bFriendlyFire = !bZombieDeath && KillerPS != VictimPS
 		&& KillerPS->GetTeamId() != FGenericTeamId::NoTeam
 		&& KillerPS->GetTeamId() == VictimPS->GetTeamId();
 
-	if (!bKnock && !bFriendlyFire && !bZombieDeath && KillerPS != VictimPS)
+	if (bFriendlyFire)
+	{
+		return;
+	}
+
+	VictimPS->Multicast_KillFeed(bZoneDeath ? FString() : KillerName, VictimName, FeedType, bZoneDeath);
+
+	if (!bKnock && !bZombieDeath && KillerPS != VictimPS)
 	{
 		KillerPS->AddKillCount();
 	}
@@ -620,6 +632,19 @@ APlayerCharacter::APlayerCharacter()
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationRoll = false;
 	GetCharacterMovement()->NavAgentProps.bCanCrouch = true;
+
+	static ConstructorHelpers::FObjectFinder<UNiagaraSystem> DefaultBloodFXFinder(TEXT("/Game/MyPUBG/Assets/Effects/Niagara/System/Hit/NS_HitDirt"));
+	if (DefaultBloodFXFinder.Succeeded())
+	{
+		BloodImpactFX = DefaultBloodFXFinder.Object;
+	}
+
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> DefaultBloodMatFinder(TEXT("/Game/MyPUBG/Assets/Effects/Niagara/Material/Hit/M_BloodMist"));
+	if (DefaultBloodMatFinder.Succeeded())
+	{
+		BloodOverrideMaterial = DefaultBloodMatFinder.Object;
+	}
+
 	LastSentControllerYaw = 0.f;
 	LastSentControllerPitch = 0.f;
 	TargetArmLength = 300.f;
@@ -645,6 +670,8 @@ void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
+	GetWorldTimerManager().SetTimer(WeaponVisualSanitizeTimerHandle, this, &APlayerCharacter::SanitizeWeaponVisuals, 0.4f, true);
+
 	UClass* InitialWeapon = InitialWeaponClass.LoadSynchronous();
 	if (HasAuthority() && UGameplayStatics::GetCurrentLevelName(this) == TEXT("Test") && InitialWeapon)
 	{
@@ -653,10 +680,6 @@ void APlayerCharacter::BeginPlay()
 		if (Comp)
 		{
 			Comp->GiveInitialWeapon(InitialWeapon);
-			if (UClass* AmmoClass = InitialAmmoClass.LoadSynchronous())
-			{
-				Comp->AddItemToBackpack(Cast<UBackpackItemDefinition>(AmmoClass->GetDefaultObject()), InitialAmmoAmount);
-			}
 			CurrentHeldWeaponInstance = Comp->GetWeaponSlotItem(0);
 			if (CurrentHeldWeaponInstance)
 			{
@@ -769,6 +792,24 @@ void APlayerCharacter::BeginPlay()
 void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	InventoryVisualCheckTimer += DeltaTime;
+	if (InventoryVisualCheckTimer >= 0.2f)
+	{
+		InventoryVisualCheckTimer = 0.f;
+		if (APlayerState* PS = GetPlayerState())
+		{
+			if (UBackpackManagerComponent* Comp = PS->FindComponentByClass<UBackpackManagerComponent>())
+			{
+				if (Comp->GetInventoryVersion() != LastSeenInventoryVersion)
+				{
+					LastSeenInventoryVersion = Comp->GetInventoryVersion();
+					RefreshEquipmentVisuals();
+					RefreshWeaponVisuals();
+				}
+			}
+		}
+	}
 
 	if (UCharacterMovementComponent* CMC = GetCharacterMovement())
 	{
@@ -1027,18 +1068,6 @@ void APlayerCharacter::Tick(float DeltaTime)
 		}
 	}
 
-	if (!IsLocallyControlled() && GetCharacterMovement() && GetCharacterMovement()->MovementMode == MOVE_Flying)
-	{
-		static float LastClimbLogTime = 0.f;
-		const float Now = GetWorld()->GetTimeSeconds();
-		if (Now - LastClimbLogTime > 0.5f)
-		{
-			LastClimbLogTime = Now;
-			UAnimInstance* AnimInst = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
-			UAnimMontage* ActiveMontage = AnimInst ? AnimInst->GetCurrentActiveMontage() : nullptr;
-		}
-	}
-
 	if (IsLocallyControlled() && bIsCookingGrenade)
 	{
 		UpdateGrenadeTrajectory();
@@ -1219,6 +1248,7 @@ void APlayerCharacter::GetLifetimeReplicatedProps(TArray<class FLifetimeProperty
 	DOREPLIFETIME(APlayerCharacter, LifeState);
 	DOREPLIFETIME(APlayerCharacter, bIsBeingRevived);
 	DOREPLIFETIME(APlayerCharacter, LastKillerPS);
+	DOREPLIFETIME(APlayerCharacter, SuppressHeldWeaponFollowUntil);
 }
 
 void APlayerCharacter::PossessedBy(AController* NewController)
@@ -1368,6 +1398,17 @@ void APlayerCharacter::RefreshWeaponVisuals()
 		{
 			UBackpackItemInstance* WeaponItem = Comp->GetWeaponSlotItem(i);
 
+			if (i == HeldIndex && bPendingHeldWeaponRefresh)
+			{
+				if (IsValid(WeaponMeshComponents[i]))
+				{
+					ClearAttachmentsFromWeaponMesh(WeaponMeshComponents[i]);
+					WeaponMeshComponents[i]->DestroyComponent();
+					WeaponMeshComponents[i] = nullptr;
+				}
+				continue;
+			}
+
 			if (!WeaponItem || !WeaponItem->Definition)
 			{
 				if (IsValid(WeaponMeshComponents[i]))
@@ -1392,11 +1433,11 @@ void APlayerCharacter::RefreshWeaponVisuals()
 			if (i == HeldIndex)
 			{
 				const bool bTransitioning = bIsSwitchingWeapon || bIsInterpolatingWeapon || PendingHeldSlotProcessing;
-				if (!bTransitioning)
+				if (!bTransitioning || !IsValid(WeaponMeshComponents[i]))
 				{
 					TargetSocket = MountFrag->HeldSocketName;
 				}
-				else if (IsValid(WeaponMeshComponents[i]))
+				else
 				{
 					TargetSocket = WeaponMeshComponents[i]->GetAttachSocketName();
 				}
@@ -1425,6 +1466,7 @@ void APlayerCharacter::RefreshWeaponVisuals()
 					NewMeshComp->SetAnimInstanceClass(WeaponFrag->WeaponAnimInstanceClass);
 				}
 				NewMeshComp->AttachToComponent(TargetParent, FAttachmentTransformRules::SnapToTargetNotIncludingScale, TargetSocket);
+				NewMeshComp->ComponentTags.AddUnique(TEXT("WeaponVisual"));
 				NewMeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 				NewMeshComp->SetVisibility(true);
 				WeaponMeshComponents[i] = NewMeshComp;
@@ -1438,6 +1480,43 @@ void APlayerCharacter::RefreshWeaponVisuals()
 	}
 
 	RefreshAttachmentsOnly();
+	SanitizeWeaponVisuals();
+}
+
+void APlayerCharacter::SanitizeWeaponVisuals()
+{
+	if (!GetMesh()) return;
+
+	int32 PrunedCount = 0;
+	const TArray<USceneComponent*>& MeshChildren = GetMesh()->GetAttachChildren();
+	for (USceneComponent* Child : MeshChildren)
+	{
+		USkeletalMeshComponent* ChildMesh = Cast<USkeletalMeshComponent>(Child);
+		if (!ChildMesh) continue;
+
+		const FName AttachedSocket = ChildMesh->GetAttachSocketName();
+		const bool bIsWeaponVisual = ChildMesh->ComponentHasTag(TEXT("WeaponVisual"))
+			|| AttachedSocket == Primary1Socket_Character
+			|| AttachedSocket == Primary2Socket_Character;
+
+		if (!bIsWeaponVisual) continue;
+		if (ChildMesh == PendingOldHeldMesh || ChildMesh == InterpWeaponMesh.Get()) continue;
+		if (WeaponMeshComponents.Contains(ChildMesh)) continue;
+		bool bIsEquipment = false;
+		for (const TPair<EEquipmentSlot, TObjectPtr<USkeletalMeshComponent>>& Pair : EquippedMeshComponents)
+		{
+			if (Pair.Value == ChildMesh) { bIsEquipment = true; break; }
+		}
+		if (bIsEquipment) continue;
+
+		ClearAttachmentsFromWeaponMesh(ChildMesh);
+		ChildMesh->DestroyComponent();
+		++PrunedCount;
+	}
+
+	if (PrunedCount > 0)
+	{
+	}
 }
 
 void APlayerCharacter::RefreshAttachmentsOnly()
@@ -1737,7 +1816,8 @@ void APlayerCharacter::OnInventoryChangedHandler()
 		};
 
 		bool bSilentSlotMove = false;
-		if (CurrentHeldWeaponInstance && !bIsSwitchingWeapon && !PendingHeldSlotProcessing)
+		if (CurrentHeldWeaponInstance && !bIsSwitchingWeapon && !PendingHeldSlotProcessing
+			&& (GetWorld() == nullptr || GetWorld()->GetTimeSeconds() >= SuppressHeldWeaponFollowUntil))
 		{
 			const int32 CurIdx = SlotToIndex(CharacterHeldSlot);
 			int32 MovedToIdx = -1;
@@ -1978,15 +2058,15 @@ void APlayerCharacter::OnRep_ClimbWarpTarget()
 		MotionWarpingComp->AddOrUpdateWarpTargetFromLocation(TEXT("ClimbTarget"), ClimbWarpTarget);
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("PUBGClimb: %s 收到复制WarpTarget Top=%s Target=%s 本地动画中=%s"),
-		*GetName(), *ClimbTopTarget.ToString(), *ClimbWarpTarget.ToString(), bIsClimbing ? TEXT("是") : TEXT("否"));
 }
 
 void APlayerCharacter::OnReloadMontageEnded(UAnimMontage* Montage, bool bInterrupted)
 {
 	if (!bIsReloading) return;
+	if (Montage != ActiveReloadMontage) return;
 
 	bIsReloading = false;
+	ActiveReloadMontage = nullptr;
 	const bool bWasMagOut = bReloadMagOut;
 	bReloadMagOut = false;
 	ReloadingMagSlotIndex = -1;
@@ -2052,7 +2132,9 @@ void APlayerCharacter::OnSwitchWeaponMontageEnded(UAnimMontage* Montage, bool bI
 
 	GetWorldTimerManager().ClearTimer(WeaponSwitchSafetyTimerHandle);
 	bIsSwitchingWeapon = false;
+	bPendingHeldWeaponRefresh = false;
 	CurrentSwitchWeaponMontage = nullptr;
+	ClearPendingOldHeldMesh();
 
 	RefreshWeaponVisuals();
 	UpdateCharacterHeldSlotAnimLayer();
@@ -2098,14 +2180,25 @@ void APlayerCharacter::OnSwitchWeaponMontageBlendOut(UAnimMontage* Montage, bool
 	{
 		if (UAnimInstance* AnimInst = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr)
 		{
-			AnimInst->Montage_Stop(0.2f);
+			UAnimMontage* Cur = AnimInst->GetCurrentActiveMontage();
+			const bool bIsClimbMontage = Cur && Cur == ActiveClimbMontage;
+			const float Remaining = bIsClimbMontage
+				? FMath::Max(0.f, Cur->GetPlayLength() - AnimInst->Montage_GetPosition(Cur))
+				: 0.f;
+
+			if (!bIsClimbMontage || Remaining <= 0.15f)
+			{
+				AnimInst->Montage_Stop(0.25f);
+				ActiveClimbMontage = nullptr;
+			}
+		}
+		else
+		{
+			ActiveClimbMontage = nullptr;
 		}
 	}
 
 	const UAnimInstance* AnimInst = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
-	UE_LOG(LogTemp, Warning, TEXT("PUBGClimb: %s 远端攀爬状态=%s 当前蒙太奇=%s"),
-		*GetName(), bIsClimbing ? TEXT("进入") : TEXT("退出"),
-		(AnimInst && AnimInst->GetCurrentActiveMontage()) ? *AnimInst->GetCurrentActiveMontage()->GetName() : TEXT("无"));
 }
 
 void APlayerCharacter::OnRep_ThrowMode()
@@ -2172,18 +2265,27 @@ void APlayerCharacter::Multicast_PlayReloadMontage_Implementation(UAnimMontage* 
 	if (!MontageToPlay) return;
 	UAnimInstance* AnimInst = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
 	if (!AnimInst) return;
-	if (bIsReloading && AnimInst->Montage_IsPlaying(MontageToPlay)) return;
+	if (bIsReloading && ActiveReloadMontage == MontageToPlay && AnimInst->Montage_IsPlaying(MontageToPlay)) return;
 
 	const bool bWasMagOut = bReloadMagOut;
 	bReloadMagOut = false;
 	ReloadingMagSlotIndex = -1;
 	bIsReloading = true;
+	ActiveReloadMontage = MontageToPlay;
 
 	if (bWasMagOut) RefreshAttachmentsOnly();
 
-	AnimInst->Montage_Play(MontageToPlay);
 	AnimInst->OnMontageEnded.RemoveDynamic(this, &APlayerCharacter::OnReloadMontageEnded);
 	AnimInst->OnMontageEnded.AddDynamic(this, &APlayerCharacter::OnReloadMontageEnded);
+
+	const float PlayedLength = AnimInst->Montage_Play(MontageToPlay);
+	if (PlayedLength <= 0.f)
+	{
+		bIsReloading = false;
+		bReloadMagOut = false;
+		ReloadingMagSlotIndex = -1;
+		ActiveReloadMontage = nullptr;
+	}
 }
 
 void APlayerCharacter::Server_FinishReload_Implementation()
@@ -2212,22 +2314,29 @@ void APlayerCharacter::Server_FinishReload_Implementation()
 	int32 NeededAmmo = MaxMagazineSize - CurrentAmmo;
 	if (NeededAmmo <= 0) return;
 
-	TArray<UBackpackItemInstance*> BackpackItems = Comp->GetBackpackItems();
 	int32 AmmoLoaded = 0;
-	for (int32 i = BackpackItems.Num() - 1; i >= 0; --i)
+	if (IsUnlimitedAmmoLevel())
 	{
-		UBackpackItemInstance* Item = BackpackItems[i];
-		if (!Item || !Item->Definition) continue;
-		if (Item->Definition->ItemType == EItemType::Ammo)
+		AmmoLoaded = NeededAmmo;
+	}
+	else
+	{
+		TArray<UBackpackItemInstance*> BackpackItems = Comp->GetBackpackItems();
+		for (int32 i = BackpackItems.Num() - 1; i >= 0; --i)
 		{
-			UBackpackItemFragment_Ammo* AmmoFrag = Cast<UBackpackItemFragment_Ammo>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(Item->Definition->GetClass(), UBackpackItemFragment_Ammo::StaticClass()));
-			if (!AmmoFrag || AmmoFrag->AmmoType != WeaponFrag->WeaponAmmoType) continue;
-			int32 TakeAmount = FMath::Min(NeededAmmo - AmmoLoaded, Item->Quantity);
-			if (TakeAmount > 0)
+			UBackpackItemInstance* Item = BackpackItems[i];
+			if (!Item || !Item->Definition) continue;
+			if (Item->Definition->ItemType == EItemType::Ammo)
 			{
-				Comp->ConsumeBackpackItem(Item, TakeAmount);
-				AmmoLoaded += TakeAmount;
-				if (AmmoLoaded >= NeededAmmo) break;
+				UBackpackItemFragment_Ammo* AmmoFrag = Cast<UBackpackItemFragment_Ammo>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(Item->Definition->GetClass(), UBackpackItemFragment_Ammo::StaticClass()));
+				if (!AmmoFrag || AmmoFrag->AmmoType != WeaponFrag->WeaponAmmoType) continue;
+				int32 TakeAmount = FMath::Min(NeededAmmo - AmmoLoaded, Item->Quantity);
+				if (TakeAmount > 0)
+				{
+					Comp->ConsumeBackpackItem(Item, TakeAmount);
+					AmmoLoaded += TakeAmount;
+					if (AmmoLoaded >= NeededAmmo) break;
+				}
 			}
 		}
 	}
@@ -2275,7 +2384,7 @@ void APlayerCharacter::Server_Fire_Implementation(const FVector_NetQuantize& Muz
 
 	const float FireInterval = 60.f / FMath::Max(WeaponFrag->RoundsPerMinute, 1.f);
 	const float Now = GetWorld()->GetTimeSeconds();
-	if (Now - LastFireTime < FireInterval * 0.9f) return;
+	if (Now - LastFireTime < FireInterval * 0.6f) return;
 
 	bool bAmmoDeducted = false;
 	for (FItemAttribute& Attr : WeaponItem->ItemAttributes)
@@ -2307,6 +2416,92 @@ void APlayerCharacter::Server_Fire_Implementation(const FVector_NetQuantize& Muz
 
 	FVector FireDirection = AimPoint - MuzzleLocation;
 	if (FireDirection.IsNearlyZero()) return;
+	const FVector FireDirNorm = FireDirection.GetSafeNormal();
+
+#if ENABLE_DRAW_DEBUG
+#endif
+
+	bool bRewindHitPlayer = false;
+	if (ULagCompensationSubsystem* LagComp = GetWorld()->GetSubsystem<ULagCompensationSubsystem>())
+	{
+		float OneWayLatency = 0.f;
+		if (GLagCompTestRewindSeconds > 0.f)
+		{
+			OneWayLatency = GLagCompTestRewindSeconds;
+		}
+		else if (APlayerState* ShooterPS = GetPlayerState())
+		{
+			OneWayLatency = FMath::Clamp(static_cast<float>(ShooterPS->GetPingInMilliseconds()) * 0.0005f, 0.f, LagComp->GetMaxRewindSeconds());
+		}
+		const float RewindTime = Now - OneWayLatency;
+		const float RewindRange = WeaponFrag->MaxRange > 0.f ? WeaponFrag->MaxRange : 100000.f;
+
+		FHitResult RewindHit;
+		const bool bRewindHit = LagComp->RewindTraceHit(this, MuzzleLocation, FVector(MuzzleLocation) + FireDirNorm * RewindRange, RewindTime, RewindHit);
+#if ENABLE_DRAW_DEBUG
+		if (!bRewindHit)
+		{
+		}
+#endif
+		if (bRewindHit)
+		{
+#if ENABLE_DRAW_DEBUG
+			{
+				const AActor* HitActor = RewindHit.GetActor();
+			}
+#endif
+			if (APlayerCharacter* Victim = Cast<APlayerCharacter>(RewindHit.GetActor()))
+			{
+				const float DistanceCm = FVector::Dist(MuzzleLocation, RewindHit.ImpactPoint);
+				float Damage = WeaponFrag->BaseDamage;
+				if (WeaponFrag->FalloffEndDistance > WeaponFrag->FalloffStartDistance && DistanceCm > WeaponFrag->FalloffStartDistance)
+				{
+					const float Alpha = FMath::Clamp((DistanceCm - WeaponFrag->FalloffStartDistance) / (WeaponFrag->FalloffEndDistance - WeaponFrag->FalloffStartDistance), 0.f, 1.f);
+					Damage = WeaponFrag->BaseDamage * FMath::Lerp(1.f, WeaponFrag->MinDamageMultiplier, Alpha);
+				}
+
+				const FName Bone = RewindHit.BoneName;
+				float PartMultiplier = 1.f;
+				bool bHeadshot = false;
+				if (Bone == FName("head")) { PartMultiplier = WeaponFrag->HeadshotMultiplier; bHeadshot = true; }
+				else if (Bone == FName("spine_03")) { PartMultiplier = WeaponFrag->ChestMultiplier; }
+				Damage *= PartMultiplier;
+
+				TSubclassOf<UGameplayEffect> DamageGE = nullptr;
+				if (const ABulletProjectile* BulletCDO = WeaponFrag->BulletClass->GetDefaultObject<ABulletProjectile>())
+				{
+					DamageGE = BulletCDO->DamageEffectClass;
+				}
+
+				UAbilitySystemComponent* SourceASC = nullptr;
+				if (IAbilitySystemInterface* SourceASI = Cast<IAbilitySystemInterface>(this))
+				{
+					SourceASC = SourceASI->GetAbilitySystemComponent();
+				}
+
+				if (UAbilitySystemComponent* TargetASC = Cast<IAbilitySystemInterface>(Victim) ? Cast<IAbilitySystemInterface>(Victim)->GetAbilitySystemComponent() : nullptr)
+				{
+					if (SourceASC && DamageGE)
+					{
+						FGameplayEffectContextHandle ContextHandle = SourceASC->MakeEffectContext();
+						ContextHandle.AddInstigator(this, this);
+						ContextHandle.AddHitResult(RewindHit);
+
+						FGameplayEffectSpecHandle SpecHandle = SourceASC->MakeOutgoingSpec(DamageGE, 1.f, ContextHandle);
+						if (SpecHandle.IsValid())
+						{
+							SpecHandle.Data->SetSetByCallerMagnitude(PUBGGameplayTag::PUBG_GE_Damage, -Damage);
+							SourceASC->ApplyGameplayEffectSpecToTarget(*SpecHandle.Data.Get(), TargetASC);
+						}
+					}
+				}
+
+				Victim->Multicast_PlayBloodImpact(RewindHit.ImpactPoint, RewindHit.ImpactNormal, bHeadshot ? 1.5f : 1.f);
+				Victim->Multicast_PlayHitReaction(MuzzleLocation);
+				bRewindHitPlayer = true;
+			}
+		}
+	}
 
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.Owner = this;
@@ -2316,11 +2511,13 @@ void APlayerCharacter::Server_Fire_Implementation(const FVector_NetQuantize& Muz
 	ABulletProjectile* Bullet = GetWorld()->SpawnActor<ABulletProjectile>(WeaponFrag->BulletClass, MuzzleLocation, FireDirection.Rotation(), SpawnParams);
 	if (Bullet)
 	{
-		Bullet->InitBullet(FireDirection.GetSafeNormal(), WeaponFrag->MuzzleVelocity,
+		Bullet->InitBullet(FireDirNorm, WeaponFrag->MuzzleVelocity,
 			WeaponFrag->BallisticGravityScale, MuzzleLocation, WeaponFrag->BaseDamage,
 			WeaponFrag->FalloffStartDistance, WeaponFrag->FalloffEndDistance,
 			WeaponFrag->MinDamageMultiplier, WeaponFrag->HeadshotMultiplier,
 			WeaponFrag->ChestMultiplier, GetController());
+
+		Bullet->bVisualOnly = bRewindHitPlayer;
 	}
 	Multicast_FireEffect(MuzzleLocation);
 }
@@ -2426,13 +2623,13 @@ void APlayerCharacter::Multicast_PlayPunchMontage_Implementation(UAnimMontage* M
 
 void APlayerCharacter::Multicast_PlayClimbMontage_Implementation(UAnimMontage* Montage)
 {
-	if (GetLocalRole() != ROLE_Authority && IsLocallyControlled()) return;
+	if (IsLocallyControlled()) return;
 	if (!Montage) return;
 
 	if (UAnimInstance* AnimInst = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr)
 	{
+		ActiveClimbMontage = Montage;
 		AnimInst->Montage_Play(Montage, 1.f);
-		UE_LOG(LogTemp, Warning, TEXT("PUBGClimb: %s 远端补播蒙太奇 %s"), *GetName(), *Montage->GetName());
 	}
 }
 
@@ -2483,6 +2680,75 @@ void APlayerCharacter::Multicast_PlayImpactFX_Implementation(FVector ImpactPoint
 	}
 }
 
+void APlayerCharacter::Multicast_PlayBloodImpact_Implementation(FVector_NetQuantize ImpactPoint, FVector_NetQuantizeNormal ImpactNormal, float Scale)
+{
+	const FVector Point = ImpactPoint;
+	const FVector Normal = FVector(ImpactNormal);
+	const float SizeScale = FMath::Max(0.1f, Scale);
+
+	if (BloodImpactFX)
+	{
+		const FVector RefAxis = FMath::Abs(Normal.Z) < 0.9f ? FVector::UpVector : FVector::RightVector;
+		const FVector TangentA = FVector::CrossProduct(Normal, RefAxis).GetSafeNormal();
+		const FVector TangentB = FVector::CrossProduct(Normal, TangentA).GetSafeNormal();
+
+		const int32 BurstCount = FMath::Clamp(BloodBurstCount, 1, 24);
+		const float Spread = FMath::Max(0.f, BloodBurstSpread);
+		const float MinScale = FMath::Min(BloodScaleRange.X, BloodScaleRange.Y);
+		const float MaxScale = FMath::Max(BloodScaleRange.X, BloodScaleRange.Y);
+
+		for (int32 BurstIdx = 0; BurstIdx < BurstCount; ++BurstIdx)
+		{
+			const FVector BurstOffset = TangentA * FMath::FRandRange(-Spread, Spread)
+				+ TangentB * FMath::FRandRange(-Spread, Spread)
+				+ Normal * FMath::FRandRange(0.f, Spread * 0.5f);
+
+			FRotator SpawnRotation = (-Normal).Rotation();
+			SpawnRotation.Roll = FMath::FRandRange(0.f, 360.f);
+
+			const float FinalScale = SizeScale * FMath::FRandRange(MinScale, MaxScale);
+			if (UNiagaraComponent* Comp = UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), BloodImpactFX, Point + BurstOffset, SpawnRotation, FVector(FinalScale)))
+			{
+				Comp->SetVectorParameter(TEXT("ImpactNormal"), Normal);
+				Comp->SetFloatParameter(TEXT("ImpactScale"), FinalScale);
+
+				if (BloodOverrideMaterial)
+				{
+					const int32 NumMats = Comp->GetNumMaterials();
+					for (int32 MatIdx = 0; MatIdx < NumMats; ++MatIdx)
+					{
+						const UMaterialInterface* CurMat = Comp->GetMaterial(MatIdx);
+						const FString CurName = CurMat ? CurMat->GetPathName() : FString();
+
+						const bool bIsSpriteSlot = CurName.Contains(TEXT("BurstSmoke"))
+							|| CurName.Contains(TEXT("HitFlash"))
+							|| CurName.Contains(TEXT("Burst"))
+							|| CurName.Contains(TEXT("Piece"));
+
+						if (bForceOverrideAllBloodSlots || bIsSpriteSlot)
+						{
+							Comp->SetMaterial(MatIdx, BloodOverrideMaterial);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if (BloodImpactSound)
+	{
+		UGameplayStatics::PlaySoundAtLocation(GetWorld(), BloodImpactSound, Point);
+	}
+
+	if (BloodDecalMaterial)
+	{
+		const FVector DecalLoc = Point + Normal * 0.5f;
+		FRotator DecalRot = (-Normal).Rotation();
+		DecalRot.Roll = FMath::FRandRange(0.f, 360.f);
+		UGameplayStatics::SpawnDecalAtLocation(GetWorld(), BloodDecalMaterial, BloodDecalSize * SizeScale, DecalLoc, DecalRot, BloodDecalLifeSpan);
+	}
+}
+
 void APlayerCharacter::Multicast_PlaySwitchWeaponMontage_Implementation(UAnimMontage* MontageToPlay, float PlayRate)
 {
 	UAnimInstance* AnimInst = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
@@ -2495,9 +2761,11 @@ void APlayerCharacter::Multicast_PlaySwitchWeaponMontage_Implementation(UAnimMon
 	{
 		APlayerCharacter* Self = WeakThis.Get();
 		if (!Self) return;
-		if (Self->bIsSwitchingWeapon)
+		if (Self->bIsSwitchingWeapon || Self->bPendingHeldWeaponRefresh)
 		{
 			Self->PendingHeldSlotProcessing = false;
+			Self->bPendingHeldWeaponRefresh = false;
+			Self->ClearPendingOldHeldMesh();
 			Self->bIsSwitchingWeapon = false;
 			Self->CurrentSwitchWeaponMontage = nullptr;
 			Self->RefreshWeaponVisuals();
@@ -2536,6 +2804,20 @@ void APlayerCharacter::Server_StartReload_Implementation(UAnimMontage* MontageTo
 	UBackpackItemFragment_Weapon* WeaponFrag = Cast<UBackpackItemFragment_Weapon>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(WeaponItem->Definition->GetClass(), UBackpackItemFragment_Weapon::StaticClass()));
 	if (!WeaponFrag) return;
 
+	{
+		int32 ServerCurrentAmmo = 0;
+		int32 ServerMaxMag = WeaponFrag->MagazineSize;
+		for (const FItemAttribute& Attr : WeaponItem->ItemAttributes)
+		{
+			if (Attr.Tag == PUBGGameplayTag::PUBG_BackpackItemInstance_CurrentAmmo) ServerCurrentAmmo = FMath::RoundToInt(Attr.Value);
+			else if (Attr.Tag == PUBGGameplayTag::PUBG_BackpackItemInstance_MagazineSize) ServerMaxMag = FMath::RoundToInt(Attr.Value);
+		}
+		if (ServerCurrentAmmo >= ServerMaxMag)
+		{
+			return;
+		}
+	}
+
 	bool bHasAmmo = false;
 	for (UBackpackItemInstance* Item : Comp->GetBackpackItems())
 	{
@@ -2543,7 +2825,7 @@ void APlayerCharacter::Server_StartReload_Implementation(UAnimMontage* MontageTo
 		UBackpackItemFragment_Ammo* AmmoFrag = Cast<UBackpackItemFragment_Ammo>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(Item->Definition->GetClass(), UBackpackItemFragment_Ammo::StaticClass()));
 		if (AmmoFrag && AmmoFrag->AmmoType == WeaponFrag->WeaponAmmoType && Item->Quantity > 0) { bHasAmmo = true; break; }
 	}
-	if (!bHasAmmo) return;
+	if (!bHasAmmo && !IsUnlimitedAmmoLevel()) return;
 
 	Multicast_PlayReloadMontage(MontageToPlay);
 }
@@ -2711,6 +2993,7 @@ void APlayerCharacter::Multicast_PlayHitReaction_Implementation(const FVector_Ne
 	else                         MontageToPlay = HitReactMontage_Left;
 
 	if (!MontageToPlay) return;
+	if (bIsReloading) return;
 
 	if (UAnimInstance* AnimInst = GetMesh()->GetAnimInstance())
 	{
@@ -2830,11 +3113,28 @@ void APlayerCharacter::OnSprint(const FInputActionInstance& Value)
 {
 	if (CharacterGait == ECharacterGait::Walk) return;
 
+	auto ExitAimForSprint = [this]()
+	{
+		if (!bIsADS && !bIsAiming && !bIsSoftAiming) return;
+
+		GetWorldTimerManager().ClearTimer(AimHoldTimer);
+		bIsADS = false;
+		bIsAiming = false;
+		bIsSoftAiming = false;
+		ApplyCameraState();
+		Server_SetAiming(false);
+		ApplyCharacterGait();
+	};
+
 	if (GetInputMethodSetting(EToggleableInputAction::Sprint) == EInputMethod::Toggle)
 	{
 		if (Value.GetTriggerEvent() == ETriggerEvent::Started)
 		{
 			bWantsToSprint = !bWantsToSprint;
+			if (bWantsToSprint)
+			{
+				ExitAimForSprint();
+			}
 			if (!bWantsToSprint && CharacterGait == ECharacterGait::Sprint)
 			{
 				CharacterGait = ECharacterGait::Jog;
@@ -2845,7 +3145,11 @@ void APlayerCharacter::OnSprint(const FInputActionInstance& Value)
 		return;
 	}
 
-	if (Value.GetTriggerEvent() == ETriggerEvent::Started) bWantsToSprint = true;
+	if (Value.GetTriggerEvent() == ETriggerEvent::Started)
+	{
+		bWantsToSprint = true;
+		ExitAimForSprint();
+	}
 	else if (Value.GetTriggerEvent() == ETriggerEvent::Completed || Value.GetTriggerEvent() == ETriggerEvent::Canceled)
 	{
 		if (bAutoMoveEnabled) return;
@@ -3060,9 +3364,12 @@ void APlayerCharacter::OnToggleLobbyMenu(const FInputActionValue& Value)
 	if (!UISub) return;
 
 	FGameplayTag MenuTag = PUBGGameplayTag::PUBG_UI_Stack_Menu;
-	if (UBaseCommonActivatableWidget* TopWidget = UISub->GetTopWidgetInStack(MenuTag))
+	if (UISub->GetTopWidgetInStack(MenuTag))
 	{
-		TopWidget->DeactivateWidget();
+		FInputModeGameOnly InputMode;
+		PC->SetInputMode(InputMode);
+		PC->SetShowMouseCursor(false);
+		UISub->ClearStack(MenuTag);
 		return;
 	}
 
@@ -3106,11 +3413,6 @@ void APlayerCharacter::OnFire(const FInputActionInstance& Value)
 
 	if (bStarted || bResumeFullAuto)
 	{
-		if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
-		{
-			if (UISub->IsMenuStackActive()) return;
-		}
-
 		if (CharacterHeldSlot == ECharacterHeldSlot::Throwable)
 		{
 			if (bStarted) BeginCookGrenade();
@@ -3209,6 +3511,17 @@ void APlayerCharacter::OnAim(const FInputActionInstance& Value)
 
 	if (!IsHoldingFireArm()) return;
 
+	if (CharacterGait == ECharacterGait::Sprint || bWantsToSprint)
+	{
+		bWantsToSprint = false;
+		if (CharacterGait == ECharacterGait::Sprint)
+		{
+			CharacterGait = ECharacterGait::Jog;
+			Server_SetCharacterGait(CharacterGait);
+			ApplyCharacterGait();
+		}
+	}
+
 	const ETriggerEvent Event = Value.GetTriggerEvent();
 
 	if (GetInputMethodSetting(EToggleableInputAction::Aim) == EInputMethod::Hold)
@@ -3301,7 +3614,17 @@ bool APlayerCharacter::TryStartReload()
 	if (LifeState != ECharacterLifeState::Alive) return false;
 
 	if (!IsHoldingFireArm()) return false;
-	if (bIsClimbing || bIsReloading || bIsTogglingFireMode || bIsSwitchingWeapon) return false;
+	if (bIsClimbing || bIsTogglingFireMode || bIsSwitchingWeapon) return false;
+
+	if (bIsReloading)
+	{
+		UAnimInstance* SelfAnimInst = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+		if (SelfAnimInst && ActiveReloadMontage && SelfAnimInst->Montage_IsPlaying(ActiveReloadMontage)) return false;
+		bIsReloading = false;
+		bReloadMagOut = false;
+		ReloadingMagSlotIndex = -1;
+		ActiveReloadMontage = nullptr;
+	}
 
 	int32 SlotIndex = -1;
 	if (CharacterHeldSlot == ECharacterHeldSlot::Primary1) SlotIndex = 0;
@@ -3333,7 +3656,7 @@ bool APlayerCharacter::TryStartReload()
 		UBackpackItemFragment_Ammo* AmmoFrag = Cast<UBackpackItemFragment_Ammo>(UBackpackItemDefinition::FindBackpackItemFragmentByClass(Item->Definition->GetClass(), UBackpackItemFragment_Ammo::StaticClass()));
 		if (AmmoFrag && AmmoFrag->AmmoType == WeaponFrag->WeaponAmmoType && Item->Quantity > 0) { bHasAmmo = true; break; }
 	}
-	if (!bHasAmmo) return false;
+	if (!bHasAmmo && !IsUnlimitedAmmoLevel()) return false;
 
 	UAnimMontage* MontageToPlay = (CurrentAmmo <= 0 && WeaponFrag->ReloadEmptyMontage)
 		? WeaponFrag->ReloadEmptyMontage
@@ -3506,8 +3829,6 @@ void APlayerCharacter::Landed(const FHitResult& Hit)
 
 	if (!HasAuthority()) return;
 
-	UE_LOG(LogTemp, Log, TEXT("PUBGFall: %s landed, FallSpeed=%.0f safe=%.0f fatal=%.0f"), *GetName(), FallSpeed, SafeFallSpeed, FatalFallSpeed);
-
 	if (GetWorld() && GetWorld()->GetAuthGameMode<ALobbyGameMode>()) return;
 	if (LifeState != ECharacterLifeState::Alive) return;
 	if (FallSpeed <= SafeFallSpeed) return;
@@ -3518,7 +3839,6 @@ void APlayerCharacter::Landed(const FHitResult& Hit)
 
 	const float MaxHealth = ASC->GetNumericAttribute(UCharacterAttributeSet::GetMaxHealthAttribute());
 	const float NewHealth = FMath::Clamp(ASC->GetNumericAttribute(UCharacterAttributeSet::GetHealthAttribute()) - Damage, 0.f, MaxHealth);
-	UE_LOG(LogTemp, Log, TEXT("PUBGFall: %s took %.1f fall damage, health %.1f -> %.1f"), *GetName(), Damage, ASC->GetNumericAttribute(UCharacterAttributeSet::GetHealthAttribute()), NewHealth);
 	ASC->SetNumericAttributeBase(UCharacterAttributeSet::GetHealthAttribute(), NewHealth);
 	if (NewHealth <= 0.f)
 	{
@@ -3551,7 +3871,6 @@ void APlayerCharacter::OnPunch(const FInputActionValue& Value)
 	{
 		if (Movement->IsFalling() && CharacterHeldSlot == ECharacterHeldSlot::Unarmed)
 		{
-			UE_LOG(LogTemp, Log, TEXT("PUBGPunch: ignored, unarmed punch while airborne"));
 			return;
 		}
 	}
@@ -3564,7 +3883,6 @@ void APlayerCharacter::OnUseHeal(const FInputActionValue& Value)
 {
 	if (LifeState != ECharacterLifeState::Alive)
 	{
-		UE_LOG(LogTemp, Log, TEXT("PUBGHeal: OnUseHeal blocked, LifeState=%d"), (int32)LifeState);
 		return;
 	}
 
@@ -3572,14 +3890,12 @@ void APlayerCharacter::OnUseHeal(const FInputActionValue& Value)
 	{
 		if (UISub->IsMenuStackActive())
 		{
-			UE_LOG(LogTemp, Log, TEXT("PUBGHeal: OnUseHeal blocked, menu stack active"));
 			return;
 		}
 	}
 
 	UAbilitySystemComponent* ASC = GetAbilitySystemComponent();
 	const bool bActivated = ASC && ASC->TryActivateAbilitiesByTag(FGameplayTagContainer(PUBGGameplayTag::PUBG_Ability_HealItem_Bandage));
-	UE_LOG(LogTemp, Log, TEXT("PUBGHeal: OnUseHeal TryActivate=%d (ASC=%d)"), bActivated ? 1 : 0, ASC ? 1 : 0);
 
 }
 
@@ -3606,7 +3922,6 @@ void APlayerCharacter::OnPickup(const FInputActionValue& Value)
 
 	if (UBackpackManagerComponent* Manager = PS->FindComponentByClass<UBackpackManagerComponent>())
 	{
-
 		Manager->Server_QuickPickupItem(HitItem);
 	}
 }
@@ -3934,6 +4249,12 @@ int32 APlayerCharacter::GetHeldCurrentAmmo() const
 	return FMath::RoundToInt(WeaponItem->GetItemAttribute(PUBGGameplayTag::PUBG_BackpackItemInstance_CurrentAmmo));
 }
 
+bool APlayerCharacter::IsUnlimitedAmmoLevel() const
+{
+	const UWorld* World = GetWorld();
+	return World && World->GetMapName().Contains(TEXT("Test"));
+}
+
 void APlayerCharacter::ClearAttachmentsFromWeaponMesh(USkeletalMeshComponent* WeaponMesh)
 {
 	if (!IsValid(WeaponMesh)) return;
@@ -3979,9 +4300,10 @@ void APlayerCharacter::ApplyCameraState()
 		{
 			FirstPersonCamera->AttachToComponent(GetMesh(), FAttachmentTransformRules::KeepWorldTransform, TEXT("Socket_FirstPersonCamera"));
 		}
-		FirstPersonCamera->SetActive(bPreADSFirstPerson);
-		ThirdPersonCamera->SetActive(!bPreADSFirstPerson);
-		PersonHead->SetOwnerNoSee(bPreADSFirstPerson);
+		const bool bForceThirdPerson = (CharacterHeldSlot == ECharacterHeldSlot::Throwable);
+		FirstPersonCamera->SetActive(!bForceThirdPerson && bPreADSFirstPerson);
+		ThirdPersonCamera->SetActive(bForceThirdPerson || !bPreADSFirstPerson);
+		PersonHead->SetOwnerNoSee(!bForceThirdPerson && bPreADSFirstPerson);
 	}
 
 	FName RowName = TEXT("TPP");
@@ -4117,12 +4439,16 @@ void APlayerCharacter::UpdateGrenadeTrajectory()
 		else
 		{
 			Seg = NewObject<USplineMeshComponent>(this);
-			Seg->RegisterComponent();
 			Seg->SetMobility(EComponentMobility::Movable);
 			Seg->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Seg->SetGenerateOverlapEvents(false);
 			Seg->ForwardAxis = ESplineMeshAxis::Z;
+			Seg->SetCastShadow(false);
 			if (TrajectoryMesh) Seg->SetStaticMesh(TrajectoryMesh);
 			if (TrajectoryMaterial) Seg->SetMaterial(0, TrajectoryMaterial);
+			Seg->SetVisibility(true);
+			Seg->RegisterComponent();
+			AddInstanceComponent(Seg);
 			TrajectorySegments.Add(Seg);
 		}
 
@@ -4200,6 +4526,34 @@ UAnimMontage* APlayerCharacter::ResolveEquipMontage(ECharacterHeldSlot Slot) con
 	}
 }
 
+void APlayerCharacter::SuppressHeldWeaponFollow(float Seconds)
+{
+	SuppressHeldWeaponFollowUntil = GetWorld() ? GetWorld()->GetTimeSeconds() + Seconds : -100.f;
+}
+
+void APlayerCharacter::ClearPendingOldHeldMesh()
+{
+	GetWorldTimerManager().ClearTimer(OldHeldMeshCleanupTimerHandle);
+	if (IsValid(PendingOldHeldMesh))
+	{
+		ClearAttachmentsFromWeaponMesh(PendingOldHeldMesh);
+		PendingOldHeldMesh->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
+		PendingOldHeldMesh->SetVisibility(false, true);
+		PendingOldHeldMesh->DestroyComponent();
+	}
+	PendingOldHeldMesh = nullptr;
+}
+
+void APlayerCharacter::OnHeldWeaponRefreshSafety()
+{
+	bPendingHeldWeaponRefresh = false;
+	bIsSwitchingWeapon = false;
+	CurrentSwitchWeaponMontage = nullptr;
+	ClearPendingOldHeldMesh();
+	RefreshWeaponVisuals();
+	UpdateCharacterHeldSlotAnimLayer();
+}
+
 int32 APlayerCharacter::GetCurrentWeaponSlotIndex() const
 {
 	switch (CharacterHeldSlot)
@@ -4208,6 +4562,66 @@ int32 APlayerCharacter::GetCurrentWeaponSlotIndex() const
 	case ECharacterHeldSlot::Primary2:  return 1;
 	case ECharacterHeldSlot::Secondary: return 2;
 	default: return -1;
+	}
+}
+
+void APlayerCharacter::NotifyHeldWeaponSlotContentChanged(int32 SlotIndex)
+{
+	if (!HasAuthority()) return;
+
+	int32 HeldIndex = GetCurrentWeaponSlotIndex();
+	if (HeldIndex != SlotIndex)
+	{
+		RefreshWeaponVisuals();
+		return;
+	}
+
+	if (APlayerState* OwnerPS = GetPlayerState())
+	{
+		if (UBackpackManagerComponent* OwnerComp = OwnerPS->FindComponentByClass<UBackpackManagerComponent>())
+		{
+			CurrentHeldWeaponInstance = OwnerComp->GetWeaponSlotItem(SlotIndex);
+		}
+	}
+
+	ClearPendingOldHeldMesh();
+	if (WeaponMeshComponents.IsValidIndex(SlotIndex))
+	{
+		USkeletalMeshComponent* OldMesh = WeaponMeshComponents[SlotIndex];
+		WeaponMeshComponents[SlotIndex] = nullptr;
+		if (IsValid(OldMesh))
+		{
+			ClearAttachmentsFromWeaponMesh(OldMesh);
+			OldMesh->DestroyComponent();
+		}
+	}
+
+	bPendingHeldWeaponRefresh = false;
+	bIsInterpolatingWeapon = false;
+	InterpWeaponMesh = nullptr;
+	RefreshWeaponVisuals();
+
+	UAnimMontage* EquipMontage = ResolveEquipMontage(CharacterHeldSlot);
+	if (EquipMontage)
+	{
+		CurrentSwitchWeaponMontage = EquipMontage;
+		bAttachToHandWhenNotifyFires = true;
+		bIsSwitchingWeapon = true;
+
+		const float PlayRate = (CharacterHeldSlot == ECharacterHeldSlot::Primary1
+			|| CharacterHeldSlot == ECharacterHeldSlot::Primary2
+			|| CharacterHeldSlot == ECharacterHeldSlot::Secondary) ? -1.f : 1.f;
+
+		Multicast_PlaySwitchWeaponMontage(EquipMontage, PlayRate);
+		Server_PlaySwitchWeaponMontage(EquipMontage, PlayRate);
+
+		GetWorldTimerManager().ClearTimer(WeaponSwitchSafetyTimerHandle);
+		GetWorldTimerManager().SetTimer(WeaponSwitchSafetyTimerHandle, this, &APlayerCharacter::OnHeldWeaponRefreshSafety, 1.5f, false);
+	}
+	else
+	{
+		bPendingHeldWeaponRefresh = false;
+		RefreshWeaponVisuals();
 	}
 }
 
@@ -4225,9 +4639,14 @@ void APlayerCharacter::EndClimbState()
 {
 	bIsClimbing = false;
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
-	if (GetCharacterMovement()->MovementMode == MOVE_Flying)
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
 	{
-		GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+		Move->Velocity = FVector::ZeroVector;
+		Move->bJustTeleported = true;
+		if (Move->MovementMode == MOVE_Flying)
+		{
+			Move->SetMovementMode(MOVE_Walking);
+		}
 	}
 }
 

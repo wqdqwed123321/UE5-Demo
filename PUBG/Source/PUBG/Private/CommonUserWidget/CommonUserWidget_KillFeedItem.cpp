@@ -13,6 +13,14 @@ void UCommonUserWidget_KillFeedItem::NativeOnListItemObjectSet(UObject* ListItem
 		return;
 	}
 
+	if (Data->bZoneDeath)
+	{
+		Text_Killer->SetText(FText::GetEmpty());
+		Text_Victim->SetText(FText::FromString(Data->VictimName));
+		Text_Action->SetText(NSLOCTEXT("KillFeed", "ZoneDeath", "被毒死了"));
+		return;
+	}
+
 	Text_Killer->SetText(FText::FromString(Data->KillerName));
 	Text_Victim->SetText(FText::FromString(Data->VictimName));
 	const bool bKnock = (Data->FeedType == EKillFeedType::Knock);

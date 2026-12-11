@@ -13,31 +13,31 @@ USTRUCT(BlueprintType)
 struct FSessionSearchResultInfo
 {
 	GENERATED_BODY()
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	int32 SessionIndex = 0;
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	FString SessionId;
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	FString HostPlayerName;
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	int32 CurrentPlayers = 0;
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	int32 MaxPlayers = 0;
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	int32 PingInMs = 0;
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	bool bIsPool = false;
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	FString ConnectIP;
-
+	
 	UPROPERTY(BlueprintReadOnly)
 	int32 HostPort = 7777;
 };
@@ -55,6 +55,7 @@ class PUBG_API UOnlineSessionSubsystem : public UGameInstanceSubsystem
 
 public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+
 	virtual void Deinitialize() override;
 
 	static UOnlineSessionSubsystem* Get(const UObject* WorldContextObject);
@@ -82,6 +83,7 @@ public:
 	void SetAdvertisePoolMode(bool bPool, int32 MaxPlayers);
 
 	void SetListenPortOverride(int32 InPort) { ListenPortOverride = InPort; }
+
 	int32 GetAdvertisedListenPort() const { return ListenPortOverride; }
 
 	void JoinMatchPool(const FString& PoolIP, int32 PoolGamePort, int32 PartyPlayers);
@@ -93,10 +95,13 @@ public:
 	bool IsAdvertising() const { return bAdvertising; }
 
 	void StartPoolHosting();
+
 	void StopPoolHosting(bool bNotifyWaiters);
+
 	bool IsHostingMatchPool() const { return bHostingPool; }
 
 	int32 GetPoolWaitingPlayerCount() const;
+
 	int32 GetPoolWaitingPartyCount() const;
 
 	void NotifyPoolMatchStart(int32 GamePort);
@@ -105,16 +110,12 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FOnPoolMatchCancelled OnPoolMatchCancelled;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnCreateSessionResult OnCreateSessionComplete;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnFindSessionsResult OnFindSessionsComplete;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnJoinSessionResult OnJoinSessionComplete;
-
 	UPROPERTY(BlueprintAssignable)
 	FOnLeaveSessionResult OnLeaveSessionComplete;
 
@@ -124,29 +125,36 @@ private:
 		FSessionSearchResultInfo Info;
 		FString ReplySourceIP;
 		FString CandidateIPs;
-
 		FString SessionGuid;
 		int32 Port = 7777;
 	};
 
 	void HandleCreateSessionComplete(FName InSessionName, bool bSuccess);
+
 	void HandleFindSessionsComplete(bool bSuccess);
+
 	void HandleJoinSessionComplete(FName InSessionName, int32 ResultCode);
 
 	void StartAdvertising();
 
 	void BeginDedicatedHosting(UWorld* World);
+
 	void EnsureTicker();
+
 	void CloseSocket(FSocket*& Socket);
+
 	void FinishSearch();
 
 	void EnsureListenSocket();
+
 	void ShutdownListenSocketIfIdle();
 
 	void SendPoolBroadcast(const FString& Msg);
 
 	void BroadcastDatagram(FSocket* Socket, const uint8* Data, int32 Len);
+
 	void HandlePoolMessage(const FString& Msg, const FString& FromIP);
+
 	void TravelToMatchAsWaiter(const FString& FromIP, const FString& CandidateIPs, int32 Port);
 
 	void DemotePoolToWaiter(const FString& HostIP, int32 HostGamePort);
@@ -154,49 +162,40 @@ private:
 	bool TickDiscovery(float DeltaSeconds);
 
 	static FString PickConnectIP(const FString& ReplySourceIP, const FString& CandidateIPs);
+
 	static void GetLocalIPv4s(TArray<FString>& OutIPs);
 
 private:
-
 	static constexpr int32 DiscoveryPort = 15013;
 	static constexpr float SearchDurationSeconds = 2.0f;
-
 	FString PlayerName;
 	FString PendingMapPath;
 	FString PendingExtraOptions;
-
 	FSocket* AdvertiseSocket = nullptr;
 	bool bAdvertising = false;
 	FString AdHostName;
-
 	FString AdSessionGuid;
 	int32 AdMaxPlayers = 25;
 	bool bAdPool = false;
-
 	FSocket* SearchSocket = nullptr;
 	bool bSearchInProgress = false;
 	float SearchElapsed = 0.f;
 	float SearchResendElapsed = 0.f;
 	TArray<FDiscoveryResult> DiscoveryResults;
-
 	bool bTickerRegistered = false;
 	int32 ListenPortOverride = 7777;
-
 	struct FPoolWaiter
 	{
 		FString PartyID;
 		int32 NumPlayers = 1;
 		double LastHeardSeconds = 0.0;
 	};
-
 	bool bHostingPool = false;
 	TMap<FString, FPoolWaiter> PoolWaiters;
-
 	bool bPoolStartPending = false;
 	float PoolStartResendElapsed = 0.f;
 	int32 PoolStartResendLeft = 0;
 	int32 PoolStartGamePort = 0;
-
 	bool bWaitingInPool = false;
 	FString MyPoolPartyID;
 	int32 MyPoolPartyPlayers = 1;
@@ -204,8 +203,6 @@ private:
 	int32 PoolHostGamePort = 0;
 	float PoolPingElapsed = 0.f;
 	float PoolPongSilence = 0.f;
-
 	float PoolAnnounceElapsed = 0.f;
-
 	double LastTickRealSeconds = 0.0;
 };

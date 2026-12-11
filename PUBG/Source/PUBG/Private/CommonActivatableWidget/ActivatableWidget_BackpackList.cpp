@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "CommonActivatableWidget/ActivatableWidget_BackpackList.h"
 
 #include "Object/BackpackItemInstance.h"
@@ -270,6 +272,4 @@ void UActivatableWidget_BackpackList::RefreshList()
 
 	SetupBackpackList(ListItems);
 
-	UE_LOG(LogTemp, Warning, TEXT("PUBGNearby: RefreshList mode=%d items=%d"),
-		static_cast<int32>(BackpackListMode), ListItems.Num());
 }

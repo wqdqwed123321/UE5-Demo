@@ -12,11 +12,8 @@ USTRUCT()
 struct FPartyMemberSnapshot
 {
 	GENERATED_BODY()
-
 	FString PlayerName;
-
 	int32 PlayerId = 0;
-
 	bool bIsLeader = false;
 };
 
@@ -164,38 +161,21 @@ public:
 
 private:
 	FGuid RoomID;
-
 	FText RoomTitle;
-
 	int32 RoomMaxPlayers = 3;
-
 	int32 ExpectedMatchPlayers = 0;
-
 	bool bPendingWaitingRoom = false;
-
 	bool bPendingQuickStart = false;
-
 	bool bQuickStartSearchCancelled = false;
-
 	bool bPendingMatchPool = false;
-
 	FGuid PersonalPartyID;
-
 	FString PersistentPartyLeaderName;
-
 	bool bPersistentPartyLeader = false;
-
 	TArray<FPartyMemberSnapshot> PersistentPartyMembers;
-
 	bool bPendingRejoinParty = false;
-
 	FString PendingPartyLeaderName;
-
 	bool bPendingRejoinAsLeader = false;
-
 	TMap<FString, FGuid> PartyByPlayer;
-
 	FGuid RoomPartyID;
-
 	FGuid TravelPartyID;
 };

@@ -26,15 +26,11 @@ public:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_Index;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_PlayerName;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCommonTextBlock> Text_Status;
-
 	FString CachedPlayerName;
-
 	int32 CachedPlayerId = 0;
 	bool bCachedIsSelf = false;
 };

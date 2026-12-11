@@ -83,6 +83,12 @@ void UActivatableWidget_DeathScreen::SetupDeathScreen(const FString& PlayerName,
 			? NSLOCTEXT("PUBG.DeathScreen", "TeamAlive", "您的队伍仍存活")
 			: NSLOCTEXT("PUBG.DeathScreen", "GoodLuck", "祝下次好运!"));
 	}
+	if (Button_Spectate)
+	{
+		Button_Spectate->SetButtonLabel(NSLOCTEXT("PUBG.DeathScreen", "Spectate", "观战"));
+		Button_Spectate->SetVisibility(ESlateVisibility::Visible);
+		Button_Spectate->SetIsEnabled(true);
+	}
 }
 
 void UActivatableWidget_DeathScreen::SetupMatchWaiting(int32 AliveTeammates)

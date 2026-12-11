@@ -16,16 +16,14 @@ class PUBG_API AGrenadeProjectile : public AActor
 	GENERATED_BODY()
 
 public:
-
 	AGrenadeProjectile();
 
 protected:
-
 	virtual void BeginPlay() override;
 
 public:
-
 	virtual void Tick(float DeltaTime) override;
+
 	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override;
 
 public:
@@ -38,13 +36,10 @@ protected:
 private:
 	UPROPERTY(VisibleDefaultsOnly)
 	TObjectPtr<USphereComponent> CollisionComp;
-
 	UPROPERTY(VisibleDefaultsOnly)
 	TObjectPtr<UStaticMeshComponent> MeshComp;
-
 	UPROPERTY(VisibleDefaultsOnly)
 	TObjectPtr<UProjectileMovementComponent> ProjectileMovement;
-
 	UPROPERTY(ReplicatedUsing = OnRep_GrenadeMesh)
 	TObjectPtr<UStaticMesh> GrenadeMesh;
 

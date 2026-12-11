@@ -5,6 +5,7 @@
 #include "CommonButtonBase/CommonButton_General.h"
 #include "CommonTextBlock.h"
 #include "GameInstanceSubsystem/MatchSessionSubsystem.h"
+#include "GameInstanceSubsystem/UIGameInstanceSubsystem.h"
 #include "GameInstanceSubsystem/OnlineSessionSubsystem.h"
 #include "GameMode/LobbyGameMode.h"
 #include "Kismet/GameplayStatics.h"
@@ -37,8 +38,23 @@ void UActivatableWidget_SearchingMatch::NativeOnActivated()
 {
 	Super::NativeOnActivated();
 
+	if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
+	{
+		UISub->SetMatchHUDVisible(false);
+	}
+
 	SearchElapsed = 0.0f;
 	Text_Status->SetText(NSLOCTEXT("PUBG", "Search_Matching", "正在匹配…"));
+}
+
+void UActivatableWidget_SearchingMatch::NativeOnDeactivated()
+{
+	if (UUIGameInstanceSubsystem* UISub = UUIGameInstanceSubsystem::Get(this))
+	{
+		UISub->SetMatchHUDVisible(true);
+	}
+
+	Super::NativeOnDeactivated();
 }
 
 void UActivatableWidget_SearchingMatch::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)

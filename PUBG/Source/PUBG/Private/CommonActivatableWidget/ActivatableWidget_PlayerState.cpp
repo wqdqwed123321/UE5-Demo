@@ -376,7 +376,14 @@ void UActivatableWidget_PlayerState::RefreshAmmoUI()
 	}
 
 	TextBlock_CurrentNumber->SetText(FText::AsNumber(CurrentAmmo));
-	TextBlock_BackNumber->SetText(FText::AsNumber(BackAmmo));
+	if (PC->GetWorld() && PC->GetWorld()->GetMapName().Contains(TEXT("Test")))
+	{
+		TextBlock_BackNumber->SetText(FText::FromString(TEXT("∞")));
+	}
+	else
+	{
+		TextBlock_BackNumber->SetText(FText::AsNumber(BackAmmo));
+	}
 }
 
 void UActivatableWidget_PlayerState::RefreshEquipmentUI()

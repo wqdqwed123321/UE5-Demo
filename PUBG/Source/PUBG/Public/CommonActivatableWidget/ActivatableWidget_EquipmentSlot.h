@@ -23,12 +23,16 @@ public:
 	UActivatableWidget_EquipmentSlot();
 
 	virtual void NativeDestruct() override;
+
 	virtual void NativeConstruct() override;
+
 	virtual void NativeOnDragDetected(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent, UDragDropOperation*& OutOperation) override;
+
 	virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 
 public:
 	void SetupEquipmentSlot(UBackpackItemInstance* EquipmentItem);
+
 	void InitEquipmentSlot();
 
 protected:
@@ -41,26 +45,20 @@ protected:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Picture;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UBorder> Border_Frame;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UBorder> Border_Border;
 
 private:
 	UPROPERTY(EditAnywhere)
 	EEquipmentSlot EquipmentSlot;
-
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UUserWidget_DragVisual> DragVisualClass;
-
 	UPROPERTY()
 	TObjectPtr<UBackpackManagerComponent> CachedComp;
-
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UActivatableWidget_WeaponTooltip> TooltipClass;
-
 	UPROPERTY()
 	TObjectPtr<UActivatableWidget_WeaponTooltip> ActiveTooltip;
 };

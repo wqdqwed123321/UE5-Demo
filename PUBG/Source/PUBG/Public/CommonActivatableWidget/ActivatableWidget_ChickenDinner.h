@@ -15,6 +15,7 @@ public:
 	UActivatableWidget_ChickenDinner(const FObjectInitializer& ObjectInitializer);
 
 	virtual void NativeConstruct() override;
+
 	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 
 	UFUNCTION()

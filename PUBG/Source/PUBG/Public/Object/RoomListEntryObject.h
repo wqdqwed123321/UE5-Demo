@@ -20,13 +20,10 @@ public:
 	}
 
 	int32 SessionIndex = INDEX_NONE;
-
 	UPROPERTY(BlueprintReadOnly)
 	FText RoomTitle;
-
 	UPROPERTY(BlueprintReadOnly)
 	int32 CurrentPlayers = 0;
-
 	UPROPERTY(BlueprintReadOnly)
 	int32 MaxPlayers = 5;
 };

@@ -97,7 +97,6 @@ void UActivatableWidget_MainLobby::HandlePlay()
 	if (Button_Play) Button_Play->SetIsEnabled(false);
 	UGameplayStatics::SetGamePaused(this, false);
 	ClearChatHistory();
-	UE_LOG(LogTemp, Log, TEXT("PUBGLobby: zombie mode requested, opening /Game/PUBG/Level/Test"));
 	UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/PUBG/Level/Test")), true,
 		TEXT("game=/Game/PUBG/Blueprint/BP_PlayGameMode"));
 }
@@ -378,8 +377,6 @@ void UActivatableWidget_MainLobby::HandleFindSessionsComplete(const TArray<FSess
 		}
 		for (const FSessionSearchResultInfo& Info : Sessions)
 		{
-			UE_LOG(LogTemp, Log, TEXT("PUBGLobby: QuickStart sees session pool=%d name=%s players=%d/%d addr=%s:%d"),
-				Info.bIsPool ? 1 : 0, *Info.HostPlayerName, Info.CurrentPlayers, Info.MaxPlayers, *Info.ConnectIP, Info.HostPort);
 			if (Info.bIsPool && Info.CurrentPlayers < Info.MaxPlayers)
 			{
 
@@ -402,7 +399,6 @@ void UActivatableWidget_MainLobby::HandleJoinSessionComplete(bool bSuccess, cons
 		{
 			SessionSub->SetPendingWaitingRoom(false);
 		}
-		UE_LOG(LogTemp, Warning, TEXT("PUBGLobby: Join session failed: %s"), *ErrorMessage);
 	}
 
 }

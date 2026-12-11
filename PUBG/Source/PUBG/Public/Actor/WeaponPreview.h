@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #pragma once
 
 #include "CoreMinimal.h"
@@ -26,9 +28,13 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	void SetPreviewMesh(USkeletalMesh* NewMesh, const FTransform& InTransform);
+
 	void SetRenderTarget(UTextureRenderTarget2D* NewTarget);
+
 	void SetPreviewMaterial(UMaterialInterface* NewMaterial);
+
 	void RefreshPreview();
+
 	void UpdateWeaponAttachments(const TArray<FItemAttachment>& Attachments);
 
 protected:
@@ -38,16 +44,12 @@ protected:
 private:
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USceneComponent> RootSceneComp;
-
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USceneCaptureComponent2D> SceneCaptureComp;
-
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USpotLightComponent> KeyLight;
-
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UPointLightComponent> FillLight;
-
 	UPROPERTY()
 	TArray<TObjectPtr<UStaticMeshComponent>> AttachmentMeshComponents;
 };

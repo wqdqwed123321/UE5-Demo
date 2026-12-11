@@ -17,13 +17,13 @@
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 // ********** Begin Class UCharacterClimbVaultGA ***************************************************
-#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_22_RPC_WRAPPERS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_24_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execOnMontageFinished);
 
 
 PUBG_API UClass* Z_Construct_UClass_UCharacterClimbVaultGA_NoRegister();
 
-#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_22_INCLASS_NO_PURE_DECLS \
+#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_24_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUCharacterClimbVaultGA(); \
 	friend struct Z_Construct_UClass_UCharacterClimbVaultGA_Statics; \
@@ -34,7 +34,7 @@ public: \
 	DECLARE_SERIALIZER(UCharacterClimbVaultGA)
 
 
-#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_22_ENHANCED_CONSTRUCTORS \
+#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_24_ENHANCED_CONSTRUCTORS \
 	/** Deleted move- and copy-constructors, should never be used */ \
 	UCharacterClimbVaultGA(UCharacterClimbVaultGA&&) = delete; \
 	UCharacterClimbVaultGA(const UCharacterClimbVaultGA&) = delete; \
@@ -44,13 +44,13 @@ public: \
 	NO_API virtual ~UCharacterClimbVaultGA();
 
 
-#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_19_PROLOG
-#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_22_GENERATED_BODY \
+#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_21_PROLOG
+#define FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_24_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_22_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_22_INCLASS_NO_PURE_DECLS \
-	FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_22_ENHANCED_CONSTRUCTORS \
+	FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_24_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_24_INCLASS_NO_PURE_DECLS \
+	FID_PUBG_Source_PUBG_Public_GameplayAbility_CharacterClimbVaultGA_h_24_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

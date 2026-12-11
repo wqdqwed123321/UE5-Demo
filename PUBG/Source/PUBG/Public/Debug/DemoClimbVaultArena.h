@@ -1,4 +1,4 @@
-// 攀爬/翻越演示用白膜场地：5 个攀爬高度档 + 5 个翻越高度档
+// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -22,15 +22,16 @@ protected:
 
 private:
 	UPROPERTY()
-	TObjectPtr<USceneComponent> Root;
-
-	UPROPERTY()
 	TArray<TObjectPtr<UStaticMeshComponent>> Boxes;
-
 	UPROPERTY()
 	TArray<TObjectPtr<UTextRenderComponent>> Labels;
 
 	UStaticMeshComponent* MakeBox(const FName& Name, const FVector& Location, const FVector& SizeCm);
+
 	void MakeLabel(const FName& Name, const FVector& Location, const FString& Text, float FacingYaw);
+
 	void MakeWindow(const FName& Prefix, const FVector& Center);
+
+	UPROPERTY()
+	TObjectPtr<USceneComponent> Root;
 };

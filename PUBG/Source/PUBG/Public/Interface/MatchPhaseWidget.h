@@ -17,6 +17,5 @@ class PUBG_API IMatchPhaseWidget
 	GENERATED_BODY()
 
 public:
-
 	virtual void SetMatchHUDVisible(bool bVisible) = 0;
 };

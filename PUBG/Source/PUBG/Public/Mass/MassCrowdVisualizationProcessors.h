@@ -26,4 +26,3 @@ class PUBG_API UPUBGMassVisualizationProcessor : public UMassVisualizationProces
 public:
 	UPUBGMassVisualizationProcessor();
 };
-

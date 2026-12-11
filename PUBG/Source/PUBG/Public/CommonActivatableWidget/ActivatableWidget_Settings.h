@@ -13,5 +13,4 @@ class PUBG_API UActivatableWidget_Settings : public UBaseCommonActivatableWidget
 
 public:
 	virtual TOptional<FUIInputConfig> GetDesiredInputConfig() const override;
-
 };

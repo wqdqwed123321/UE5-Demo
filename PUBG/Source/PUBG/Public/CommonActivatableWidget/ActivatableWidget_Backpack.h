@@ -16,27 +16,27 @@ class PUBG_API UActivatableWidget_Backpack : public UBaseCommonActivatableWidget
 
 public:
 	virtual TOptional<FUIInputConfig> GetDesiredInputConfig() const override;
+
 	virtual void NativeOnDeactivated() override;
+
 	virtual void NativeDestruct() override;
+
 	virtual void NativeOnActivated() override;
+
 	virtual bool NativeOnHandleBackAction() override;
 
 protected:
 	void RestoreGameInputFocus();
 
 	FTimerHandle FocusWatchdogTimer;
-
 	FString LastFocusedWidgetType;
-
 	float DiagLogAccumulator = 0.f;
 
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_BackpackList> NearbyList;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_BackpackList> InventoryList;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UActivatableWidget_Equipment> EquipmentPanel;
 };

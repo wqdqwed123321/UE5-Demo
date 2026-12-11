@@ -148,14 +148,16 @@ struct GlobalPlayerState_eventMulticast_KillFeed_Parms
 	FString KillerName;
 	FString VictimName;
 	EKillFeedType FeedType;
+	bool bZoneDeath;
 };
 static FName NAME_AGlobalPlayerState_Multicast_KillFeed = FName(TEXT("Multicast_KillFeed"));
-void AGlobalPlayerState::Multicast_KillFeed(const FString& KillerName, const FString& VictimName, EKillFeedType FeedType)
+void AGlobalPlayerState::Multicast_KillFeed(const FString& KillerName, const FString& VictimName, EKillFeedType FeedType, bool bZoneDeath)
 {
 	GlobalPlayerState_eventMulticast_KillFeed_Parms Parms;
 	Parms.KillerName=KillerName;
 	Parms.VictimName=VictimName;
 	Parms.FeedType=FeedType;
+	Parms.bZoneDeath=bZoneDeath ? true : false;
 	UFunction* Func = FindFunctionChecked(NAME_AGlobalPlayerState_Multicast_KillFeed);
 	ProcessEvent(Func,&Parms);
 }
@@ -176,6 +178,8 @@ struct Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics
 	static const UECodeGen_Private::FStrPropertyParams NewProp_VictimName;
 	static const UECodeGen_Private::FBytePropertyParams NewProp_FeedType_Underlying;
 	static const UECodeGen_Private::FEnumPropertyParams NewProp_FeedType;
+	static void NewProp_bZoneDeath_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bZoneDeath;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static const UECodeGen_Private::FFunctionParams FuncParams;
 };
@@ -183,11 +187,17 @@ const UECodeGen_Private::FStrPropertyParams Z_Construct_UFunction_AGlobalPlayerS
 const UECodeGen_Private::FStrPropertyParams Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_VictimName = { "VictimName", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Str, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(GlobalPlayerState_eventMulticast_KillFeed_Parms, VictimName), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_VictimName_MetaData), NewProp_VictimName_MetaData) };
 const UECodeGen_Private::FBytePropertyParams Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_FeedType_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FEnumPropertyParams Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_FeedType = { "FeedType", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Enum, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(GlobalPlayerState_eventMulticast_KillFeed_Parms, FeedType), Z_Construct_UEnum_PUBG_EKillFeedType, METADATA_PARAMS(0, nullptr) }; // 234721871
+void Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_bZoneDeath_SetBit(void* Obj)
+{
+	((GlobalPlayerState_eventMulticast_KillFeed_Parms*)Obj)->bZoneDeath = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_bZoneDeath = { "bZoneDeath", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(GlobalPlayerState_eventMulticast_KillFeed_Parms), &Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_bZoneDeath_SetBit, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::PropPointers[] = {
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_KillerName,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_VictimName,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_FeedType_Underlying,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_FeedType,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::NewProp_bZoneDeath,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::PropPointers) < 2048);
 const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_AGlobalPlayerState, nullptr, "Multicast_KillFeed", Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::PropPointers, UE_ARRAY_COUNT(Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::PropPointers), sizeof(GlobalPlayerState_eventMulticast_KillFeed_Parms), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00024C40, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::Function_MetaDataParams), Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed_Statics::Function_MetaDataParams)},  };
@@ -206,9 +216,10 @@ DEFINE_FUNCTION(AGlobalPlayerState::execMulticast_KillFeed)
 	P_GET_PROPERTY(FStrProperty,Z_Param_KillerName);
 	P_GET_PROPERTY(FStrProperty,Z_Param_VictimName);
 	P_GET_ENUM(EKillFeedType,Z_Param_FeedType);
+	P_GET_UBOOL(Z_Param_bZoneDeath);
 	P_FINISH;
 	P_NATIVE_BEGIN;
-	P_THIS->Multicast_KillFeed_Implementation(Z_Param_KillerName,Z_Param_VictimName,EKillFeedType(Z_Param_FeedType));
+	P_THIS->Multicast_KillFeed_Implementation(Z_Param_KillerName,Z_Param_VictimName,EKillFeedType(Z_Param_FeedType),Z_Param_bZoneDeath);
 	P_NATIVE_END;
 }
 // ********** End Class AGlobalPlayerState Function Multicast_KillFeed *****************************
@@ -632,6 +643,11 @@ struct Z_Construct_UClass_AGlobalPlayerState_Statics
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_OnReadyChanged_MetaData[] = {
 		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_BackpackManagerComponent_MetaData[] = {
+		{ "Category", "GlobalPlayerState" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CharacterAbilitySystemComponent_MetaData[] = {
 		{ "Category", "GlobalPlayerState" },
 		{ "EditInline", "true" },
@@ -641,43 +657,38 @@ struct Z_Construct_UClass_AGlobalPlayerState_Statics
 		{ "EditInline", "true" },
 		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_BackpackManagerComponent_MetaData[] = {
-		{ "Category", "GlobalPlayerState" },
-		{ "EditInline", "true" },
-		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TeamId_MetaData[] = {
-		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bReady_MetaData[] = {
-		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bIsPartyLeader_MetaData[] = {
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_MapMarker_MetaData[] = {
 		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
 	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_PartyID_MetaData[] = {
 		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_MapMarker_MetaData[] = {
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TeamId_MetaData[] = {
+		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bIsPartyLeader_MetaData[] = {
+		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bReady_MetaData[] = {
 		{ "ModuleRelativePath", "Public/PlayerState/GlobalPlayerState.h" },
 	};
 #endif // WITH_METADATA
 	static const UECodeGen_Private::FMulticastDelegatePropertyParams NewProp_OnReadyChanged;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_BackpackManagerComponent;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_CharacterAbilitySystemComponent;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_CharacterAttributeSet;
-	static const UECodeGen_Private::FObjectPropertyParams NewProp_BackpackManagerComponent;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_MapMarker;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_PartyID;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_TeamId;
-	static void NewProp_bReady_SetBit(void* Obj);
-	static const UECodeGen_Private::FBoolPropertyParams NewProp_bReady;
 	static void NewProp_bIsPartyLeader_SetBit(void* Obj);
 	static const UECodeGen_Private::FBoolPropertyParams NewProp_bIsPartyLeader;
-	static const UECodeGen_Private::FStructPropertyParams NewProp_PartyID;
-	static const UECodeGen_Private::FStructPropertyParams NewProp_MapMarker;
+	static void NewProp_bReady_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bReady;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
 		{ &Z_Construct_UFunction_AGlobalPlayerState_Multicast_ChatMessage, "Multicast_ChatMessage" }, // 4242145243
-		{ &Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed, "Multicast_KillFeed" }, // 3883717591
+		{ &Z_Construct_UFunction_AGlobalPlayerState_Multicast_KillFeed, "Multicast_KillFeed" }, // 4150397693
 		{ &Z_Construct_UFunction_AGlobalPlayerState_Multicast_SystemMessage, "Multicast_SystemMessage" }, // 1091467272
 		{ &Z_Construct_UFunction_AGlobalPlayerState_OnRep_bReady, "OnRep_bReady" }, // 2831313105
 		{ &Z_Construct_UFunction_AGlobalPlayerState_OnRep_PartyID, "OnRep_PartyID" }, // 499009067
@@ -695,32 +706,32 @@ struct Z_Construct_UClass_AGlobalPlayerState_Statics
 	static const UECodeGen_Private::FClassParams ClassParams;
 };
 const UECodeGen_Private::FMulticastDelegatePropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_OnReadyChanged = { "OnReadyChanged", nullptr, (EPropertyFlags)0x0010000010080000, UECodeGen_Private::EPropertyGenFlags::InlineMulticastDelegate, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, OnReadyChanged), Z_Construct_UDelegateFunction_PUBG_OnPlayerReadyChanged__DelegateSignature, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_OnReadyChanged_MetaData), NewProp_OnReadyChanged_MetaData) }; // 4246256558
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_BackpackManagerComponent = { "BackpackManagerComponent", nullptr, (EPropertyFlags)0x01440000000b0009, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, BackpackManagerComponent), Z_Construct_UClass_UBackpackManagerComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BackpackManagerComponent_MetaData), NewProp_BackpackManagerComponent_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_CharacterAbilitySystemComponent = { "CharacterAbilitySystemComponent", nullptr, (EPropertyFlags)0x01440000000b0009, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, CharacterAbilitySystemComponent), Z_Construct_UClass_UCharacterAbilitySystemComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CharacterAbilitySystemComponent_MetaData), NewProp_CharacterAbilitySystemComponent_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_CharacterAttributeSet = { "CharacterAttributeSet", nullptr, (EPropertyFlags)0x0144000000080008, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, CharacterAttributeSet), Z_Construct_UClass_UCharacterAttributeSet_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CharacterAttributeSet_MetaData), NewProp_CharacterAttributeSet_MetaData) };
-const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_BackpackManagerComponent = { "BackpackManagerComponent", nullptr, (EPropertyFlags)0x01440000000b0009, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, BackpackManagerComponent), Z_Construct_UClass_UBackpackManagerComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BackpackManagerComponent_MetaData), NewProp_BackpackManagerComponent_MetaData) };
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_MapMarker = { "MapMarker", nullptr, (EPropertyFlags)0x0040000000000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, MapMarker), Z_Construct_UScriptStruct_FMapMarkerInfo, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_MapMarker_MetaData), NewProp_MapMarker_MetaData) }; // 462695851
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_PartyID = { "PartyID", "OnRep_PartyID", (EPropertyFlags)0x0040000100000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, PartyID), Z_Construct_UScriptStruct_FGuid, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PartyID_MetaData), NewProp_PartyID_MetaData) };
 const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_TeamId = { "TeamId", nullptr, (EPropertyFlags)0x0040000000000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, TeamId), Z_Construct_UScriptStruct_FGenericTeamId, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TeamId_MetaData), NewProp_TeamId_MetaData) }; // 2198226523
-void Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bReady_SetBit(void* Obj)
-{
-	((AGlobalPlayerState*)Obj)->bReady = 1;
-}
-const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bReady = { "bReady", "OnRep_bReady", (EPropertyFlags)0x0040000100000020, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(AGlobalPlayerState), &Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bReady_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bReady_MetaData), NewProp_bReady_MetaData) };
 void Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bIsPartyLeader_SetBit(void* Obj)
 {
 	((AGlobalPlayerState*)Obj)->bIsPartyLeader = 1;
 }
 const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bIsPartyLeader = { "bIsPartyLeader", nullptr, (EPropertyFlags)0x0040000000000020, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(AGlobalPlayerState), &Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bIsPartyLeader_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bIsPartyLeader_MetaData), NewProp_bIsPartyLeader_MetaData) };
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_PartyID = { "PartyID", "OnRep_PartyID", (EPropertyFlags)0x0040000100000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, PartyID), Z_Construct_UScriptStruct_FGuid, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PartyID_MetaData), NewProp_PartyID_MetaData) };
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_MapMarker = { "MapMarker", nullptr, (EPropertyFlags)0x0040000000000020, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(AGlobalPlayerState, MapMarker), Z_Construct_UScriptStruct_FMapMarkerInfo, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_MapMarker_MetaData), NewProp_MapMarker_MetaData) }; // 462695851
+void Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bReady_SetBit(void* Obj)
+{
+	((AGlobalPlayerState*)Obj)->bReady = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bReady = { "bReady", "OnRep_bReady", (EPropertyFlags)0x0040000100000020, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(AGlobalPlayerState), &Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bReady_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bReady_MetaData), NewProp_bReady_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_AGlobalPlayerState_Statics::PropPointers[] = {
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_OnReadyChanged,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_BackpackManagerComponent,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_CharacterAbilitySystemComponent,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_CharacterAttributeSet,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_BackpackManagerComponent,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_TeamId,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bReady,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bIsPartyLeader,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_PartyID,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_MapMarker,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_PartyID,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_TeamId,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bIsPartyLeader,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_AGlobalPlayerState_Statics::NewProp_bReady,
 };
 static_assert(UE_ARRAY_COUNT(Z_Construct_UClass_AGlobalPlayerState_Statics::PropPointers) < 2048);
 UObject* (*const Z_Construct_UClass_AGlobalPlayerState_Statics::DependentSingletons[])() = {
@@ -758,17 +769,17 @@ UClass* Z_Construct_UClass_AGlobalPlayerState()
 #if VALIDATE_CLASS_REPS
 void AGlobalPlayerState::ValidateGeneratedRepEnums(const TArray<struct FRepRecord>& ClassReps) const
 {
-	static FName Name_TeamId(TEXT("TeamId"));
-	static FName Name_bReady(TEXT("bReady"));
-	static FName Name_bIsPartyLeader(TEXT("bIsPartyLeader"));
-	static FName Name_PartyID(TEXT("PartyID"));
 	static FName Name_MapMarker(TEXT("MapMarker"));
+	static FName Name_PartyID(TEXT("PartyID"));
+	static FName Name_TeamId(TEXT("TeamId"));
+	static FName Name_bIsPartyLeader(TEXT("bIsPartyLeader"));
+	static FName Name_bReady(TEXT("bReady"));
 	const bool bIsValid = true
-		&& Name_TeamId == ClassReps[(int32)ENetFields_Private::TeamId].Property->GetFName()
-		&& Name_bReady == ClassReps[(int32)ENetFields_Private::bReady].Property->GetFName()
-		&& Name_bIsPartyLeader == ClassReps[(int32)ENetFields_Private::bIsPartyLeader].Property->GetFName()
+		&& Name_MapMarker == ClassReps[(int32)ENetFields_Private::MapMarker].Property->GetFName()
 		&& Name_PartyID == ClassReps[(int32)ENetFields_Private::PartyID].Property->GetFName()
-		&& Name_MapMarker == ClassReps[(int32)ENetFields_Private::MapMarker].Property->GetFName();
+		&& Name_TeamId == ClassReps[(int32)ENetFields_Private::TeamId].Property->GetFName()
+		&& Name_bIsPartyLeader == ClassReps[(int32)ENetFields_Private::bIsPartyLeader].Property->GetFName()
+		&& Name_bReady == ClassReps[(int32)ENetFields_Private::bReady].Property->GetFName();
 	checkf(bIsValid, TEXT("UHT Generated Rep Indices do not match runtime populated Rep Indices for properties in AGlobalPlayerState"));
 }
 #endif
@@ -780,10 +791,10 @@ AGlobalPlayerState::~AGlobalPlayerState() {}
 struct Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerState_GlobalPlayerState_h__Script_PUBG_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_AGlobalPlayerState, AGlobalPlayerState::StaticClass, TEXT("AGlobalPlayerState"), &Z_Registration_Info_UClass_AGlobalPlayerState, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(AGlobalPlayerState), 3815700949U) },
+		{ Z_Construct_UClass_AGlobalPlayerState, AGlobalPlayerState::StaticClass, TEXT("AGlobalPlayerState"), &Z_Registration_Info_UClass_AGlobalPlayerState, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(AGlobalPlayerState), 249562222U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerState_GlobalPlayerState_h__Script_PUBG_3865306480(TEXT("/Script/PUBG"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerState_GlobalPlayerState_h__Script_PUBG_1404016033(TEXT("/Script/PUBG"),
 	Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerState_GlobalPlayerState_h__Script_PUBG_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_PUBG_Source_PUBG_Public_PlayerState_GlobalPlayerState_h__Script_PUBG_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0);

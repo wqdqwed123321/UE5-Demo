@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "Actor/ZoneManager.h"
 
 #include "AbilitySystemComponent.h"
@@ -8,6 +10,9 @@
 #include "GameplayEffect.h"
 #include "Net/UnrealNetwork.h"
 #include "PUBGGameplayTag.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
 
 AZoneManager::AZoneManager()
 {
@@ -59,6 +64,9 @@ void AZoneManager::BeginPlay()
 void AZoneManager::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	TickZoneWall();
+	TickLocalBlueTint();
 
 	if (!HasAuthority() || !bMatchStarted || ZoneState == EZoneState::Finished || Phases.Num() == 0) return;
 
@@ -154,4 +162,65 @@ void AZoneManager::ApplyZoneDamage()
 			ASC->ApplyGameplayEffectSpecToSelf(*Spec.Data.Get());
 		}
 	}
+}
+
+void AZoneManager::EnsureZoneWall()
+{
+	if (IsValid(ZoneWall)) return;
+
+	UWorld* World = GetWorld();
+	if (!World) return;
+
+	FActorSpawnParameters SpawnParams;
+	SpawnParams.Owner = this;
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	UClass* WallClass = ZoneWallClass ? ZoneWallClass.Get() : AZoneWallActor::StaticClass();
+	ZoneWall = World->SpawnActor<AZoneWallActor>(WallClass, GetActorTransform(), SpawnParams);
+
+}
+
+void AZoneManager::TickZoneWall()
+{
+	if (!bDrawZoneWall) return;
+	if (GetNetMode() == NM_DedicatedServer) return;
+
+	EnsureZoneWall();
+	if (!IsValid(ZoneWall)) return;
+
+	ZoneWall->UpdateWallGeometry(CurrentCenter, CurrentRadius);
+}
+
+void AZoneManager::TickLocalBlueTint()
+{
+	if (GetNetMode() == NM_DedicatedServer) return;
+
+	UWorld* World = GetWorld();
+	if (!World) return;
+
+	APlayerController* PC = World->GetFirstPlayerController();
+	if (!PC || !PC->IsLocalController() || !PC->PlayerCameraManager) return;
+
+	APawn* Pawn = PC->GetPawn();
+	if (!Pawn) return;
+
+	if (!IsValid(LocalBlueTintModifier))
+	{
+		LocalBlueTintModifier = Cast<UZoneBlueCameraModifier>(
+			PC->PlayerCameraManager->AddNewCameraModifier(UZoneBlueCameraModifier::StaticClass()));
+	}
+	if (!IsValid(LocalBlueTintModifier)) return;
+
+	const float Radius = FMath::Max(CurrentRadius, 1.f);
+	const float Dist = FVector::Dist2D(Pawn->GetActorLocation(), FVector(CurrentCenter));
+
+	float Blend = 0.f;
+	if (Dist > Radius)
+	{
+		const float Band = FMath::Max(Radius * 0.05f, 200.f);
+		const float Out = FMath::Clamp((Dist - Radius) / Band, 0.f, 1.f);
+		Blend = FMath::Lerp(0.7f, 1.0f, Out);
+	}
+
+	LocalBlueTintModifier->SetBlend(Blend);
 }

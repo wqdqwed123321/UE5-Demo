@@ -38,18 +38,13 @@ protected:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UScrollBox> ScrollBox_Messages;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UEditableText> EditableText_Input;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UButton> Button_Send;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> Text_SendLabel;
-
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCommonUserWidget_ChatLine> ChatLineClass;
-
 	bool bHandlersBound = false;
 };

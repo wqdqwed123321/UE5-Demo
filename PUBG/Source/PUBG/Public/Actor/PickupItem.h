@@ -17,15 +17,12 @@ class PUBG_API APickupItem : public AActor
 	GENERATED_BODY()
 
 public:
-
 	APickupItem();
 
 protected:
-
 	virtual void BeginPlay() override;
 
 public:
-
 	virtual void Tick(float DeltaTime) override;
 
 	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override;
@@ -43,13 +40,10 @@ private:
 public:
 	UPROPERTY(EditAnywhere, ReplicatedUsing = OnRep_ItemDefinition)
 	TSubclassOf<UBackpackItemDefinition> ItemDefinition;
-
 	UPROPERTY(EditAnywhere, Replicated)
 	int32 Quantity = 1;
-
 	UPROPERTY(Replicated)
 	TArray<FItemAttachment> SavedAttachments;
-
 	UPROPERTY(Replicated)
 	TArray<FItemAttribute> SavedAttributes;
 };

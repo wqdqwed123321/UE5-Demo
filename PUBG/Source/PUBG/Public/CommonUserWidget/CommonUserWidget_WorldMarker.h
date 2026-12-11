@@ -16,6 +16,7 @@ class PUBG_API UCommonUserWidget_WorldMarker : public UCommonUserWidget
 
 public:
 	void InitMarker(const FVector& InWorldLocation, const FString& InOwnerName);
+
 	void UpdateMarkerLocation(const FVector& InWorldLocation) { WorldLocation = InWorldLocation; }
 
 protected:
@@ -24,7 +25,6 @@ protected:
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UImage> Image_Icon;
-
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> Text_Distance;
 
